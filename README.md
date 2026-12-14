@@ -6,15 +6,19 @@ HEPI's bilingual homepage introduces its training, consulting and technology ser
 
 ## Comparing the designs
 
-Use **V1** and **V2** in the header. V1 keeps the original photographic design. V2 opens by default and includes an architectural illustration series, four direct service links and a before-and-after example of handling an enquiry.
+Use **V1**, **V2** and **V3** in the header. V1 keeps the original photographic design. V2 opens by default and includes an architectural illustration series, four direct service links and a before-and-after example of handling an enquiry.
 
-Both designs use the same page. Switching preserves the selected slide, filters, expanded services and text entered in the contact form. You can also append `?design=1` or `?design=2` to any of the three page URLs. Changing languages loads a new page and does not carry over personal details.
+V1 and V2 use the same page. Switching between them preserves the selected slide, filters, expanded services and text entered in the contact form. Append `?design=1` or `?design=2` to the root, Georgian or English page URL to open either design directly.
+
+V3 has separate pages in [Georgian](v3/index.html) and [English](v3/en/index.html). Its workflow diagram uses inline SVG and native radio buttons. The comparison works without JavaScript. Switching to or from V3 preserves the language. Changing languages preserves the design. Loading a different page does not carry over personal details.
+
+The shareable V3 URLs are [Georgian](https://nikolozmezu.github.io/hepi/v3/) and [English](https://nikolozmezu.github.io/hepi/v3/en/).
 
 ## Editing the site
 
 - Edit shared HTML in [src/](src/). Each bilingual entry uses `{{ქართული|English}}`.
-- Run `node src/build.mjs` from the project root to regenerate `index.html`, `ka/index.html` and `en/index.html`. The build uses only Node.js built-in modules.
-- [styles.css](styles.css) provides the shared styles and V1. [edition.css](edition.css) contains the comparison controls and V2. The two designs share [script.js](script.js). Changes to these files need no build step.
+- Run `node src/build.mjs` from the project root to regenerate the five HTML pages. The build uses only Node.js built-in modules. Commit the generated files with the templates for the Pages deployment.
+- [styles.css](styles.css) and [edition.css](edition.css) style V1 and V2. [workbook.html](src/workbook.html), [map.html](src/map.html) and [workbook.css](v3/workbook.css) define V3. All designs share [script.js](script.js). Changes to CSS or JavaScript need no build step.
 
 ## Before launch
 

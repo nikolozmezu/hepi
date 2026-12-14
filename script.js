@@ -15,7 +15,18 @@ const dropdowns = $$('.dropdown');
 // section in place when its size or the height of preceding sections changes.
 const pageRoot = document.documentElement;
 const variants = $$('[data-variant]');
+const workbook = pageRoot.dataset.design === '3';
+// Directory URLs on Pages, explicit files in the downloadable copy.
+if (location.protocol !== 'file:') {
+  const routes = workbook ? '[data-route], [data-locale]' : '[data-route]';
+  for (const link of $$(routes)) {
+    const url = new URL(link.href);
+    url.pathname = url.pathname.replace(/index\.html$/, '');
+    link.href = url.href;
+  }
+}
 function applyDesign(design) {
+  if (workbook) return;
   pageRoot.dataset.design = design;
   variants.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.variant === design)));
   $('meta[name="theme-color"]').content = design === '2' ? '#fcfbf7' : '#070d23';
@@ -124,7 +135,7 @@ function showSlide(index) {
 $$('[data-step]').forEach(button => {
   button.addEventListener('click', () => showSlide(current + Number(button.dataset.step)));
 });
-$('.hero').addEventListener('keydown', event => {
+$('.hero')?.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     const direction = event.key === 'ArrowLeft' ? -1 : 1;
     if (event.target.closest('.slide')) $('.pager button').focus({preventScroll:true});
@@ -132,8 +143,8 @@ $('.hero').addEventListener('keydown', event => {
   }
 });
 let swipe;
-$('.slides').addEventListener('touchstart', e => { swipe = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
-$('.slides').addEventListener('touchend', e => {
+$('.slides')?.addEventListener('touchstart', e => { swipe = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
+$('.slides')?.addEventListener('touchend', e => {
   if (!swipe || !e.changedTouches.length) return;
   const dx = e.changedTouches[0].clientX - swipe.clientX;
   const dy = e.changedTouches[0].clientY - swipe.clientY;
@@ -236,13 +247,14 @@ function navigateTo(target, link) {
 // Locale links carry only the view, never personal form values.
 function localeLink(link) {
   const url = new URL(link.getAttribute('href'), location.href);
-  url.searchParams.set('design', pageRoot.dataset.design);
+  if (!workbook) url.searchParams.set('design', pageRoot.dataset.design);
+  if ($('#flow-after')?.checked) url.searchParams.set('flow','after');
   if (current) url.searchParams.set('slide',current);
   if (audience !== 'all') url.searchParams.set('for',audience);
   if (panel.open) url.searchParams.set('view',content.dataset.id);
   if (topics.value !== 'general') url.searchParams.set('topic',topics.value);
   const active = services.filter(item => item.open).map(item => item.id).join(',');
-  if (active !== 'education') url.searchParams.set('expanded',active);
+  if (!workbook && active !== 'education') url.searchParams.set('expanded',active);
   const top = header.offsetHeight + 40;
   const section = $$('main > section[id], .story').findLast(node => node.getBoundingClientRect().top < top);
   const focus = byId(location.hash.slice(1));
@@ -294,7 +306,8 @@ if (initial.has('expanded')) {
   const expanded = initial.get('expanded').split(',');
   services.forEach(s => { s.open = expanded.includes(s.id); });
 }
-if (initial.has('slide') && /^[0-2]$/.test(initial.get('slide'))) showSlide(+initial.get('slide'));
+if (slides.length && /^[0-2]$/.test(initial.get('slide'))) showSlide(+initial.get('slide'));
+if (workbook && initial.get('flow') === 'after') byId('flow-after').checked = true;
 filterPrograms(initial.get('for'));
 if (initial.has('topic')) showContactTopic(initial.get('topic'));
 restoreSection();

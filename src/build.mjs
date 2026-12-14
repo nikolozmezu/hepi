@@ -2,8 +2,9 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
-const page = read('home.html');
-const fragments = Object.fromEntries(['lead','programs','stories','contact'].map(key => [key, read(key + '.html')]));
+const fragments = Object.fromEntries(
+  ['lead','people','programs','stories','contact','footer','map'].map(key => [key, read(key + '.html')])
+);
 const rhythm = '<i class="rhythm" aria-hidden="true">' + '<i></i>'.repeat(4) + '</i>';
 const icons = {
   down: '<path d="m6 9 6 6 6-6"/>',
@@ -33,19 +34,25 @@ function figure(key) {
   const planes = Array.from({length:4}, (_, i) => '<path d="' + figures[key](i) + '"/>');
   return '<svg class="plan" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">' + planes.join('') + '</svg>';
 }
-const source = page.replace(/@@(\w+)/g, (_, key) => fragments[key])
-  .replace(/\[figure:(\w+)\]/g, (_, key) => figure(key))
-  .replaceAll('[rhythm]', rhythm)
-  .replace(/\[icon:(\w+)\]/g, (_,key) => icon(key));
-for (const dir of ['', 'ka/', 'en/']) {
-  const lang = dir === 'en/' ? 'en' : 'ka';
-  const prefix = dir ? '../' : '';
-  const html = source
+function expand(source) {
+  return source.replace(/@@(\w+)/g, (_, key) => expand(fragments[key]));
+}
+for (const dir of ['', 'ka/', 'en/', 'v3/', 'v3/en/']) {
+  const third = dir.startsWith('v3/');
+  const lang = dir.endsWith('en/') ? 'en' : 'ka';
+  const prefix = '../'.repeat(dir.split('/').length - 1);
+  const other = third ? (lang === 'ka' ? 'en/' : '../') : (lang === 'ka' ? 'en/' : 'ka/');
+  const html = expand(read(third ? 'workbook.html' : 'home.html'))
+    .replace(/\[figure:(\w+)\]/g, (_, key) => figure(key))
+    .replaceAll('[rhythm]', rhythm)
+    .replace(/\[icon:(\w+)\]/g, (_,key) => icon(key))
+    .replaceAll('%%other%%', (third ? '' : prefix) + other + 'index.html')
+    .replaceAll('%%break%%', third ? ' ' : '<br>')
     .replaceAll('%%lang%%', lang)
     .replaceAll('%%root%%', prefix)
     .replace(/\{\{([^|{}]*)\|([^{}]*)\}\}/g, (_, ka, en) => lang === 'ka' ? ka : en)
     .replace('data-locale="' + lang + '"', 'data-locale="' + lang + '" aria-current="page"');
   if (html.includes('{{') || html.includes('%%') || html.includes('undefined')) throw Error('Check template fields in ' + dir);
   mkdirSync(new URL(dir, root), {recursive:true});
-  writeFileSync(new URL(dir + 'index.html', root), html);
+  writeFileSync(new URL(dir + 'index.html', root), html.trimEnd() + '\n');
 }
