@@ -6,16 +6,23 @@
   <title>HEPI — {{სწავლება, კონსალტინგი და ტექნოლოგია|Learning, consulting and technology}}</title>
   <meta name="description" content="{{HEPI ეხმარება ბიზნესის მფლობელებს, მენეჯერებსა და პროფესიონალებს გუნდის განვითარებაში, პროცესების გაუმჯობესებასა და ტექნოლოგიების დანერგვაში.|HEPI works with founders, managers and professionals to develop people, improve business processes and introduce new technology.}}">
   <meta name="theme-color" content="#070d23">
+  <script>
+    document.documentElement.dataset.design = new URLSearchParams(location.search).get('design') === '1' ? '1' : '2';
+  </script>
   <link rel="icon" href="%%root%%assets/favicon-32.png">
   <link rel="apple-touch-icon" href="%%root%%assets/favicon-180.png">
   <link rel="stylesheet" href="%%root%%styles.css">
+  <link rel="stylesheet" href="%%root%%edition.css">
   <script src="%%root%%script.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">{{მთავარ შინაარსზე გადასვლა|Skip to content}}</a>
 <header class="header" id="header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="{{HEPI — მთავარი|HEPI — Home}}"><img src="%%root%%assets/hepi.png" width="346" height="104" alt="HEPI"></a>
+    <a class="brand" href="#top" aria-label="{{HEPI, მთავარი|HEPI, home}}">
+      <img class="original" src="%%root%%assets/hepi.png" width="346" height="104" alt="HEPI">
+      <img class="edition" src="%%root%%assets/hepi-dark.png" width="346" height="104" alt="HEPI">
+    </a>
     <nav id="nav" aria-label="{{მთავარი მენიუ|Main navigation}}">
       <a class="mobile-link" href="#top">{{მთავარი|Home}}</a>
       <details class="dropdown">
@@ -41,6 +48,10 @@
       <a class="mobile-link" href="#contact">{{კონტაქტი|Contact}} [icon:diagonal]</a>
     </nav>
     <div class="header-end">
+      <div class="design-picker" role="group" aria-label="{{დიზაინის არჩევა|Choose design}}">
+        <button type="button" data-variant="1" aria-label="{{პირველი დიზაინი, V1|Original design, V1}}">V1</button>
+        <button type="button" data-variant="2" aria-label="{{მეორე დიზაინი, V2|Second design, V2}}">V2</button>
+      </div>
       <div class="language" role="group" aria-label="{{ენა|Language}}">
         <a href="%%root%%ka/index.html" data-locale="ka" hreflang="ka" lang="ka" aria-label="ქართული">KA</a>
         <span aria-hidden="true">/</span>

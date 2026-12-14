@@ -11,6 +11,39 @@ const header = $('.header');
 const menuSwitch = $('.burger');
 const dropdowns = $$('.dropdown');
 
+// Both designs share the same elements, forms and listeners. Keep the visible
+// section in place when its size or the height of preceding sections changes.
+const pageRoot = document.documentElement;
+const variants = $$('[data-variant]');
+function applyDesign(design) {
+  pageRoot.dataset.design = design;
+  variants.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.variant === design)));
+  $('meta[name="theme-color"]').content = design === '2' ? '#fcfbf7' : '#070d23';
+  for (const link of $$('[data-locale]')) {
+    const url = new URL(link.href);
+    url.searchParams.set('design', design);
+    link.href = url.href;
+  }
+}
+applyDesign(pageRoot.dataset.design);
+variants.forEach(button => button.addEventListener('click', () => {
+  const design = button.dataset.variant;
+  if (design === pageRoot.dataset.design) return;
+  const inset = header.offsetHeight;
+  const anchor = $$('main > section, .discipline-index, footer')
+    .find(item => item.getBoundingClientRect().bottom > inset + 1);
+  const offset = anchor?.getBoundingClientRect().top - inset;
+  applyDesign(design);
+  const url = new URL(location.href);
+  url.searchParams.set('design', design);
+  history.replaceState(history.state, '', url);
+  const destination = anchor?.classList.contains('discipline-index') ? byId('audiences') : anchor;
+  if (destination && scrollY > 0) {
+    const top = destination.getBoundingClientRect().top - header.offsetHeight;
+    scrollBy(0, top - (anchor === destination ? Math.max(offset, -destination.offsetHeight + 80) : 0));
+  }
+}));
+
 function toggleMenu(open) {
   header.classList.toggle('menu-open', open);
   menuSwitch.setAttribute('aria-expanded', String(open));
@@ -71,6 +104,14 @@ function showSlide(index) {
     slide.inert = i !== current;
     slide.classList.toggle('is-active', i === current);
     slide.setAttribute('aria-hidden', String(i !== current));
+    // Keep one native page heading, even when the first slide is inert.
+    const heading = $('h1,h2', slide);
+    const level = i === current ? 'h1' : 'h2';
+    if (heading.localName !== level) {
+      const replacement = document.createElement(level);
+      replacement.append(...heading.childNodes);
+      heading.replaceWith(replacement);
+    }
   });
   const counter = $('.counter');
   counter.textContent = String(current + 1).padStart(2, '0');
@@ -127,6 +168,11 @@ function filterPrograms(group, animate = false) {
   });
 }
 filters.forEach(b => b.addEventListener('click', () => filterPrograms(b.dataset.filter, true)));
+
+const exampleStages = $$('[data-stage]');
+exampleStages.forEach(button => button.addEventListener('click', () => {
+  exampleStages.forEach(stage => stage.setAttribute('aria-pressed', String(stage === button)));
+}));
 
 const panel = $('#panel');
 const content = $('.panel-body');
@@ -190,6 +236,7 @@ function navigateTo(target, link) {
 // Locale links carry only the view, never personal form values.
 function localeLink(link) {
   const url = new URL(link.getAttribute('href'), location.href);
+  url.searchParams.set('design', pageRoot.dataset.design);
   if (current) url.searchParams.set('slide',current);
   if (audience !== 'all') url.searchParams.set('for',audience);
   if (panel.open) url.searchParams.set('view',content.dataset.id);
@@ -240,6 +287,9 @@ function restoreSection() {
   }
 }
 window.addEventListener('hashchange', restoreSection);
+window.addEventListener('popstate', () => {
+  applyDesign(new URLSearchParams(location.search).get('design') === '1' ? '1' : '2');
+});
 if (initial.has('expanded')) {
   const expanded = initial.get('expanded').split(',');
   services.forEach(s => { s.open = expanded.includes(s.id); });

@@ -1,11 +1,11 @@
 # Local brand originals and project planning
 /hepi-brandbook/
 /hepi-logo.jpg
-/assets/hepi-dark.png
 /HEPI-sitemap.md
 
 # Local previews and delivery archives
 /preview/
+/.unslop-anything/
 /HEPI-homepage.zip
 
 # Local settings and dependencies

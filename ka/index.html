@@ -6,16 +6,23 @@
   <title>HEPI — სწავლება, კონსალტინგი და ტექნოლოგია</title>
   <meta name="description" content="HEPI ეხმარება ბიზნესის მფლობელებს, მენეჯერებსა და პროფესიონალებს გუნდის განვითარებაში, პროცესების გაუმჯობესებასა და ტექნოლოგიების დანერგვაში.">
   <meta name="theme-color" content="#070d23">
+  <script>
+    document.documentElement.dataset.design = new URLSearchParams(location.search).get('design') === '1' ? '1' : '2';
+  </script>
   <link rel="icon" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/favicon-180.png">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../edition.css">
   <script src="../script.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">მთავარ შინაარსზე გადასვლა</a>
 <header class="header" id="header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="HEPI — მთავარი"><img src="../assets/hepi.png" width="346" height="104" alt="HEPI"></a>
+    <a class="brand" href="#top" aria-label="HEPI, მთავარი">
+      <img class="original" src="../assets/hepi.png" width="346" height="104" alt="HEPI">
+      <img class="edition" src="../assets/hepi-dark.png" width="346" height="104" alt="HEPI">
+    </a>
     <nav id="nav" aria-label="მთავარი მენიუ">
       <a class="mobile-link" href="#top">მთავარი</a>
       <details class="dropdown">
@@ -41,6 +48,10 @@
       <a class="mobile-link" href="#contact">კონტაქტი <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </nav>
     <div class="header-end">
+      <div class="design-picker" role="group" aria-label="დიზაინის არჩევა">
+        <button type="button" data-variant="1" aria-label="პირველი დიზაინი, V1">V1</button>
+        <button type="button" data-variant="2" aria-label="მეორე დიზაინი, V2">V2</button>
+      </div>
       <div class="language" role="group" aria-label="ენა">
         <a href="../ka/index.html" data-locale="ka" aria-current="page" hreflang="ka" lang="ka" aria-label="ქართული">KA</a>
         <span aria-hidden="true">/</span>
@@ -55,16 +66,26 @@
 <section class="hero" aria-label="HEPI-ის მიმართულებები" aria-roledescription="სლაიდები">
   <div class="slides" aria-live="polite">
     <div class="slide is-active" data-key="growth">
-      <div class="scene"><img class="scenery" src="../assets/images/window.jpg" alt="" fetchpriority="high"></div>
+      <div class="scene">
+        <img class="scenery original" src="../assets/images/window.jpg" alt="" loading="lazy" fetchpriority="high">
+        <img class="architecture edition" src="../assets/images/pavilion.webp" width="1536" height="1024" alt="" loading="lazy" fetchpriority="high">
+      </div>
       <div class="wrap hero-copy">
         <div class="kicker" lang="en"><i class="rhythm" aria-hidden="true"><i></i><i></i><i></i><i></i></i>Human–AI Empowerment</div>
-        <h1><span class="line">ბიზნესის ზრდა</span> <span class="line">ადამიანებით იწყება<span>.</span></span></h1>
-        <p>HEPI აერთიანებს სწავლებას, კონსალტინგსა და ტექნოლოგიას თქვენი გუნდისა და ბიზნესის განვითარებისთვის.</p>
+        <h1>
+          <span class="original"><span class="line">ბიზნესის ზრდა</span> <span class="line">ადამიანებით იწყება<span>.</span></span></span>
+          <span class="edition"><span class="line">ადამიანები და AI</span> <span class="line">ყოველდღიურ საქმეში</span></span>
+        </h1>
+        <p class="original">HEPI აერთიანებს სწავლებას, კონსალტინგსა და ტექნოლოგიას თქვენი გუნდისა და ბიზნესის განვითარებისთვის.</p>
+        <p class="edition">ვასწავლით გუნდებს AI-ის გამოყენებას, ვაანალიზებთ სამუშაო პროცესებს და თქვენთან ერთად ვნერგავთ ცვლილებებს.</p>
         <a class="btn btn-peach" href="#services">გაეცანით სერვისებს <svg class="icon i-south" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
       </div>
     </div>
     <div class="slide" data-key="management" inert aria-hidden="true">
-      <div class="scene"><img class="scenery" src="../assets/images/boardroom.jpg" alt="" fetchpriority="low"></div>
+      <div class="scene">
+        <img class="scenery original" src="../assets/images/boardroom.jpg" alt="" loading="lazy" fetchpriority="low">
+        <img class="architecture edition" src="../assets/images/staircase.webp" width="1536" height="1024" alt="" loading="lazy" fetchpriority="low">
+      </div>
       <div class="wrap hero-copy">
         <div class="kicker" lang="en"><i class="rhythm" aria-hidden="true"><i></i><i></i><i></i><i></i></i>Productivity</div>
         <h2><span class="line">სად იკარგება</span> <span class="line">გუნდის დრო<span>?</span></span></h2>
@@ -73,7 +94,10 @@
       </div>
     </div>
     <div class="slide" data-key="learning" inert aria-hidden="true">
-      <div class="scene"><img class="scenery" src="../assets/images/workshop.jpg" alt="" fetchpriority="low"></div>
+      <div class="scene">
+        <img class="scenery original" src="../assets/images/workshop.jpg" alt="" loading="lazy" fetchpriority="low">
+        <img class="architecture edition" src="../assets/images/forum.webp" width="1536" height="1024" alt="" loading="lazy" fetchpriority="low">
+      </div>
       <div class="wrap hero-copy">
         <div class="kicker" lang="en"><i class="rhythm" aria-hidden="true"><i></i><i></i><i></i><i></i></i>Innovation</div>
         <h2><span class="line">ახალი უნარები</span> <span class="line">რეალურ სამუშაოში<span>.</span></span></h2>
@@ -93,6 +117,27 @@
   </div>
 </section>
 
+<div class="discipline-index edition">
+  <div class="wrap">
+    <a href="#programs">
+      <svg class="plan" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path d="M5 49V32l10 -5v17z"/><path d="M16 49V25l10 -5v24z"/><path d="M27 49V18l10 -5v31z"/><path d="M38 49V11l10 -5v38z"/></svg>
+      <span>სწავლება<small>კურსები და ვორქშოფები</small></span>
+    </a>
+    <a href="#consulting">
+      <svg class="plan" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path d="M5 10l20 -6v33l-20 6z"/><path d="M13 13l20 -6v33l-20 6z"/><path d="M21 16l20 -6v33l-20 6z"/><path d="M29 19l20 -6v33l-20 6z"/></svg>
+      <span>კონსალტინგი<small>გეგმა და დანერგვა</small></span>
+    </a>
+    <a href="#platform">
+      <svg class="plan" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path d="M4 16l24 -12 24 12 -24 12z"/><path d="M4 24l24 -12 24 12 -24 12z"/><path d="M4 32l24 -12 24 12 -24 12z"/><path d="M4 40l24 -12 24 12 -24 12z"/></svg>
+      <span>პლატფორმა<small>მზადდება</small></span>
+    </a>
+    <a href="#diagnostics">
+      <svg class="plan" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path d="M5 28a12 21 0 1 1 24 0a12 21 0 1 1 -24 0"/><path d="M12 28a12.5 21 0 1 1 25 0a12.5 21 0 1 1 -25 0"/><path d="M19 28a13 21 0 1 1 26 0a13 21 0 1 1 -26 0"/><path d="M26 28a13.5 21 0 1 1 27 0a13.5 21 0 1 1 -27 0"/></svg>
+      <span>დიაგნოსტიკა<small>პროცესების ანალიზი</small></span>
+    </a>
+  </div>
+</div>
+
 <section id="audiences" class="wrap audience section">
   <div class="section-head">
     <h2>ვისთვისაა HEPI</h2>
@@ -101,15 +146,15 @@
   <div class="audience-grid">
     <button type="button" class="portrait" id="business" data-open="owners">
       <img src="../assets/images/business.jpg" alt="" width="850" height="567">
-      <span class="portrait-content"><strong>ბიზნესისთვის</strong><span class="circle"><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
+      <span class="portrait-content"><strong>ბიზნესისთვის</strong><span class="edition">მართვის სისტემის შეფასება და გუნდის მომზადება</span><span class="circle"><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
     </button>
     <button type="button" class="portrait" id="professionals" data-open="managers">
       <img src="../assets/images/professionals.jpg" alt="" width="850" height="567">
-      <span class="portrait-content"><strong>პროფესიონალებისთვის</strong><span class="circle"><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
+      <span class="portrait-content"><strong>პროფესიონალებისთვის</strong><span class="edition">გუნდის მართვა და ფინანსური ანალიზი</span><span class="circle"><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
     </button>
     <button type="button" class="portrait" id="personal" data-open="individuals">
       <img src="../assets/images/personal.jpg" alt="" width="850" height="567">
-      <span class="portrait-content"><strong>პიროვნული განვითარებისთვის</strong><span class="circle"><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
+      <span class="portrait-content"><strong>პიროვნული განვითარებისთვის</strong><span class="edition">დროის მართვა და ციფრული უნარები</span><span class="circle"><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
     </button>
   </div>
 </section>
@@ -153,7 +198,7 @@
 </section>
 
 <section id="approach" class="approach">
-  <div class="approach-view"><img src="../assets/images/studio.jpg" loading="lazy" alt="" width="1300" height="867"></div>
+  <div class="approach-view original"><img src="../assets/images/studio.jpg" loading="lazy" alt="" width="1300" height="867"></div>
   <div class="wrap">
     <div class="approach-body">
       <div class="kicker"><i class="rhythm" aria-hidden="true"><i></i><i></i><i></i><i></i></i>როგორ ვმუშაობთ</div>
@@ -165,6 +210,43 @@
         <li>გუნდთან ერთად ვცდით ახალ წესს და ვადარებთ პასუხის დროს ცვლილებამდე და შემდეგ.</li>
       </ol>
     </div>
+    <figure class="example edition">
+      <div class="compare" role="group" aria-label="წერილის დამუშავების მაგალითი">
+        <button type="button" aria-pressed="true" data-stage="before">ცვლილებამდე</button>
+        <button type="button" aria-pressed="false" data-stage="after">ცვლილების შემდეგ</button>
+      </div>
+      <div class="sequence" aria-live="polite">
+        <div class="handoff">
+          <svg class="icon i-mail" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="1.5"/><path d="m3 6 9 7 9-7"/></svg>
+          <div>
+            <strong>კლიენტის წერილი</strong>
+            <p>კლიენტი ფასის შეთავაზებას ითხოვს.</p>
+          </div>
+        </div>
+        <div class="handoff">
+          <svg class="icon i-inbox" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13l4-9h12l4 9v7H2zM2 13h6l2 3h4l2-3h6"/></svg>
+          <div>
+            <strong>გუნდის საერთო ფოსტა</strong>
+            <p class="before">წერილს ყველა ხედავს, მაგრამ არავინ იცის, ვის ევალება პასუხი.</p>
+            <p class="after">ახალი წერილი მორიგე მენეჯერს გადაეცემა.</p>
+          </div>
+        </div>
+        <div class="handoff before">
+          <svg class="icon i-clock" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+          <div>
+            <strong>კლიენტი ელოდება</strong>
+            <p>წერილი უპასუხოდ რჩება, სანამ ვინმე არ აიღებს პასუხისმგებლობას.</p>
+          </div>
+        </div>
+        <div class="handoff after">
+          <svg class="icon i-reply" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l-6 6 6 6M3 11h10q8 0 8 8"/></svg>
+          <div>
+            <strong>მენეჯერი პასუხობს</strong>
+            <p>მენეჯერი კლიენტს შეთავაზებას უგზავნის და წერილს პასუხგაცემულად მონიშნავს.</p>
+          </div>
+        </div>
+      </div>
+    </figure>
   </div>
 </section>
 
