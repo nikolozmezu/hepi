@@ -1,0 +1,80 @@
+<section id="programs" class="wrap section programs">
+  <div class="section-head">
+    <h2>{{სასწავლო პროგრამები|Training programs}}</h2>
+    <a class="text-link" href="#contact" data-topic="team">{{ტრენინგი გუნდისთვის|Training for your team}} [icon:diagonal]</a>
+  </div>
+  <div class="filters" role="group" aria-label="{{პროგრამები აუდიტორიის მიხედვით|Programs by audience}}">
+    <button type="button" data-filter="all" aria-pressed="true">{{ყველა|All}}</button>
+    <button type="button" data-filter="owners" aria-pressed="false">{{ბიზნესისთვის|Business owners}}</button>
+    <button type="button" data-filter="managers" aria-pressed="false">{{პროფესიონალებისთვის|Professionals}}</button>
+    <button type="button" data-filter="individuals" aria-pressed="false">{{პიროვნული განვითარებისთვის|Personal development}}</button>
+  </div>
+  <div class="program-list" aria-live="polite">
+    <button type="button" class="program" data-groups="owners managers" data-open="leadership">
+      <img src="%%root%%assets/images/team.jpg" loading="lazy" alt="">
+      <span class="program-title">{{გუნდის მართვა და დელეგირება|Team leadership and delegation}}</span>
+      <span class="program-format">{{ტრენინგი|Training}}</span>
+      <span class="circle">[icon:diagonal]</span>
+    </button>
+    <button type="button" class="program" data-groups="managers individuals" data-open="ai-work">
+      <img src="%%root%%assets/images/analysis.jpg" loading="lazy" alt="">
+      <span class="program-title">{{AI ყოველდღიურ სამუშაოში|AI in everyday work}}</span>
+      <span class="program-format">{{ვორქშოფი|Workshop}}</span>
+      <span class="circle">[icon:diagonal]</span>
+    </button>
+    <button type="button" class="program" data-groups="owners managers" data-open="finance">
+      <img src="%%root%%assets/images/course.jpg" loading="lazy" alt="">
+      <span class="program-title">{{ფინანსები მენეჯერებისთვის|Finance for managers}}</span>
+      <span class="program-format">{{მასტერკლასი|Masterclass}}</span>
+      <span class="circle">[icon:diagonal]</span>
+    </button>
+  </div>
+</section>
+
+<template id="leadership">
+  <p class="eyebrow">{{ტრენინგი|Training}}</p>
+  <h2>{{გუნდის მართვა და დელეგირება|Team leadership and delegation}}</h2>
+  <p>{{ბიზნესის მფლობელებისა და მენეჯერებისთვის, რომლებსაც სურთ გუნდში გადაწყვეტილებებისა და პასუხისმგებლობების უკეთ განაწილება.|For founders and managers who want to share responsibility and decision-making with their teams.}}</p>
+  <h3>{{რაზე იმუშავებთ|What you’ll practise}}</h3>
+  <ul>
+    <li>{{რომელი ამოცანის გადაბარება ღირს და ვისთვის|Choosing what to delegate and to whom}}</li>
+    <li>{{როგორ შევთანხმდეთ შედეგსა და ვადაზე|Agreeing on the outcome and deadline}}</li>
+    <li>{{როგორ მივცეთ უკუკავშირი კონკრეტულ სამუშაოზე|Giving feedback on a specific piece of work}}</li>
+  </ul>
+</template>
+<template id="ai-work">
+  <p class="eyebrow">{{ვორქშოფი|Workshop}}</p>
+  <h2>{{AI ყოველდღიურ სამუშაოში|AI in everyday work}}</h2>
+  <p>{{მონაწილეები ერთი სამუშაო ამოცანის მაგალითზე გამოცდიან, სად ეხმარებათ AI და როდის სჭირდება შედეგს ადამიანის შეფასება.|Work through a real task to see where AI helps and where you need to apply your own judgment.}}</p>
+  <h3>{{რაზე იმუშავებთ|What you’ll practise}}</h3>
+  <ul>
+    <li>{{ინსტრუქციის შედგენა ამოცანისა და კონტექსტის მიხედვით|Writing clear instructions for the task at hand}}</li>
+    <li>{{ანონიმური ჩანაწერებიდან ანგარიშის მონახაზის მომზადება|Preparing a draft report from anonymised notes}}</li>
+    <li>{{ფაქტების გადამოწმება პირველწყაროსთან|Checking statements against source material}}</li>
+  </ul>
+</template>
+<template id="finance">
+  <p class="eyebrow">{{მასტერკლასი|Masterclass}}</p>
+  <h2>{{ფინანსები მენეჯერებისთვის|Finance for managers}}</h2>
+  <p>{{მათთვის, ვინც გუნდის ბიუჯეტს გეგმავს და სურს ფინანსური ანგარიშების უკეთ წაკითხვა.|For people managing a team budget who want to understand their financial reports.}}</p>
+  <h3>{{რაზე იმუშავებთ|What you’ll practise}}</h3>
+  <ul>
+    <li>{{შემოსავლებისა და ხარჯების შედარება პერიოდების მიხედვით|Comparing revenue and costs across periods}}</li>
+    <li>{{გეგმასა და ფაქტობრივ შედეგს შორის განსხვავების ახსნა|Explaining differences between a plan and actual results}}</li>
+    <li>{{გუნდისთვის გასაგები ფინანსური მიმოხილვის მომზადება|Preparing a financial summary for your team}}</li>
+  </ul>
+</template>
+
+<template id="training-request">
+  <div class="request" id="register">
+    <h3>{{შემდეგი ჯგუფი|Next group}}</h3>
+    <p>{{თარიღი ჯერ არ გამოცხადებულა. დაგვიტოვეთ მოთხოვნა, რომ ჯგუფის გახსნისას მიიღოთ დეტალები.|Dates have not been announced. Request details for the next group.}}</p>
+    <form class="mail-form compact" method="post">
+      <label>{{სახელი და გვარი|Full name}}<input name="name" required autocomplete="name" maxlength="90"></label>
+      <label>{{ელფოსტა|Email}}<input type="email" name="email" required autocomplete="email" maxlength="160"></label>
+      <button class="btn btn-navy" type="submit">{{წერილის მომზადება|Prepare email}} [icon:mail]</button>
+      <small>{{მოთხოვნას თქვენი ელფოსტიდან გაგზავნით. ადგილის დასაჯავშნად საჭიროა ჯგუფის დადასტურება.|Send the request from your email app. This does not reserve a seat.}}</small>
+    </form>
+    <a class="text-link" href="#contact" data-topic="team">{{ტრენინგი გუნდისთვის|Request team training}} [icon:arrow]</a>
+  </div>
+</template>
