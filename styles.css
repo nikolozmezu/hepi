@@ -131,8 +131,15 @@ h3 { line-height: 1.45; font-weight: 600; letter-spacing: -.03em }
 .pager .circle:first-child .icon { transform:rotate(180deg) }
 .counter { margin-left:14px }
 .rail { height:2px; width:108px; position:relative; background:#ffffff38 }
-.rail i { position:absolute; inset:0; width:calc(100%/3); background:var(--peach); transition:transform .4s var(--ease) }
+.rail i { position:absolute; inset:0; background:var(--peach); transform-origin:left; transform:scaleX(0) }
 .total { color:#acb4c5 }
+.playback {
+  display:grid; place-items:center; flex:none; width:44px; height:44px; margin-left:-6px;
+  pointer-events:auto; color:var(--white); border-radius:50%; transition:color .2s,background .2s
+}
+.playback .icon { width:18px; height:18px }
+.playback:not(.paused) .i-play,.playback.paused .i-pause { display:none }
+.playback:is(:hover,:focus-visible) { color:var(--peach); background:#ffffff17 }
 
 /* Audience entrances */
 .audience { padding-block:clamp(46px,4.5vw,84px) var(--section) }
@@ -442,7 +449,6 @@ dialog::backdrop { background:rgba(2,8,26,.68) }
 .is-active .hero-copy p { animation:raise .52s var(--ease) .24s backwards }
 .is-active .hero-copy .btn { animation:raise .48s var(--ease) .31s backwards }
 .pager { --rise:10px; animation:raise .48s var(--ease) .36s backwards }
-.rail { transform-origin:left; animation:draw .65s var(--ease) .42s backwards }
 .scenery { scale:1.065; transition:scale 0s .46s }
 .is-active .scenery { scale:1; transition:scale 1.6s var(--settle) }
 @starting-style { .is-active .scenery { scale:1.065 } }

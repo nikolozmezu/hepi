@@ -1,5 +1,5 @@
 <section class="hero" aria-label="{{HEPI-ის მიმართულებები|Explore HEPI}}" aria-roledescription="{{სლაიდები|carousel}}">
-  <div class="slides" aria-live="polite">
+  <div class="slides" aria-live="off">
     <div class="slide is-active" data-key="growth">
       <div class="scene"><img class="scenery" src="%%root%%assets/images/window.jpg" alt="" fetchpriority="high"></div>
       <div class="wrap hero-copy">
@@ -32,9 +32,12 @@
     <div class="pager">
       <button class="circle" aria-label="{{წინა სლაიდი|Previous slide}}" data-step="-1">[icon:arrow]</button>
       <button class="circle" aria-label="{{შემდეგი სლაიდი|Next slide}}" data-step="1">[icon:arrow]</button>
-      <span class="counter" aria-live="polite">01</span>
+      <span class="counter">01</span>
       <div class="rail" aria-hidden="true"><i></i></div>
       <span class="total">03</span>
+      <button type="button" class="playback" hidden
+        data-pause="{{ავტომატური გადართვის შეჩერება|Pause slideshow}}"
+        data-play="{{ავტომატური გადართვის გაგრძელება|Resume slideshow}}">[icon:pause][icon:play]</button>
     </div>
   </div>
 </section>

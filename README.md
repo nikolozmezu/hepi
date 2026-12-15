@@ -4,6 +4,8 @@
 
 HEPI’s bilingual site introduces its training, consulting and technology services. Open [index.html](index.html) locally for Georgian or [en/index.html](en/index.html) for English. All images and fonts are included.
 
+The homepage cycles through three slides every six seconds. When the bar fills, the slide advances and the bar retracts. Use the pause button to stop or resume playback. The arrows, keyboard and swipes reset the timer for the selected slide.
+
 The first internal page, For Business Owners, is available in [Georgian](ka/business/index.html) and [English](en/business/index.html). Compare an example delivery process before and after a change, choose a service and prepare an enquiry. Other destinations still open sections or dialogs on the homepage.
 
 ## Editing the site

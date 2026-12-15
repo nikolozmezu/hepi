@@ -69,56 +69,122 @@ if ('IntersectionObserver' in window) {
     .forEach(element => entrances.observe(element));
 }
 
-// Manual slideshow. Visitors can take as long as they want to read.
-const slides = $$('.slide');
+// The progress animation is the only clock for the homepage carousel.
+const deck = $('.slides');
 let current = 0;
-function showSlide(index) {
-  const direction = Math.sign(index - current);
-  current = (index + slides.length) % slides.length;
-  slides.forEach((slide, i) => {
-    slide.inert = i !== current;
-    slide.classList.toggle('is-active', i === current);
-    slide.setAttribute('aria-hidden', String(i !== current));
-    // Keep one native page heading, even when the first slide is inert.
-    const heading = $('h1,h2', slide);
-    const level = i === current ? 'h1' : 'h2';
-    if (heading.localName !== level) {
-      const replacement = document.createElement(level);
-      replacement.append(...heading.childNodes);
-      heading.replaceWith(replacement);
-    }
-  });
-  const counter = $('.counter');
-  counter.textContent = String(current + 1).padStart(2, '0');
-  counter.animate?.([
-    {opacity:0, transform:'translateY(' + direction * 8 + 'px)'},
-    {opacity:1, transform:'translateY(0)'}
-  ], {duration:280, easing:'ease-out'});
-  $('.rail i').style.transform = 'translateX(' + current * 100 + '%)';
-}
-$$('[data-step]').forEach(button => {
-  button.addEventListener('click', () => showSlide(current + Number(button.dataset.step)));
-});
-const hero = $('.slides')?.closest('.hero');
-hero?.addEventListener('keydown', event => {
-  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-    const direction = event.key === 'ArrowLeft' ? -1 : 1;
-    event.preventDefault();
-    if (event.target.closest('.slide')) $('.pager button').focus({preventScroll:true});
-    showSlide(current + direction);
+if (deck) {
+  const hero = deck.closest('.hero');
+  const slides = $$('.slide', deck);
+  const counter = $('.counter', hero);
+  const bar = $('.rail i', hero);
+  const playback = $('.playback', hero);
+  const slideDuration = 6000;
+  let paused = initial.get('paused') === '1';
+  let inView = true;
+  let swipe = null;
+  let cycle;
+
+  function syncPlayback() {
+    const hold = paused || document.hidden || !inView || swipe !== null || deck.contains(document.activeElement);
+    if (hold && cycle.playState === 'running') cycle.pause();
+    if (!hold && cycle.playState === 'paused') cycle.play();
   }
-});
-// Keep a swipe on the same surface while the outgoing slide fades away.
-let swipe;
-hero?.addEventListener('touchstart', e => { swipe = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
-hero?.addEventListener('touchcancel', () => { swipe = null; }, {passive:true});
-hero?.addEventListener('touchend', e => {
-  if (!swipe || !e.changedTouches.length) return;
-  const dx = e.changedTouches[0].clientX - swipe.clientX;
-  const dy = e.changedTouches[0].clientY - swipe.clientY;
-  if (Math.abs(dx) > 55 && Math.abs(dx) > 1.6 * Math.abs(dy)) showSlide(current + (dx > 0 ? -1 : 1));
-  swipe = null;
-}, {passive:true});
+
+  function startCycle(rewind) {
+    if (cycle) {
+      cycle.onfinish = null;
+      cycle.cancel();
+    }
+    // Retract the full bar during the crossfade. A manual change starts at zero.
+    const frames = [
+      {transform:'scaleX(0)', offset:rewind ? 0.05 : 0},
+      {transform:'scaleX(1)'}
+    ];
+    if (rewind) frames.unshift({transform:'scaleX(1)', easing:'ease-out'});
+    cycle = bar.animate(frames, {duration:slideDuration, fill:'forwards'});
+    cycle.onfinish = () => showSlide(current + 1, true);
+    syncPlayback();
+  }
+
+  function showSlide(index, automatic = false) {
+    const direction = Math.sign(index - current);
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.inert = i !== current;
+      slide.classList.toggle('is-active', i === current);
+      slide.setAttribute('aria-hidden', String(i !== current));
+      // Keep one native page heading, even when the first slide is inert.
+      const heading = $('h1,h2', slide);
+      const level = i === current ? 'h1' : 'h2';
+      if (heading.localName !== level) {
+        const replacement = document.createElement(level);
+        replacement.append(...heading.childNodes);
+        heading.replaceWith(replacement);
+      }
+    });
+    counter.textContent = String(current + 1).padStart(2, '0');
+    counter.animate?.([
+      {opacity:0, transform:'translateY(' + direction * 8 + 'px)'},
+      {opacity:1, transform:'translateY(0)'}
+    ], {duration:280, easing:'ease-out'});
+    startCycle(automatic);
+  }
+
+  function updateControl() {
+    playback.classList.toggle('paused', paused);
+    const label = paused ? playback.dataset.play : playback.dataset.pause;
+    playback.setAttribute('aria-label', label);
+    playback.title = label;
+    deck.setAttribute('aria-live', paused ? 'polite' : 'off');
+  }
+  playback.addEventListener('click', () => {
+    paused = !paused;
+    updateControl();
+    syncPlayback();
+  });
+  $$('[data-step]',hero).forEach(button => {
+    button.addEventListener('click', () => showSlide(current + Number(button.dataset.step)));
+  });
+  hero.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    if (deck.contains(event.target)) $('[data-step]',hero).focus({preventScroll:true});
+    showSlide(current + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+  hero.addEventListener('touchstart', e => {
+    swipe = e.touches.length === 1 ? e.touches[0] : null;
+    syncPlayback();
+  }, {passive:true});
+  hero.addEventListener('touchcancel', () => {
+    swipe = null;
+    syncPlayback();
+  }, {passive:true});
+  hero.addEventListener('touchend', e => {
+    const start = swipe;
+    swipe = null;
+    if (start && e.changedTouches.length) {
+      const dx = e.changedTouches[0].clientX - start.clientX;
+      const dy = e.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > 1.6 * Math.abs(dy)) showSlide(current + (dx > 0 ? -1 : 1));
+    }
+    syncPlayback();
+  }, {passive:true});
+
+  const startSlide = Number(initial.get('slide'));
+  if (Number.isInteger(startSlide) && startSlide > 0 && startSlide < slides.length) showSlide(startSlide);
+  else startCycle(false);
+  updateControl();
+  playback.hidden = false;
+  document.addEventListener('visibilitychange', syncPlayback);
+  deck.addEventListener('focusin', syncPlayback);
+  deck.addEventListener('focusout', syncPlayback);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      inView = entries[entries.length - 1].isIntersecting;
+      syncPlayback();
+    }).observe(hero);
+  }
+}
 
 const filters = $$('.filters button');
 const rows = $$('.program');
@@ -230,6 +296,7 @@ function pageLink(link) {
   const url = new URL(link.getAttribute('href'), location.href);
   if (workflow && !byId('after').hidden) url.searchParams.set('flow','after');
   if (current) url.searchParams.set('slide',current);
+  if ($('.playback.paused')) url.searchParams.set('paused','1');
   if (audience !== 'all') url.searchParams.set('for',audience);
   if (panel.open) url.searchParams.set('view',content.dataset.id);
   if (topics.value !== 'general') url.searchParams.set('topic',topics.value);
@@ -284,8 +351,6 @@ if (initial.has('expanded')) {
   const expanded = initial.get('expanded').split(',');
   services.forEach(s => { s.open = expanded.includes(s.id); });
 }
-const startSlide = Number(initial.get('slide'));
-if (Number.isInteger(startSlide) && startSlide > 0 && startSlide < slides.length) showSlide(startSlide);
 filterPrograms(initial.get('for'));
 if (initial.has('topic')) showContactTopic(initial.get('topic'));
 restoreSection();
