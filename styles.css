@@ -161,16 +161,10 @@ h3 { line-height: 1.45; font-weight: 600; letter-spacing: -.03em }
 .pager .circle { pointer-events:auto }
 .pager .circle:first-child .icon { transform:rotate(180deg) }
 .counter { margin-left:14px }
-.rail { height:2px; width:108px; position:relative; background:#ffffff38 }
-.rail i { position:absolute; inset:0; background:var(--peach); transform-origin:left; transform:scaleX(0) }
+.rail { display:flex; gap:6px; height:2px; width:120px }
+.rail span { flex:1; background:#ffffff4d }
+.rail i { display:block; height:100%; background:var(--peach); transform-origin:left; transform:scaleX(0) }
 .total { color:#acb4c5 }
-.playback {
-  display:grid; place-items:center; flex:none; width:44px; height:44px; margin-left:-6px;
-  pointer-events:auto; color:var(--white); border-radius:50%; transition:color .2s,background .2s
-}
-.playback .icon { width:18px; height:18px }
-.playback:not(.paused) .i-play,.playback.paused .i-pause { display:none }
-.playback:is(:hover,:focus-visible) { color:var(--peach); background:#ffffff17 }
 
 /* Audience entrances */
 .audience { padding-block:clamp(46px,4.5vw,84px) var(--section) }
@@ -402,7 +396,7 @@ dialog::backdrop { background:rgba(2,8,26,.68) }
   .hero-controls { bottom:22px }
   .pager { font-size:12px; gap:9px }
   .pager .circle { border-color:#ffffffac }
-  .rail { width:68px }
+  .rail { width:92px; gap:4px }
   .total { color:#d1d7e2 }
   .counter { margin-left:8px }
   .audience { padding-block:44px 52px }

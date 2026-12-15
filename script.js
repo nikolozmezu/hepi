@@ -86,37 +86,39 @@ if (deck) {
   const hero = deck.closest('.hero');
   const slides = $$('.slide', deck);
   const counter = $('.counter', hero);
-  const bar = $('.rail i', hero);
-  const playback = $('.playback', hero);
+  const bars = $$('.rail i', hero);
   const slideDuration = 6000;
-  let paused = initial.get('paused') === '1';
+  let speed = matchMedia('(hover:hover)').matches && hero.matches(':hover') ? 0.5 : 1;
   let inView = true;
   let swipe = null;
   let cycle;
 
   function syncPlayback() {
-    const hold = paused || document.hidden || !inView || swipe !== null || deck.contains(document.activeElement);
+    const hold = document.hidden || !inView || swipe !== null || deck.contains(document.activeElement);
     if (hold && cycle.playState === 'running') cycle.pause();
     if (!hold && cycle.playState === 'paused') cycle.play();
   }
 
-  function startCycle(rewind) {
+  function startCycle() {
     if (cycle) {
+      // Retract the outgoing segment from its current fill, even on a manual change.
+      const previous = cycle.effect.target;
+      const progress = cycle.effect.getComputedTiming().progress;
       cycle.onfinish = null;
       cycle.cancel();
+      previous.animate([
+        {transform:'scaleX(' + progress + ')'}, {transform:'scaleX(0)'}
+      ], {duration:300, easing:'ease-out'});
     }
-    // Retract the full bar during the crossfade. A manual change starts at zero.
-    const frames = [
-      {transform:'scaleX(0)', offset:rewind ? 0.05 : 0},
-      {transform:'scaleX(1)'}
-    ];
-    if (rewind) frames.unshift({transform:'scaleX(1)', easing:'ease-out'});
-    cycle = bar.animate(frames, {duration:slideDuration, fill:'forwards'});
-    cycle.onfinish = () => showSlide(current + 1, true);
+    cycle = bars[current].animate([
+      {transform:'scaleX(0)'}, {transform:'scaleX(1)'}
+    ], {duration:slideDuration, fill:'forwards'});
+    cycle.playbackRate = speed;
+    cycle.onfinish = () => showSlide(current + 1);
     syncPlayback();
   }
 
-  function showSlide(index, automatic = false) {
+  function showSlide(index) {
     const direction = Math.sign(index - current);
     current = (index + slides.length) % slides.length;
     slides.forEach((slide, i) => {
@@ -137,21 +139,16 @@ if (deck) {
       {opacity:0, transform:'translateY(' + direction * 8 + 'px)'},
       {opacity:1, transform:'translateY(0)'}
     ], {duration:280, easing:'ease-out'});
-    startCycle(automatic);
+    startCycle();
   }
 
-  function updateControl() {
-    playback.classList.toggle('paused', paused);
-    const label = paused ? playback.dataset.play : playback.dataset.pause;
-    playback.setAttribute('aria-label', label);
-    playback.title = label;
-    deck.setAttribute('aria-live', paused ? 'polite' : 'off');
+  function adjustSpeed(event) {
+    if (event.pointerType === 'touch') return;
+    speed = event.type === 'pointerenter' ? 0.5 : 1;
+    cycle.updatePlaybackRate(speed);
   }
-  playback.addEventListener('click', () => {
-    paused = !paused;
-    updateControl();
-    syncPlayback();
-  });
+  hero.addEventListener('pointerenter', adjustSpeed);
+  hero.addEventListener('pointerleave', adjustSpeed);
   $$('[data-step]',hero).forEach(button => {
     button.addEventListener('click', () => showSlide(current + Number(button.dataset.step)));
   });
@@ -182,9 +179,7 @@ if (deck) {
 
   const startSlide = Number(initial.get('slide'));
   if (Number.isInteger(startSlide) && startSlide > 0 && startSlide < slides.length) showSlide(startSlide);
-  else startCycle(false);
-  updateControl();
-  playback.hidden = false;
+  else startCycle();
   document.addEventListener('visibilitychange', syncPlayback);
   deck.addEventListener('focusin', syncPlayback);
   deck.addEventListener('focusout', syncPlayback);
@@ -306,7 +301,6 @@ function pageLink(link) {
   const url = new URL(link.getAttribute('href'), location.href);
   if (workflow && !byId('after').hidden) url.searchParams.set('flow','after');
   if (current) url.searchParams.set('slide',current);
-  if ($('.playback.paused')) url.searchParams.set('paused','1');
   if (audience !== 'all') url.searchParams.set('for',audience);
   if (panel.open) url.searchParams.set('view',content.dataset.id);
   if (topics.value !== 'general') url.searchParams.set('topic',topics.value);

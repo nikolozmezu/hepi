@@ -6,8 +6,6 @@ const rhythm = '<i class="rhythm" aria-hidden="true">' + '<i></i>'.repeat(4) + '
 const icons = {
   down: '<path d="m6 9 6 6 6-6"/>',
   arrow: '<path d="M3 12h17m-7-7 7 7-7 7"/>',
-  pause: '<path d="M8 5v14M16 5v14" stroke-width="3.4"/>',
-  play: '<path d="M7 4l12 8-12 8z" fill="currentColor"/>',
   diagonal: '<path d="M5 19 19 5M6 5h13v13"/>',
   south: '<path d="M12 3v17M5 13l7 7 7-7"/>',
   plus: '<path d="M4 12h16M12 4v16"/>',
