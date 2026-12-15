@@ -10,6 +10,16 @@ const narrow = matchMedia('(max-width: 1120px)');
 const header = $('.header');
 const menuSwitch = $('.burger');
 const dropdowns = $$('.dropdown');
+
+// Separate thresholds avoid replaying the reveal on small scroll reversals.
+function syncHeaderBrand() {
+  const y = window.scrollY;
+  if (y > 32 || y < 8) header.classList.toggle('is-scrolled', y > 32);
+}
+syncHeaderBrand();
+window.addEventListener('scroll', syncHeaderBrand, {passive:true});
+window.addEventListener('pageshow', syncHeaderBrand);
+
 // Clean directory URLs on the hosted site. File previews need explicit index files.
 if (location.protocol !== 'file:') {
   for (const link of $$('a[href*="index.html"]')) {
@@ -40,10 +50,10 @@ document.addEventListener('keydown', event => {
   const opened = dropdowns.find(drop => drop.open);
   if (opened) {
     opened.open = false;
-    $('summary', opened).focus();
+    $('summary', opened).focus({preventScroll:true});
   } else if (header.classList.contains('menu-open')) {
     toggleMenu(false);
-    menuSwitch.focus();
+    menuSwitch.focus({preventScroll:true});
   }
 });
 document.addEventListener('focusin', event => {

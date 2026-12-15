@@ -74,7 +74,38 @@ h3 { line-height: 1.45; font-weight: 600; letter-spacing: -.03em }
 .header { background:var(--navy); color:var(--white); position:sticky; top:0; z-index:10; border-bottom:1px solid #ffffff26 }
 .header-inner { height:calc(var(--head) - 1px); gap:clamp(20px, 2.75vw, 56px) }
 .brand { display:flex; align-items:center; min-height:48px; flex:none }
-.brand img { width:clamp(92px,7.55vw,114px) }
+.brand img,.brand-slot { width:clamp(92px,7.55vw,114px) }
+/* Reserve the original wordmark width so revealing the name never moves the menu. */
+.brand-slot {
+  flex:none; --name-width:12.8em; --lift:17px;
+  font:550 clamp(11.5px,.86vw,12.5px)/1.2 var(--latin); letter-spacing:.01em
+}
+.brand-slot .brand { position:relative; height:calc(var(--head) - 12px) }
+.brand-slot img { flex:none; transition:transform .48s var(--settle) .08s }
+.brand-meaning {
+  position:absolute; left:0; top:50%; width:var(--name-width); visibility:hidden;
+  color:#dae2ef; text-align:center; white-space:nowrap; transition:visibility 0s .24s
+}
+.brand-meaning span {
+  display:block; opacity:0; transform:translateY(4px); clip-path:inset(0 100% 0 0);
+  transition:opacity .16s,transform .22s var(--ease),clip-path .22s var(--ease)
+}
+.brand-meaning b { font-weight:750; color:var(--peach) }
+.brand-meaning span:first-child b:last-child { color:#ffebd2 }
+.brand-meaning span + span b { color:#e5f4fc }
+.brand-meaning span + span b:last-child { color:var(--sky) }
+.is-scrolled .brand-slot .brand { width:var(--name-width) }
+.is-scrolled .brand-slot img {
+  transform:translate(calc(var(--name-width) / 2 - 50%),calc(-1 * var(--lift))) scale(.72);
+  transition:transform .55s var(--settle)
+}
+.is-scrolled .brand-meaning { visibility:visible; transition-delay:0s }
+.is-scrolled .brand-meaning span {
+  opacity:1; transform:none; clip-path:inset(0);
+  transition:opacity .25s,transform .45s var(--settle),clip-path .52s var(--ease);
+  transition-delay:.13s
+}
+.is-scrolled .brand-meaning span + span { transition-delay:.32s }
 #nav,.dropdown summary,.header-end,.language { display:flex; align-items:center }
 #nav { gap:clamp(22px,2.25vw,44px); font-size:clamp(14px,1.04vw,16px); font-weight:500 }
 #nav > a,.dropdown summary { transition: color .2s; line-height:1.45; padding-block:14px; white-space:nowrap }
@@ -276,8 +307,12 @@ dialog::backdrop { background:rgba(2,8,26,.68) }
   .portrait-content .circle { width:38px; height:38px }
   .hero-copy { padding-block:65px 124px }
 }
+@media (min-width:1121px) and (max-width:1160px) {
+  .brand-slot { font-size:10.5px }
+}
 @media (max-width:1120px) {
   :root { --head:74px }
+  .brand-slot { --lift:16px }
   #nav { display:none; position:absolute; top:100%; left:0; right:0; max-height:calc(100dvh - var(--head)); overflow-y:auto; padding:5px 5% 26px; background:var(--navy); border-top:1px solid #ffffff38; font-size:17px; box-shadow:0 32px 60px #070d2326 }
   .menu-open #nav { display:block }
   .burger { display:flex; align-items:center; justify-content:center; width:44px; height:44px }
@@ -340,7 +375,8 @@ dialog::backdrop { background:rgba(2,8,26,.68) }
 }
 @media (max-width:740px) {
   :root { --section:54px; --head:68px; --width:calc(100% - 44px) }
-  .brand img { width:86px }
+  .brand img,.brand-slot { width:86px }
+  .brand-slot { --lift:15px; font-size:11px }
   .header-end { gap:9px }
   .header-contact { display:none }
   #nav { padding-inline:22px }
@@ -418,6 +454,7 @@ dialog::backdrop { background:rgba(2,8,26,.68) }
 }
 @media (max-width:370px) {
   :root { --width:calc(100% - 32px) }
+  .brand-slot { font-size:10.5px }
   .hero-copy { padding-top:37px }
   .hero-copy p { font-size:14px }
   .portrait strong { font-size:16px }
