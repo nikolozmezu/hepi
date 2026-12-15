@@ -65,7 +65,7 @@ if ('IntersectionObserver' in window) {
     }
   }, {rootMargin:'0px 0px 18px'});
   $$('.section-head, .portrait, .section-intro, .service, .approach-view, .approach-body, ' +
-     '.steps li, .reply-path li, .filters, .program-list, .story, .about-copy, .studio-copy, #contact-form, .foot-grid')
+     '.steps li, .reply-path li, .filters, .program-list, .story, .about-copy, .studio-copy, .studio-letters, .service-photos, #contact-form, .foot-grid')
     .forEach(element => entrances.observe(element));
 }
 
@@ -102,6 +102,17 @@ function showSlide(index) {
   $('.rail i').style.transform = 'translateX(' + current * 100 + '%)';
 }
 letters.forEach((button, i) => button.addEventListener('click', () => showSlide(i)));
+$$('[data-return]').forEach(button => button.addEventListener('click', () => {
+  const index = letters.findIndex(item => item.dataset.letter === button.dataset.return);
+  if (index < 0) return;
+  showSlide(index);
+  const url = new URL(location.href);
+  url.hash = 'top';
+  url.searchParams.set('slide', index);
+  history.replaceState(history.state, '', url);
+  $('.slide.is-active .btn').focus({preventScroll:true});
+  window.scrollTo({top:0, behavior:'smooth'});
+}));
 $$('[data-step]').forEach(button => {
   button.addEventListener('click', () => showSlide(current + Number(button.dataset.step)));
 });
@@ -133,7 +144,7 @@ let audience = 'all';
 function filterPrograms(group, animate = false) {
   if (group === audience) return;
   // Measure before and after filtering, so retained programs move to their new slots.
-  const previous = animate ? rows.map(row => row.hidden ? null : row.getBoundingClientRect().top) : [];
+  const previous = animate ? rows.map(row => row.hidden ? null : row.getBoundingClientRect()) : [];
   audience = filters.some(b => b.dataset.filter === group) ? group : 'all';
   filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === audience)));
   rows.forEach(row => {
@@ -141,14 +152,15 @@ function filterPrograms(group, animate = false) {
     row.hidden = audience !== 'all' && !row.dataset.groups.split(' ').includes(audience);
   });
   if (!animate) return;
-  const positions = rows.map(row => row.getBoundingClientRect().top);
+  const positions = rows.map(row => row.getBoundingClientRect());
   rows.forEach((row, i) => {
     if (row.hidden) return;
     const entering = previous[i] === null;
-    const offset = entering ? 14 : previous[i] - positions[i];
-    if (!offset) return;
+    const x = entering ? 0 : previous[i].left - positions[i].left;
+    const y = entering ? 14 : previous[i].top - positions[i].top;
+    if (!x && !y) return;
     row.animate?.([
-      {transform:'translateY(' + offset + 'px)', opacity:entering ? 0 : 1},
+      {transform:'translate(' + x + 'px,' + y + 'px)', opacity:entering ? 0 : 1},
       {transform:'none', opacity:1}
     ], {duration:340, delay:entering ? 60 + i * 35 : 0, fill:'backwards', easing:'cubic-bezier(.22,.75,.25,1)'});
   });
@@ -166,7 +178,16 @@ function showView(id) {
   content.dataset.id = id;
   const title = $('h2',content);
   title.id = 'panel-title';
-  if (programs.includes(id)) content.append(byId('training-request').content.cloneNode(true));
+  if (programs.includes(id)) {
+    const photo = $('.program-photo img', rows.find(row => row.dataset.open === id));
+    if (photo) {
+      const cover = document.createElement('div');
+      cover.className = 'panel-image';
+      cover.append(photo.cloneNode());
+      content.prepend(cover);
+    }
+    content.append(byId('training-request').content.cloneNode(true));
+  }
   if (!panel.open) panel.showModal();
   else content.animate?.([{opacity:0, transform:'translateX(14px)'}, {opacity:1, transform:'none'}],
     {duration:260, easing:'ease-out'});

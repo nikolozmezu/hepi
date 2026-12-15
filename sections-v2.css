@@ -1,0 +1,202 @@
+/* An open course catalogue. The photo, format, and title are one button. */
+.programs .section-head { margin-bottom:clamp(16px,2vw,30px) }
+.programs .section-head .text-link { gap:9px }
+.programs .filters { border-bottom:1px solid var(--line); gap:0 clamp(22px,3vw,48px); margin-bottom:clamp(26px,2.45vw,40px) }
+.programs .filters button { padding-block:13px; font-weight:570 }
+.programs .filters button:after { bottom:-1px; height:2px }
+.program-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap); border:0 }
+.program-list .program {
+  padding:0 0 22px; grid-template-columns:1fr auto; gap:0 15px; align-content:start; align-items:start;
+}
+.program-list .program:before { display:none }
+.program-photo { display:block; overflow:hidden; grid-column:1/-1; aspect-ratio:1.39; margin-bottom:21px; border-radius:4px }
+.program-photo img { width:100%; height:100%; aspect-ratio:auto; border-radius:0; transition:scale .6s var(--settle) }
+.program[data-open="ai-work"] img { object-position:58% center }
+.program[data-open="finance"] img { object-position:50% 72% }
+.program-list .program-format { grid-column:1/-1; grid-row:auto; color:#52637a; font-size:14px; font-weight:570; margin-bottom:6px }
+.program-list .program-title { align-self:start; font-weight:590; font-size:clamp(19px,1.56vw,26px); line-height:1.4; text-wrap:pretty }
+.program-list .program .circle { grid-column:2; grid-row:auto; height:36px; width:36px; margin-top:1px }
+.program-list .program:hover .program-title { translate:0 }
+.program-list .program:focus-visible .circle { background:var(--navy); color:white }
+
+/* The main event has a full-bleed photograph. The article has its own reading column. */
+.journal { background:#f0f1ee }
+.journal .stories { grid-template-columns:1.55fr 1fr; gap:clamp(28px,4.1vw,72px) }
+.journal .story button { height:100%; display:flex; flex-direction:column; position:relative }
+.journal .story-label { font-size:14px; line-height:1.3; font-weight:620; margin:0 }
+.journal .story-title {
+  display:block; line-height:1.34; font-weight:600; letter-spacing:-.04em;
+  font-size:clamp(22px,1.86vw,31px); margin:13px 0 22px;
+}
+.journal .story-image { border-radius:4px }
+.journal .feature-copy { display:flex; flex-direction:column; align-items:flex-start }
+.story-link { margin-top:auto; display:inline-flex; gap:10px; align-items:center; font-size:15px; font-weight:640 }
+.story-link .icon { transition:transform .26s }
+#community button { min-height:clamp(410px,35vw,564px); color:white; justify-content:end; padding:clamp(26px,3vw,48px) }
+#community .story-image,#community .story-image:before { position:absolute; inset:0; aspect-ratio:auto }
+#community .story-image:before { content:""; z-index:1; background:linear-gradient(0deg,#040b21f0,#040b2196 45%,#040b2100 82%) }
+#community .story-image img { object-position:center 35% }
+#community .feature-copy { position:relative; z-index:1 }
+#community .story-label { color:#fdd4a2; font-size:clamp(15px,1.3vw,20px) }
+#community .story-title { font-size:clamp(25px,2.2vw,38px); max-width:24ch }
+#community .story-link { color:#f8ecd9 }
+#blog .story-image { width:100%; aspect-ratio:2.03 }
+#blog .story-image img { object-position:center 73% }
+#blog .feature-copy { flex:1; padding-block:24px; border-bottom:1px solid #adb8c2; width:100% }
+.journal .story button:hover .story-label { translate:0 }
+@media (min-width:741px) and (max-width:1070px) {
+  .program-list .program { column-gap:8px }
+  .program-list .program-title { font-size:clamp(17px,1.84vw,20px) }
+  .program-list .program .circle { border:none; width:22px; height:24px }
+  .journal .stories { grid-template-columns:1.2fr 1fr; gap:26px }
+  #community .story-title { font-size:clamp(20px,2.4vw,26px) }
+  #community button { padding:24px }
+  #blog .story-title { font-size:20px }
+  #blog .story-image { aspect-ratio:1.65 }
+}
+@media (max-width:740px) {
+  .programs .filters { margin-bottom:24px; gap:0 16px }
+  .programs .filters button { font-size:13px; padding-block:9px; min-height:42px }
+  .program-list { grid-template-columns:1fr; gap:20px }
+  .program-list .program { grid-template-columns:27% 1fr 23px; column-gap:14px; padding-bottom:20px }
+  .program-photo { grid-column:1; grid-row:1/3; aspect-ratio:1.04; margin:0; align-self:center }
+  .program-list .program-format { grid-column:2; align-self:end; margin:0 0 4px; font-size:13px }
+  .program-list .program-title { grid-column:2; font-size:clamp(16px,3.75vw,21px); letter-spacing:-.04em; line-height:1.32 }
+  .program-list .program .circle { grid-column:3; grid-row:1/3; align-self:center; border:none; width:22px; height:25px }
+  .journal .stories { grid-template-columns:1fr; gap:32px }
+  #community button { min-height:clamp(320px,82vw,370px); padding:23px }
+  #community .story-title { font-size:clamp(19px,4.96vw,27px); margin:11px 0 15px }
+  #community .story-label { font-size:14px }
+  .journal .story-link { font-size:14px }
+  #blog .feature-copy { padding-block:19px 22px }
+  #blog .story-title { font-size:clamp(19px,4.9vw,25px); margin:10px 0 16px }
+}
+@media (max-width:580px) {
+  .programs .filters { display:grid; grid-template-columns:1fr 1fr; gap:0 18px; border:none }
+  .programs .filters button { text-align:left; border-bottom:1px solid var(--line); line-height:1.4 }
+}
+@media (max-width:374px) {
+  .program-list .program { grid-template-columns:24% 1fr 18px; column-gap:10px }
+  .program-list .program-title { font-size:15px }
+  #community button { padding:17px }
+  #community .story-title { font-size:17px }
+}
+/* Keep the four custom letter scenes together, by the story of HEPI. */
+.studio { background:var(--navy); color:var(--white); position:relative; overflow:hidden }
+.studio-inner { display:grid; grid-template-columns:35fr 60fr; gap:5%; align-items:center }
+.studio-copy p { font-size:clamp(16px,1.31vw,21px); line-height:1.67; margin:22px 0; color:#d2dceb; text-wrap:pretty }
+.studio-copy .text-link { color:var(--peach) }
+.studio-letters { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:start }
+.studio-letters button { font:600 clamp(13px,1.04vw,18px)/1.5 var(--latin); color:#dce4f0; padding-block:3px 9px; transition:color .25s }
+.studio-letters svg { width:100%; margin:0 0 16px; display:block; overflow:visible; transition:transform .55s var(--settle) }
+.studio-letters button::after { content:"↗"; display:inline-block; margin-left:.4em; font:normal .94em Arial,sans-serif; color:var(--peach) }
+.studio-letters button:is(:hover,:focus-visible) { color:var(--peach) }
+.studio-letters button:is(:hover,:focus-visible) svg { transform:translateY(-6px) scale(1.07) }
+
+/* Contact and enrolment use the same field treatment. */
+.contact { background:var(--paper); color:var(--navy) }
+.contact:before { display:none }
+.contact .split { grid-template-columns:36fr 57fr; gap:7% }
+.contact .kicker { color:#40526e }
+.contact .kicker:lang(en) { font-size:15px; text-transform:none; letter-spacing:0 }
+.contact .section-intro a { color:var(--navy); font-weight:580; padding-bottom:5px; border-bottom:1px solid #9dabb7 }
+.contact .section-intro a:after { bottom:-1px }
+.contact .section-intro h2 { max-width:16ch; text-wrap:pretty; margin-block:18px 22px }
+.contact small { color:#536177 }
+.contact .mail-form { gap:20px 24px }
+.mail-form label { font-weight:600; color:#273852; line-height:1.5 }
+.contact .mail-form label:focus-within,.compact label:focus-within { color:#1e496c }
+.mail-form :is(input,textarea,select) {
+  background:white; color:var(--navy); border-radius:4px; border:1px solid #b5bfca;
+  padding:12px 14px; margin-top:7px; min-height:49px;
+}
+.mail-form select { cursor:pointer }
+.mail-form textarea { min-height:118px }
+.mail-form :is(input,textarea,select):focus { border-color:#284969; box-shadow:0 0 0 3px #4989bc24 }
+.mail-form .draft { border-color:var(--line) }
+.contact .form-end { gap:20px }
+.contact .form-end small { max-width:220px; font-size:13px }
+.contact .btn,.mail-form .draft .btn { color:white; background:var(--navy); border-radius:4px }
+.contact .btn:before,.mail-form .draft .btn:before { background:#243b5c }
+.mail-form .draft textarea { min-height:155px }
+footer { position:relative }
+footer:before { content:""; position:absolute; inset:0 0 auto; height:3px; background:var(--spectrum) }
+.foot-grid { border-top:0; grid-template-columns:1.28fr 1.1fr 1.14fr .66fr; padding-block:clamp(53px,5vw,80px); gap:4% }
+.foot-brand .brand { width:fit-content }
+.foot-brand .brand img { width:clamp(124px,11vw,180px) }
+.foot-brand p { margin-top:20px; color:#d1deed; line-height:1.6 }
+.foot-grid h3 { margin:0 0 14px; font-weight:620; font-size:16px }
+.foot-grid a:not(.brand) { line-height:1.52; padding-block:7px; color:#c5d0de }
+.foot-base { padding:20px 0; color:#c5d0de }
+.foot-base a .icon { color:var(--peach) }
+
+/* Detail panels keep each photo tied to the programme or audience chosen. */
+#panel { border-radius:5px; width:min(680px,94vw); max-height:92dvh }
+#panel .panel-top { padding:10px 20px; box-shadow:0 2px 12px #111a2606; border-color:#16264914 }
+#panel .panel-body { padding-top:26px }
+#panel .panel-image { aspect-ratio:2.38; border-radius:3px; margin-bottom:24px }
+#panel .panel-body[data-id="ai-work"] .panel-image { aspect-ratio:1.85 }
+#panel .panel-body[data-id="ai-work"] img { object-position:center 29% }
+#panel .panel-body[data-id="finance"] img { object-position:center 75% }
+#panel .panel-body[data-id="article"] img { object-position:center 72% }
+#panel .panel-body h2 { font-size:clamp(25px,2.35vw,35px); line-height:1.32; letter-spacing:-.036em }
+#panel .panel-body h3 { font-size:19px; line-height:1.36 }
+#panel .panel-body ul { list-style:none; padding:0 }
+#panel .panel-body li { display:flex; align-items:baseline; gap:13px }
+#panel .panel-body li:before { content:""; flex:none; width:7px; height:7px; border-right:2px solid #376084; border-top:2px solid #376084; rotate:45deg }
+#panel .panel-links { border-color:#b1bfca }
+#panel .panel-links :is(a,button) { text-align:left; line-height:1.45 }
+#panel .compact .btn { align-self:center }
+#panel .request { border-top:2px solid var(--navy) }
+@media (max-width:1120px) {
+  .studio-inner { grid-template-columns:36fr 60fr; gap:4% }
+  .studio-letters button { font-size:13px }
+  .foot-grid { grid-template-columns:1fr 1.2fr 1.12fr .7fr; gap:3% }
+  .contact .split { grid-template-columns:37fr 58fr; gap:5% }
+  .contact .form-end { gap:12px }
+  .contact .form-end small { max-width:190px }
+}
+@media (max-width:900px) {
+  .studio-inner,.contact .split { grid-template-columns:1fr; gap:35px }
+  .studio-copy p { max-width:660px; font-size:18px; margin:15px 0 8px }
+  .studio-letters { max-width:680px; width:100%; justify-self:center }
+  .studio-letters button { font-size:15px }
+  .foot-grid { grid-template-columns:1fr 1fr; gap:35px }
+  .contact .section-intro h2 { max-width:none; margin-block:12px 5px }
+  .contact .form-end small { max-width:270px }
+}
+@media (max-width:740px) {
+  .studio-inner { gap:21px }
+  .studio-copy p { font-size:16px }
+  .studio-letters button { font-size:13px }
+  .contact .split { gap:25px }
+  .contact .mail-form { gap:16px }
+  .contact .section-intro a { font-size:18px }
+  .contact .form-end { gap:10px }
+  .contact .form-end .btn { width:100% }
+  .contact .form-end small { max-width:none; align-self:center; text-align:center }
+  .foot-grid { padding:43px 0 30px; gap:35px 22px }
+  .foot-grid h3 { font-size:14px; margin-bottom:10px }
+  .foot-grid a:not(.brand),.foot-brand p { font-size:13px }
+  .foot-brand p { margin-top:8px }
+  .foot-base { gap:6px 14px }
+  .foot-base a { max-width:145px }
+  #panel .panel-image { aspect-ratio:1.9; margin-bottom:19px }
+  #panel .panel-body { padding-top:19px }
+  #panel .panel-top { padding:8px 14px }
+}
+@media (max-width:580px) {
+  .studio-letters { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 4%; max-width:392px }
+  .studio-letters svg { margin:0 auto 4px; width:92% }
+  .foot-grid { grid-template-columns:1fr 1fr; column-gap:15px }
+  .foot-brand { grid-column:1/-1; display:flex; gap:clamp(14px,4.8vw,26px); align-items:center }
+  .foot-brand .brand img { width:clamp(80px,22vw,115px) }
+  .foot-brand p { margin:0; font-size:12px }
+  .foot-grid > :nth-child(2) { grid-column:1/-1 }
+  .foot-grid a:not(.brand) { padding-block:8px }
+}
+@media (max-width:374px) {
+  .foot-brand .brand img { width:75px }
+  .foot-grid h3 { font-size:14px }
+  .foot-grid a:not(.brand) { font-size:12px }
+}

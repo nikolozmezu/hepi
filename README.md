@@ -4,14 +4,14 @@
 
 HEPI's bilingual homepage introduces its training, consulting and technology services. Open [index.html](index.html) locally for Georgian or [en/index.html](en/index.html) for English. All images and fonts are included.
 
-Use the V1 and V2 links in the header to compare the original homepage with the illustrated version. Open V2 directly in [Georgian](v2/index.html) or [English](v2/en/index.html). Select H, E, P or I, use the arrow keys inside the carousel, or swipe between the four scenes.
+Use the V1 and V2 links in the header to compare the original homepage with the photography-led design. Open V2 directly in [Georgian](v2/index.html) or [English](v2/en/index.html). Select H, E, P or I, use the arrow keys inside the carousel, or swipe between the four scenes. Each illustrated letter in About returns to its slide.
 
 ## Editing the site
 
 - Edit shared HTML in [src/](src/). Each bilingual entry uses `{{ქართული|English}}`.
-- V2 has its own [opening slides](src/lead-v2.html), [letter drawings](src/letter-art.html), [illustrated services](src/services-v2.html) and [About section](src/about-v2.html).
+- V2 has its own [opening slides](src/lead-v2.html), [services and example](src/services-v2.html), [course catalogue](src/catalogue-v2.html), [events and articles](src/journal-v2.html) and [About section](src/about-v2.html) with [letter illustrations](src/letter-art.html).
 - Run `node src/build.mjs` from the project root to regenerate all five HTML files. The build uses only Node.js built-in modules.
-- Both designs use [styles.css](styles.css) and [script.js](script.js). Only V2 loads [illustrated.css](illustrated.css) and [services-v2.css](services-v2.css). These files need no build step.
+- Both designs use [styles.css](styles.css) and [script.js](script.js). Only V2 loads [illustrated.css](illustrated.css), [services-v2.css](services-v2.css) and [sections-v2.css](sections-v2.css). These files need no build step.
 
 ## Before launch
 
