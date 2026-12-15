@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="%%lang%%">
+<html lang="%%lang%%" data-version="%%version%%">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#070d23">
   <link rel="icon" href="%%root%%assets/favicon-32.png">
   <link rel="apple-touch-icon" href="%%root%%assets/favicon-180.png">
-  <link rel="stylesheet" href="%%root%%styles.css">
-  <script src="%%root%%script.js" defer></script>
+  <link rel="stylesheet" href="%%root%%styles.css?rev=letters">%%extraStyles%%
+  <script src="%%root%%script.js?rev=letters" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">{{მთავარ შინაარსზე გადასვლა|Skip to content}}</a>
@@ -41,10 +41,14 @@
       <a class="mobile-link" href="#contact">{{კონტაქტი|Contact}} [icon:diagonal]</a>
     </nav>
     <div class="header-end">
+      <div class="versions" role="group" aria-label="{{დიზაინის ვერსია|Design version}}">
+        <a href="%%v1Page%%" data-version="1" aria-label="V1 {{პირველი დიზაინი|Original design}}">V1</a>
+        <a href="%%v2Page%%" data-version="2" aria-label="V2 {{ილუსტრირებული დიზაინი|Illustrated design}}">V2</a>
+      </div>
       <div class="language" role="group" aria-label="{{ენა|Language}}">
-        <a href="%%root%%ka/index.html" data-locale="ka" hreflang="ka" lang="ka" aria-label="ქართული">KA</a>
+        <a href="%%kaPage%%" data-locale="ka" hreflang="ka" lang="ka" aria-label="ქართული">KA</a>
         <span aria-hidden="true">/</span>
-        <a href="%%root%%en/index.html" data-locale="en" hreflang="en" lang="en" aria-label="English">EN</a>
+        <a href="%%enPage%%" data-locale="en" hreflang="en" lang="en" aria-label="English">EN</a>
       </div>
       <a class="header-contact" href="#contact">{{კონტაქტი|Contact}} [icon:diagonal]</a>
       <button type="button" class="burger" aria-controls="nav" aria-expanded="false" aria-label="{{მენიუ|Menu}}">[icon:menu][icon:close]</button>

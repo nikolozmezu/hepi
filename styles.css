@@ -92,6 +92,16 @@ h3 { line-height: 1.45; font-weight: 600; letter-spacing: -.03em }
 .drop-list a + a { border-top:1px solid var(--line) }
 .drop-list small,.service small { color:var(--muted); font-weight:500; font-size:12px; letter-spacing:0 }
 .header-end { gap:clamp(20px,2vw,36px) }
+.versions {
+  display:flex; flex:none; padding:3px; border-radius:6px;
+  border:1px solid #ffffff45; align-items:center; gap:2px;
+}
+.versions a {
+  display:grid; place-items:center; min-width:34px; min-height:30px; border-radius:3px;
+  font:700 12px/1 var(--latin); color:#ccd4e5; transition:background-color .2s, color .2s;
+}
+.versions a:hover { background-color:#ffffff20; color:white }
+.versions [aria-current] { background-color:var(--white); color:var(--navy) }
 .language { gap:8px; font-size:13px; font-weight:700; color:#afb5c4 }
 .language a { display:inline-flex; min-width:28px; min-height:44px; align-items:center; justify-content:center }
 .language span { font-weight:400 }
@@ -100,10 +110,11 @@ h3 { line-height: 1.45; font-weight: 600; letter-spacing: -.03em }
 .mobile-link,.burger,.burger .i-close { display:none }
 
 /* Photograph and type share a single stage across breakpoints. */
-.hero { position:relative; color:var(--white); background:var(--navy); isolation:isolate; overflow:hidden }
+.hero { position:relative; color:var(--white); background:var(--navy); isolation:isolate; overflow:hidden; touch-action:pan-y pinch-zoom }
 .slides { display:grid }
 .slide { grid-area:1/1; display:flex; align-items:center; position:relative; min-height:clamp(552px,42.2vw,715px); opacity:0; visibility:hidden; transition:opacity .45s, visibility 0s .45s }
 .slide.is-active { visibility:visible; opacity:1; transition-delay:0s }
+.slide[inert] { pointer-events:none }
 .scene { position:absolute; width:65%; height:100%; inset:0 0 0 auto; overflow:hidden; pointer-events:none }
 .scene::before { content:""; position:absolute; inset:0; z-index:1; background:
  linear-gradient(90deg,var(--navy) 0%, rgba(7,13,35,.9) 13%, rgba(7,13,35,.5) 35%, rgba(7,13,35,.04) 64%),
@@ -416,6 +427,29 @@ dialog::backdrop { background:rgba(2,8,26,.68) }
   .program { column-gap:10px }
   .program-title { font-size:15px }
   .foot-grid { grid-template-columns:1fr }
+}
+
+/* Give the design switch its own room at the narrow end of each header layout. */
+@media (min-width:1121px) and (max-width:1380px) {
+  .header-inner,.header-end,#nav { gap:clamp(12px,calc(5vw - 44px),24px) }
+  .header-contact { gap:9px; padding-inline:13px }
+  .language { gap:4px }
+}
+@media (min-width:1121px) and (max-width:1210px) {
+  #nav { font-size:13px }
+  .header .brand img { width:86px }
+}
+@media (max-width:415px) {
+  .header-inner { gap:6px }
+  .header-end { gap:7px }
+  .language a { min-width:32px }
+  .versions a { min-width:32px }
+}
+@media (max-width:350px) {
+  .header .brand img { width:72px }
+  .header-end { gap:3px }
+  .language a { min-width:29px }
+  .versions a { min-width:29px }
 }
 
 /* Opening sequence. Individual scale and translate preserve the photo crops. */

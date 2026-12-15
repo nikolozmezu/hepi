@@ -4,11 +4,14 @@
 
 HEPI's bilingual homepage introduces its training, consulting and technology services. Open [index.html](index.html) locally for Georgian or [en/index.html](en/index.html) for English. All images and fonts are included.
 
+Use the V1 and V2 links in the header to compare the original homepage with the illustrated version. Open V2 directly in [Georgian](v2/index.html) or [English](v2/en/index.html). Select H, E, P or I, use the arrow keys inside the carousel, or swipe between the four scenes.
+
 ## Editing the site
 
 - Edit shared HTML in [src/](src/). Each bilingual entry uses `{{ქართული|English}}`.
-- Run `node src/build.mjs` from the project root to regenerate `index.html`, `ka/index.html` and `en/index.html`. The build uses only Node.js built-in modules.
-- Edit [styles.css](styles.css) and [script.js](script.js) directly. These files need no build step.
+- V2 has its own [opening slides](src/lead-v2.html), [letter drawings](src/letter-art.html), [illustrated services](src/services-v2.html) and [About section](src/about-v2.html).
+- Run `node src/build.mjs` from the project root to regenerate all five HTML files. The build uses only Node.js built-in modules.
+- Both designs use [styles.css](styles.css) and [script.js](script.js). Only V2 loads [illustrated.css](illustrated.css) and [services-v2.css](services-v2.css). These files need no build step.
 
 ## Before launch
 

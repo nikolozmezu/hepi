@@ -10,6 +10,14 @@ const narrow = matchMedia('(max-width: 1120px)');
 const header = $('.header');
 const menuSwitch = $('.burger');
 const dropdowns = $$('.dropdown');
+// Clean directory URLs on the hosted site. File previews need explicit index files.
+if (location.protocol !== 'file:') {
+  for (const link of $$('.versions a, [data-locale]')) {
+    const url = new URL(link.href);
+    url.pathname = url.pathname.replace(/index\.html$/, '');
+    link.href = url.href;
+  }
+}
 
 function toggleMenu(open) {
   header.classList.toggle('menu-open', open);
@@ -57,12 +65,13 @@ if ('IntersectionObserver' in window) {
     }
   }, {rootMargin:'0px 0px 18px'});
   $$('.section-head, .portrait, .section-intro, .service, .approach-view, .approach-body, ' +
-     '.steps li, .filters, .program-list, .story, .about-copy, #contact-form, .foot-grid')
+     '.steps li, .reply-path li, .filters, .program-list, .story, .about-copy, .studio-copy, #contact-form, .foot-grid')
     .forEach(element => entrances.observe(element));
 }
 
 // Manual slideshow. Visitors can take as long as they want to read.
 const slides = $$('.slide');
+const letters = $$('[data-letter]');
 let current = 0;
 function showSlide(index) {
   const direction = Math.sign(index - current);
@@ -80,6 +89,10 @@ function showSlide(index) {
       heading.replaceWith(replacement);
     }
   });
+  if (letters.length) {
+    letters.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
+    return;
+  }
   const counter = $('.counter');
   counter.textContent = String(current + 1).padStart(2, '0');
   counter.animate?.([
@@ -88,19 +101,25 @@ function showSlide(index) {
   ], {duration:280, easing:'ease-out'});
   $('.rail i').style.transform = 'translateX(' + current * 100 + '%)';
 }
+letters.forEach((button, i) => button.addEventListener('click', () => showSlide(i)));
 $$('[data-step]').forEach(button => {
   button.addEventListener('click', () => showSlide(current + Number(button.dataset.step)));
 });
-$('.hero').addEventListener('keydown', event => {
+const hero = $('.hero');
+hero.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     const direction = event.key === 'ArrowLeft' ? -1 : 1;
-    if (event.target.closest('.slide')) $('.pager button').focus({preventScroll:true});
+    event.preventDefault();
+    if (event.target.closest('.slide') && !letters.length) $('.pager button').focus({preventScroll:true});
     showSlide(current + direction);
+    if (letters.length && event.target.closest('.slide, [data-letter]')) letters[current].focus({preventScroll:true});
   }
 });
+// Keep a swipe on the same surface while the outgoing slide fades away.
 let swipe;
-$('.slides').addEventListener('touchstart', e => { swipe = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
-$('.slides').addEventListener('touchend', e => {
+hero.addEventListener('touchstart', e => { swipe = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
+hero.addEventListener('touchcancel', () => { swipe = null; }, {passive:true});
+hero.addEventListener('touchend', e => {
   if (!swipe || !e.changedTouches.length) return;
   const dx = e.changedTouches[0].clientX - swipe.clientX;
   const dy = e.changedTouches[0].clientY - swipe.clientY;
@@ -195,10 +214,10 @@ function navigateTo(target, link) {
   scrollTarget(target).scrollIntoView({behavior:'smooth', block:'start'});
 }
 
-// Locale links carry only the view, never personal form values.
-function localeLink(link) {
+// Page links carry only the view, never personal form values.
+function pageLink(link) {
   const url = new URL(link.getAttribute('href'), location.href);
-  if (current) url.searchParams.set('slide',current);
+  if (current && link.dataset.locale) url.searchParams.set('slide',current);
   if (audience !== 'all') url.searchParams.set('for',audience);
   if (panel.open) url.searchParams.set('view',content.dataset.id);
   if (topics.value !== 'general') url.searchParams.set('topic',topics.value);
@@ -217,9 +236,9 @@ function localeLink(link) {
 document.addEventListener('click', event => {
   const control = event.target.closest('a, button');
   if (!control || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  if (control.dataset.locale) {
+  if (control.dataset.locale || control.dataset.version) {
     event.preventDefault();
-    if (control.dataset.locale !== document.documentElement.lang) location.assign(localeLink(control));
+    if (!control.hasAttribute('aria-current')) location.assign(pageLink(control));
     return;
   }
   if (control.dataset.open) {
@@ -252,7 +271,8 @@ if (initial.has('expanded')) {
   const expanded = initial.get('expanded').split(',');
   services.forEach(s => { s.open = expanded.includes(s.id); });
 }
-if (initial.has('slide') && /^[0-2]$/.test(initial.get('slide'))) showSlide(+initial.get('slide'));
+const startSlide = Number(initial.get('slide'));
+if (Number.isInteger(startSlide) && startSlide > 0 && startSlide < slides.length) showSlide(startSlide);
 filterPrograms(initial.get('for'));
 if (initial.has('topic')) showContactTopic(initial.get('topic'));
 restoreSection();

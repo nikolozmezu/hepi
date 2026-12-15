@@ -2,8 +2,6 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
-const page = read('home.html');
-const fragments = Object.fromEntries(['lead','people','programs','stories','contact','footer'].map(key => [key, read(key + '.html')]));
 const rhythm = '<i class="rhythm" aria-hidden="true">' + '<i></i>'.repeat(4) + '</i>';
 const icons = {
   down: '<path d="m6 9 6 6 6-6"/>',
@@ -19,13 +17,30 @@ const icon = name => {
   if (!icons[name]) throw Error(name);
   return '<svg class="icon i-' + name + '" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + icons[name] + '</svg>';
 };
-const source = page.replace(/@@(\w+)/g, (_, key) => fragments[key])
-  .replaceAll('[rhythm]', rhythm)
-  .replace(/\[icon:(\w+)\]/g, (_,key) => icon(key));
-for (const dir of ['', 'ka/', 'en/']) {
-  const lang = dir === 'en/' ? 'en' : 'ka';
-  const prefix = dir ? '../' : '';
-  const html = source
+// V2 replaces only selected sections. Shared copy, forms and menus have one source.
+function render(key, illustrated) {
+  const file = illustrated && ['lead', 'about'].includes(key) ? key + '-v2' : key;
+  return read(file + '.html').trimEnd().replace(/@@([\w-]+)/g, (_, name) => render(name, illustrated));
+}
+for (const dir of ['', 'ka/', 'en/', 'v2/', 'v2/en/']) {
+  const illustrated = dir.startsWith('v2/');
+  const lang = dir.endsWith('en/') ? 'en' : 'ka';
+  const version = illustrated ? '2' : '1';
+  const prefix = '../'.repeat(dir.split('/').length - 1);
+  const ka = prefix + (illustrated ? 'v2/' : 'ka/') + 'index.html';
+  const en = prefix + (illustrated ? 'v2/en/' : 'en/') + 'index.html';
+  const css = illustrated ? ['illustrated.css','services-v2.css'] : [];
+  const html = render('home', illustrated)
+    .replaceAll('[rhythm]', rhythm)
+    .replace(/\[icon:(\w+)\]/g, (_,key) => icon(key))
+    .replace('%%extraStyles%%', css.map(file => '\n  <link rel="stylesheet" href="' + prefix + file + '">').join(''))
+    .replaceAll('%%kaPage%%', ka)
+    .replaceAll('%%enPage%%', en)
+    .replaceAll('%%otherPage%%', lang === 'ka' ? en : ka)
+    .replaceAll('%%v1Page%%', prefix + (lang === 'ka' ? '' : 'en/') + 'index.html')
+    .replaceAll('%%v2Page%%', prefix + (lang === 'ka' ? 'v2/' : 'v2/en/') + 'index.html')
+    .replace('%%version%%', version)
+    .replace('data-version="' + version + '" aria-label', 'data-version="' + version + '" aria-current="page" aria-label')
     .replaceAll('%%lang%%', lang)
     .replaceAll('%%root%%', prefix)
     .replace(/\{\{([^|{}]*)\|([^{}]*)\}\}/g, (_, ka, en) => lang === 'ka' ? ka : en)

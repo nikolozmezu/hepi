@@ -1,0 +1,78 @@
+/* The four drawings share a fixed canvas so choosing a service never shifts the artwork. */
+.service-art {
+  display:block; width:min(100%,460px); margin:clamp(25px,2.6vw,38px) auto 0;
+  color:#193453; stroke-width:1.75;
+}
+.service-art .sand-disc { fill:#fbead7; stroke:none }
+.service-art .sky-disc { fill:#e1f2fa; stroke:none }
+:is(.service-art,.reply-path) .peach-ink { fill:url(#sunlight) var(--peach) }
+:is(.service-art,.reply-path) .paper-ink { fill:url(#porcelain) var(--white) }
+:is(.service-art,.reply-path) .blue-ink { fill:url(#sea-glass) var(--sky) }
+.service-art > g {
+  opacity:0; transform:translateY(9px);
+  transition:opacity .16s, transform .35s var(--settle);
+}
+.service-art > .art-learning { opacity:1; transform:none }
+@supports selector(:has(*)) {
+  .services:has(.service:not(#education)[open]) .art-learning { opacity:0; transform:translateY(-9px) }
+  .services:has(#consulting[open]) .art-consulting,
+  .services:has(#platform[open]) .art-platform,
+  .services:has(#diagnostics[open]) .art-diagnostics {
+    opacity:1; transform:none; transition-delay:.14s;
+  }
+}
+.service-art .flight { transition:translate .5s var(--settle) }
+.services .service-list { min-width:0 }
+.services .service h3 { text-wrap:pretty }
+.services .service p { max-width:54ch; text-wrap:pretty }
+.services .service[open] summary { padding-bottom:12px }
+
+/* A single trail connects the enquiry, the wait and the result. */
+#approach h2 { max-width:27ch; margin-top:18px }
+.reply-path {
+  --space:clamp(32px,6vw,90px); --art:clamp(140px,14vw,200px);
+  display:grid; grid-template-columns:repeat(3,1fr); gap:var(--space);
+  list-style:none; padding:0; margin-top:clamp(30px,3.5vw,58px);
+}
+.reply-path li { position:relative }
+.reply-path li:not(:last-child)::before {
+  content:""; position:absolute; left:var(--art); top:calc(var(--art) * .35);
+  width:calc(100% - var(--art) + var(--space)); height:1px;
+  background:repeating-linear-gradient(to right,#90a8bf 0 4px,transparent 4px 10px);
+}
+.reply-path svg {
+  display:block; width:var(--art); margin:0 0 22px;
+  stroke-width:1.8;
+  transition:translate .44s var(--settle),rotate .44s var(--settle);
+}
+.reply-path h3 { font-size:clamp(20px,1.65vw,26px); line-height:1.35 }
+.reply-path p { color:#cbd4e1; margin-top:10px; line-height:1.65; text-wrap:pretty }
+@media (hover:hover) and (pointer:fine) {
+  .services:has(.service:hover) .flight { translate:0 -7px }
+  .reply-path li:hover svg { translate:0 -6px; rotate:-3deg }
+}
+@media (max-width:900px) {
+  .services .split { row-gap:22px }
+  .services .section-intro { display:flex; align-items:center; justify-content:space-between; gap:12px }
+  .service-art { width:min(42%,230px); margin:0; flex:none }
+  .reply-path { --space:28px }
+  .reply-path p { font-size:15px }
+}
+@media (max-width:740px) {
+  .reply-path { --art:clamp(80px,22vw,125px); grid-template-columns:1fr }
+  .reply-path li { display:grid; grid-template-columns:var(--art) 1fr; align-items:start; gap:16px }
+  .reply-path li:not(:last-child)::before {
+    left:calc(var(--art) * .5); top:calc(var(--art) * .75);
+    height:calc(100% - var(--art) * .75 + var(--space)); width:1px;
+    background:repeating-linear-gradient(to bottom,#90a8bf 0 4px,transparent 4px 10px);
+  }
+  .reply-path svg { margin:0 }
+  .reply-path h3 { font-size:18px }
+  .reply-path p { margin-top:6px; line-height:1.55 }
+}
+@media (max-width:500px) {
+  .services .section-intro { display:block }
+  .service-art { width:min(70%,228px); margin:20px auto 0 }
+  .reply-path li { gap:12px }
+  .reply-path h3 { font-size:17px }
+}

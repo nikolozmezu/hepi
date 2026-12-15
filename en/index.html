@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-version="1">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#070d23">
   <link rel="icon" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/favicon-180.png">
-  <link rel="stylesheet" href="../styles.css">
-  <script src="../script.js" defer></script>
+  <link rel="stylesheet" href="../styles.css?rev=letters">
+  <script src="../script.js?rev=letters" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -41,6 +41,10 @@
       <a class="mobile-link" href="#contact">Contact <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </nav>
     <div class="header-end">
+      <div class="versions" role="group" aria-label="Design version">
+        <a href="../en/index.html" data-version="1" aria-current="page" aria-label="V1 Original design">V1</a>
+        <a href="../v2/en/index.html" data-version="2" aria-label="V2 Illustrated design">V2</a>
+      </div>
       <div class="language" role="group" aria-label="Language">
         <a href="../ka/index.html" data-locale="ka" hreflang="ka" lang="ka" aria-label="ქართული">KA</a>
         <span aria-hidden="true">/</span>
@@ -167,7 +171,6 @@
     </div>
   </div>
 </section>
-
 <template id="owners">
   <div class="panel-image"><img src="../assets/images/business.jpg" alt=""></div>
   <h2>For business owners</h2>
@@ -197,7 +200,6 @@
     <a href="#community">Free workshops <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
   </div>
 </template>
-
 <section id="programs" class="wrap section programs">
   <div class="section-head">
     <h2>Training programs</h2>
@@ -278,7 +280,6 @@
     <a class="text-link" href="#contact" data-topic="team">Request team training <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
   </div>
 </template>
-
 <section class="journal section">
   <div class="wrap">
     <div class="section-head">
@@ -343,7 +344,6 @@
     <a href="#diagnostics">Explore business diagnostics <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
   </div>
 </template>
-
 <section id="contact" class="contact section">
   <div class="wrap split">
     <div class="section-intro">
@@ -392,7 +392,6 @@
   <p>For questions about your information, contact us by email.</p>
   <a class="text-link" href="mailto:contact@hepi.ge">contact@hepi.ge <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 </template>
-
 </main>
 <footer>
   <div class="wrap">
