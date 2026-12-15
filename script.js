@@ -11,50 +11,6 @@ const header = $('.header');
 const menuSwitch = $('.burger');
 const dropdowns = $$('.dropdown');
 
-// Both designs share the same elements, forms and listeners. Keep the visible
-// section in place when its size or the height of preceding sections changes.
-const pageRoot = document.documentElement;
-const variants = $$('[data-variant]');
-const workbook = pageRoot.dataset.design === '3';
-// Directory URLs on Pages, explicit files in the downloadable copy.
-if (location.protocol !== 'file:') {
-  const routes = workbook ? '[data-route], [data-locale]' : '[data-route]';
-  for (const link of $$(routes)) {
-    const url = new URL(link.href);
-    url.pathname = url.pathname.replace(/index\.html$/, '');
-    link.href = url.href;
-  }
-}
-function applyDesign(design) {
-  if (workbook) return;
-  pageRoot.dataset.design = design;
-  variants.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.variant === design)));
-  $('meta[name="theme-color"]').content = design === '2' ? '#fcfbf7' : '#070d23';
-  for (const link of $$('[data-locale]')) {
-    const url = new URL(link.href);
-    url.searchParams.set('design', design);
-    link.href = url.href;
-  }
-}
-applyDesign(pageRoot.dataset.design);
-variants.forEach(button => button.addEventListener('click', () => {
-  const design = button.dataset.variant;
-  if (design === pageRoot.dataset.design) return;
-  const inset = header.offsetHeight;
-  const anchor = $$('main > section, .discipline-index, footer')
-    .find(item => item.getBoundingClientRect().bottom > inset + 1);
-  const offset = anchor?.getBoundingClientRect().top - inset;
-  applyDesign(design);
-  const url = new URL(location.href);
-  url.searchParams.set('design', design);
-  history.replaceState(history.state, '', url);
-  const destination = anchor?.classList.contains('discipline-index') ? byId('audiences') : anchor;
-  if (destination && scrollY > 0) {
-    const top = destination.getBoundingClientRect().top - header.offsetHeight;
-    scrollBy(0, top - (anchor === destination ? Math.max(offset, -destination.offsetHeight + 80) : 0));
-  }
-}));
-
 function toggleMenu(open) {
   header.classList.toggle('menu-open', open);
   menuSwitch.setAttribute('aria-expanded', String(open));
@@ -135,7 +91,7 @@ function showSlide(index) {
 $$('[data-step]').forEach(button => {
   button.addEventListener('click', () => showSlide(current + Number(button.dataset.step)));
 });
-$('.hero')?.addEventListener('keydown', event => {
+$('.hero').addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     const direction = event.key === 'ArrowLeft' ? -1 : 1;
     if (event.target.closest('.slide')) $('.pager button').focus({preventScroll:true});
@@ -143,8 +99,8 @@ $('.hero')?.addEventListener('keydown', event => {
   }
 });
 let swipe;
-$('.slides')?.addEventListener('touchstart', e => { swipe = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
-$('.slides')?.addEventListener('touchend', e => {
+$('.slides').addEventListener('touchstart', e => { swipe = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
+$('.slides').addEventListener('touchend', e => {
   if (!swipe || !e.changedTouches.length) return;
   const dx = e.changedTouches[0].clientX - swipe.clientX;
   const dy = e.changedTouches[0].clientY - swipe.clientY;
@@ -179,11 +135,6 @@ function filterPrograms(group, animate = false) {
   });
 }
 filters.forEach(b => b.addEventListener('click', () => filterPrograms(b.dataset.filter, true)));
-
-const exampleStages = $$('[data-stage]');
-exampleStages.forEach(button => button.addEventListener('click', () => {
-  exampleStages.forEach(stage => stage.setAttribute('aria-pressed', String(stage === button)));
-}));
 
 const panel = $('#panel');
 const content = $('.panel-body');
@@ -247,14 +198,12 @@ function navigateTo(target, link) {
 // Locale links carry only the view, never personal form values.
 function localeLink(link) {
   const url = new URL(link.getAttribute('href'), location.href);
-  if (!workbook) url.searchParams.set('design', pageRoot.dataset.design);
-  if ($('#flow-after')?.checked) url.searchParams.set('flow','after');
   if (current) url.searchParams.set('slide',current);
   if (audience !== 'all') url.searchParams.set('for',audience);
   if (panel.open) url.searchParams.set('view',content.dataset.id);
   if (topics.value !== 'general') url.searchParams.set('topic',topics.value);
   const active = services.filter(item => item.open).map(item => item.id).join(',');
-  if (!workbook && active !== 'education') url.searchParams.set('expanded',active);
+  if (active !== 'education') url.searchParams.set('expanded',active);
   const top = header.offsetHeight + 40;
   const section = $$('main > section[id], .story').findLast(node => node.getBoundingClientRect().top < top);
   const focus = byId(location.hash.slice(1));
@@ -299,15 +248,11 @@ function restoreSection() {
   }
 }
 window.addEventListener('hashchange', restoreSection);
-window.addEventListener('popstate', () => {
-  applyDesign(new URLSearchParams(location.search).get('design') === '1' ? '1' : '2');
-});
 if (initial.has('expanded')) {
   const expanded = initial.get('expanded').split(',');
   services.forEach(s => { s.open = expanded.includes(s.id); });
 }
-if (slides.length && /^[0-2]$/.test(initial.get('slide'))) showSlide(+initial.get('slide'));
-if (workbook && initial.get('flow') === 'after') byId('flow-after').checked = true;
+if (initial.has('slide') && /^[0-2]$/.test(initial.get('slide'))) showSlide(+initial.get('slide'));
 filterPrograms(initial.get('for'));
 if (initial.has('topic')) showContactTopic(initial.get('topic'));
 restoreSection();

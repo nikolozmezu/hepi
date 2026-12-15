@@ -6,23 +6,16 @@
   <title>HEPI — Learning, consulting and technology</title>
   <meta name="description" content="HEPI works with founders, managers and professionals to develop people, improve business processes and introduce new technology.">
   <meta name="theme-color" content="#070d23">
-  <script>
-    document.documentElement.dataset.design = new URLSearchParams(location.search).get('design') === '1' ? '1' : '2';
-  </script>
   <link rel="icon" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/favicon-180.png">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="../edition.css">
   <script src="../script.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="header" id="header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="HEPI, home">
-      <img class="original" src="../assets/hepi.png" width="346" height="104" alt="HEPI">
-      <img class="edition" src="../assets/hepi-dark.png" width="346" height="104" alt="HEPI">
-    </a>
+    <a class="brand" href="#top" aria-label="HEPI — Home"><img src="../assets/hepi.png" width="346" height="104" alt="HEPI"></a>
     <nav id="nav" aria-label="Main navigation">
       <a class="mobile-link" href="#top">Home</a>
       <details class="dropdown">
@@ -48,11 +41,6 @@
       <a class="mobile-link" href="#contact">Contact <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </nav>
     <div class="header-end">
-      <div class="design-picker" role="group" aria-label="Choose design">
-        <button type="button" data-variant="1" aria-label="Original design, V1">V1</button>
-        <button type="button" data-variant="2" aria-label="Second design, V2">V2</button>
-        <a href="../v3/en/index.html" data-route aria-label="Third design, V3">V3</a>
-      </div>
       <div class="language" role="group" aria-label="Language">
         <a href="../ka/index.html" data-locale="ka" hreflang="ka" lang="ka" aria-label="ქართული">KA</a>
         <span aria-hidden="true">/</span>
@@ -67,26 +55,16 @@
 <section class="hero" aria-label="Explore HEPI" aria-roledescription="carousel">
   <div class="slides" aria-live="polite">
     <div class="slide is-active" data-key="growth">
-      <div class="scene">
-        <img class="scenery original" src="../assets/images/window.jpg" alt="" loading="lazy" fetchpriority="high">
-        <img class="architecture edition" src="../assets/images/pavilion.webp" width="1536" height="1024" alt="" loading="lazy" fetchpriority="high">
-      </div>
+      <div class="scene"><img class="scenery" src="../assets/images/window.jpg" alt="" fetchpriority="high"></div>
       <div class="wrap hero-copy">
         <div class="kicker" lang="en"><i class="rhythm" aria-hidden="true"><i></i><i></i><i></i><i></i></i>Human–AI Empowerment</div>
-        <h1>
-          <span class="original"><span class="line">Business growth</span> <span class="line">starts with people<span>.</span></span></span>
-          <span class="edition"><span class="line">People and AI</span> <span class="line">at work</span></span>
-        </h1>
-        <p class="original">HEPI brings learning, consulting and technology together to help your team and your business grow.</p>
-        <p class="edition">We train teams to use AI, examine how work gets done and help you put changes into practice.</p>
+        <h1><span class="line">Business growth</span> <span class="line">starts with people<span>.</span></span></h1>
+        <p>HEPI brings learning, consulting and technology together to help your team and your business grow.</p>
         <a class="btn btn-peach" href="#services">Explore services <svg class="icon i-south" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
       </div>
     </div>
     <div class="slide" data-key="management" inert aria-hidden="true">
-      <div class="scene">
-        <img class="scenery original" src="../assets/images/boardroom.jpg" alt="" loading="lazy" fetchpriority="low">
-        <img class="architecture edition" src="../assets/images/staircase.webp" width="1536" height="1024" alt="" loading="lazy" fetchpriority="low">
-      </div>
+      <div class="scene"><img class="scenery" src="../assets/images/boardroom.jpg" alt="" fetchpriority="low"></div>
       <div class="wrap hero-copy">
         <div class="kicker" lang="en"><i class="rhythm" aria-hidden="true"><i></i><i></i><i></i><i></i></i>Productivity</div>
         <h2><span class="line">Where does your</span> <span class="line">team lose time<span>?</span></span></h2>
@@ -95,10 +73,7 @@
       </div>
     </div>
     <div class="slide" data-key="learning" inert aria-hidden="true">
-      <div class="scene">
-        <img class="scenery original" src="../assets/images/workshop.jpg" alt="" loading="lazy" fetchpriority="low">
-        <img class="architecture edition" src="../assets/images/forum.webp" width="1536" height="1024" alt="" loading="lazy" fetchpriority="low">
-      </div>
+      <div class="scene"><img class="scenery" src="../assets/images/workshop.jpg" alt="" fetchpriority="low"></div>
       <div class="wrap hero-copy">
         <div class="kicker" lang="en"><i class="rhythm" aria-hidden="true"><i></i><i></i><i></i><i></i></i>Innovation</div>
         <h2><span class="line">New skills for</span> <span class="line">real work<span>.</span></span></h2>
@@ -118,27 +93,6 @@
   </div>
 </section>
 
-<div class="discipline-index edition">
-  <div class="wrap">
-    <a href="#programs">
-      <svg class="plan" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path d="M5 49V32l10 -5v17z"/><path d="M16 49V25l10 -5v24z"/><path d="M27 49V18l10 -5v31z"/><path d="M38 49V11l10 -5v38z"/></svg>
-      <span>Learning<small>Courses and workshops</small></span>
-    </a>
-    <a href="#consulting">
-      <svg class="plan" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path d="M5 10l20 -6v33l-20 6z"/><path d="M13 13l20 -6v33l-20 6z"/><path d="M21 16l20 -6v33l-20 6z"/><path d="M29 19l20 -6v33l-20 6z"/></svg>
-      <span>Consulting<small>Planning and delivery</small></span>
-    </a>
-    <a href="#platform">
-      <svg class="plan" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path d="M4 16l24 -12 24 12 -24 12z"/><path d="M4 24l24 -12 24 12 -24 12z"/><path d="M4 32l24 -12 24 12 -24 12z"/><path d="M4 40l24 -12 24 12 -24 12z"/></svg>
-      <span>Platform<small>In development</small></span>
-    </a>
-    <a href="#diagnostics">
-      <svg class="plan" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><path d="M5 28a12 21 0 1 1 24 0a12 21 0 1 1 -24 0"/><path d="M12 28a12.5 21 0 1 1 25 0a12.5 21 0 1 1 -25 0"/><path d="M19 28a13 21 0 1 1 26 0a13 21 0 1 1 -26 0"/><path d="M26 28a13.5 21 0 1 1 27 0a13.5 21 0 1 1 -27 0"/></svg>
-      <span>Diagnostics<small>Process analysis</small></span>
-    </a>
-  </div>
-</div>
-
 <section id="audiences" class="wrap audience section">
   <div class="section-head">
     <h2>Who we serve</h2>
@@ -147,15 +101,15 @@
   <div class="audience-grid">
     <button type="button" class="portrait" id="business" data-open="owners">
       <img src="../assets/images/business.jpg" alt="" width="850" height="567">
-      <span class="portrait-content"><strong>Business owners</strong><span class="edition">Review how the business runs and train your team</span><span class="circle"><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
+      <span class="portrait-content"><strong>Business owners</strong><span class="circle"><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
     </button>
     <button type="button" class="portrait" id="professionals" data-open="managers">
       <img src="../assets/images/professionals.jpg" alt="" width="850" height="567">
-      <span class="portrait-content"><strong>Professionals &amp; managers</strong><span class="edition">Lead a team and analyse financial results</span><span class="circle"><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
+      <span class="portrait-content"><strong>Professionals &amp; managers</strong><span class="circle"><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
     </button>
     <button type="button" class="portrait" id="personal" data-open="individuals">
       <img src="../assets/images/personal.jpg" alt="" width="850" height="567">
-      <span class="portrait-content"><strong>Personal development</strong><span class="edition">Manage your time and build digital skills</span><span class="circle"><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
+      <span class="portrait-content"><strong>Personal development</strong><span class="circle"><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
     </button>
   </div>
 </section>
@@ -199,7 +153,7 @@
 </section>
 
 <section id="approach" class="approach">
-  <div class="approach-view original"><img src="../assets/images/studio.jpg" loading="lazy" alt="" width="1300" height="867"></div>
+  <div class="approach-view"><img src="../assets/images/studio.jpg" loading="lazy" alt="" width="1300" height="867"></div>
   <div class="wrap">
     <div class="approach-body">
       <div class="kicker"><i class="rhythm" aria-hidden="true"><i></i><i></i><i></i><i></i></i>How we work</div>
@@ -211,43 +165,6 @@
         <li>Test the change with the team and compare response times before and after.</li>
       </ol>
     </div>
-    <figure class="example edition">
-      <div class="compare" role="group" aria-label="Example enquiry workflow">
-        <button type="button" aria-pressed="true" data-stage="before">Before the change</button>
-        <button type="button" aria-pressed="false" data-stage="after">After the change</button>
-      </div>
-      <div class="sequence" aria-live="polite">
-        <div class="handoff">
-          <svg class="icon i-mail" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="1.5"/><path d="m3 6 9 7 9-7"/></svg>
-          <div>
-            <strong>Customer enquiry</strong>
-            <p>A customer emails to ask for a quote.</p>
-          </div>
-        </div>
-        <div class="handoff">
-          <svg class="icon i-inbox" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13l4-9h12l4 9v7H2zM2 13h6l2 3h4l2-3h6"/></svg>
-          <div>
-            <strong>Shared inbox</strong>
-            <p class="before">Everyone sees the message, but nobody knows who should reply.</p>
-            <p class="after">Each new enquiry goes to the manager on duty.</p>
-          </div>
-        </div>
-        <div class="handoff before">
-          <svg class="icon i-clock" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
-          <div>
-            <strong>The customer waits</strong>
-            <p>The enquiry sits in the inbox until someone takes it on.</p>
-          </div>
-        </div>
-        <div class="handoff after">
-          <svg class="icon i-reply" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l-6 6 6 6M3 11h10q8 0 8 8"/></svg>
-          <div>
-            <strong>The manager replies</strong>
-            <p>The manager sends the quote and marks the enquiry as answered.</p>
-          </div>
-        </div>
-      </div>
-    </figure>
   </div>
 </section>
 

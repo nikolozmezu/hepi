@@ -93,8 +93,8 @@ h3 { line-height: 1.45; font-weight: 600; letter-spacing: -.03em }
 .drop-list small,.service small { color:var(--muted); font-weight:500; font-size:12px; letter-spacing:0 }
 .header-end { gap:clamp(20px,2vw,36px) }
 .language { gap:8px; font-size:13px; font-weight:700; color:#afb5c4 }
-.language a { display:inline-flex; min-height:44px; align-items:center }
-.language span { font-weight:400; opacity:.65 }
+.language a { display:inline-flex; min-width:28px; min-height:44px; align-items:center; justify-content:center }
+.language span { font-weight:400 }
 .language [aria-current] { color:white }
 .header-contact { height:44px; padding:0 19px; gap:14px; border:1px solid #ffffff8c; border-radius:5px; font-weight:550; font-size:14px }
 .mobile-link,.burger,.burger .i-close { display:none }
@@ -172,7 +172,7 @@ h3 { line-height: 1.45; font-weight: 600; letter-spacing: -.03em }
 .steps li:last-child { padding-bottom:0 }
 .steps li::before { content:counter(step,decimal-leading-zero); color:var(--peach); font-size:.92em; font-variant-numeric:tabular-nums }
 .filters { display:flex; align-items:center; gap:clamp(18px,2.3vw,36px); flex-wrap:wrap; row-gap:0; margin:0 0 22px }
-.filters button { position:relative; font-size:15px; font-weight:550; padding-block:11px; color:var(--muted); transition:color .2s }
+.filters button { position:relative; min-width:32px; font-size:15px; font-weight:550; padding-block:11px; color:var(--muted); transition:color .2s }
 .filters button[aria-pressed="true"] { color:var(--navy) }
 .filters button::after { position:absolute; content:""; inset:auto 0 0; height:3px; background:var(--navy); transform-origin:left; transform:scaleX(0); transition:transform .28s var(--ease) }
 .filters button[aria-pressed="true"]::after { transform:scaleX(1) }
@@ -225,6 +225,8 @@ select option { color:var(--navy); background:var(--white) }
 .foot-grid a:not(.brand) { width:fit-content; display:block; padding-block:6px }
 .foot-brand p { margin-top:14px; font-weight:500 }
 .foot-base { border-top:1px solid #ffffff29; padding-block:24px; font-size:13px }
+.foot-base :is(button,a) { min-height:36px; display:flex; align-items:center }
+.foot-base a { justify-content:end }
 .foot-base .icon { transform:rotate(180deg); margin-left:8px }
 
 /* Detail views on the homepage */
@@ -270,7 +272,7 @@ dialog::backdrop { background:rgba(2,8,26,.68) }
   :root { --head:74px }
   #nav { display:none; position:absolute; top:100%; left:0; right:0; max-height:calc(100dvh - var(--head)); overflow-y:auto; padding:5px 5% 26px; background:var(--navy); border-top:1px solid #ffffff38; font-size:17px; box-shadow:0 32px 60px #070d2326 }
   .menu-open #nav { display:block }
-  .burger { display:flex; align-items:center; justify-content:flex-end; width:44px; height:44px }
+  .burger { display:flex; align-items:center; justify-content:center; width:44px; height:44px }
   .burger .icon { width:26px; height:26px }
   .menu-open .burger .i-menu { display:none }
   .menu-open .burger .i-close { display:block }
@@ -282,7 +284,7 @@ dialog::backdrop { background:rgba(2,8,26,.68) }
   .drop-list a { padding:13px 0; gap:12px }
   .drop-list a + a { border-color:#ffffff17 }
   .language { gap:0 }
-  .language a { justify-content:center; min-width:41px }
+  .language a { min-width:41px }
   .header-end { gap:18px }
   .audience-grid { gap:16px }
   .portrait { aspect-ratio:1/1 }
@@ -474,7 +476,7 @@ dialog::backdrop { background:rgba(2,8,26,.68) }
 @media (max-width:1120px) {
   .menu-open #nav { --rise:-14px; animation:raise .28s var(--settle) backwards }
   .burger { position:relative }
-  .burger .icon { position:absolute; right:0; display:block; transition:rotate .26s var(--ease), opacity .18s, scale .26s var(--ease) }
+  .burger .icon { position:absolute; right:6px; display:block; transition:rotate .26s var(--ease), opacity .18s, scale .26s var(--ease) }
   .burger .i-close { rotate:-45deg; opacity:0; scale:.65 }
   .menu-open .burger .i-menu { display:block; rotate:45deg; opacity:0; scale:.65 }
   .menu-open .burger .i-close { rotate:0deg; opacity:1; scale:1 }
@@ -527,6 +529,7 @@ dialog[open]::backdrop { animation:veil .24s ease-out }
   transform:scaleX(0); transform-origin:right; transition:transform .3s var(--ease);
 }
 #nav > a::after,.dropdown summary::after { background:var(--spectrum); height:2px; bottom:3px }
+.language [aria-current]::after { transform:scaleX(.65); bottom:7px }
 .dropdown[open] summary::after { transform:scaleX(1); transform-origin:left }
 .drop-list a,.service h3,.service .num,.portrait-content,.program-title,.program img,.story-label {
   transition:translate .32s var(--ease), scale .4s var(--ease), color .24s;
