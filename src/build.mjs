@@ -27,7 +27,8 @@ const pages = {
   home: {
     path: '',
     meta: render('home-meta'),
-    main: ['lead', 'people', 'programs', 'stories', 'contact'].map(render).join('\n')
+    main: ['lead', 'people', 'programs', 'stories', 'contact'].map(render).join('\n'),
+    css: 'about-letters.css'
   },
   business: {
     path: 'business/',
