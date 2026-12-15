@@ -12,7 +12,7 @@ const menuSwitch = $('.burger');
 const dropdowns = $$('.dropdown');
 // Clean directory URLs on the hosted site. File previews need explicit index files.
 if (location.protocol !== 'file:') {
-  for (const link of $$('.versions a, [data-locale]')) {
+  for (const link of $$('a[href*="index.html"]')) {
     const url = new URL(link.href);
     url.pathname = url.pathname.replace(/index\.html$/, '');
     link.href = url.href;
@@ -65,13 +65,12 @@ if ('IntersectionObserver' in window) {
     }
   }, {rootMargin:'0px 0px 18px'});
   $$('.section-head, .portrait, .section-intro, .service, .approach-view, .approach-body, ' +
-     '.steps li, .reply-path li, .filters, .program-list, .story, .about-copy, .studio-copy, .studio-letters, .service-photos, #contact-form, .foot-grid')
+     '.steps li, .filters, .program-list, .story, .about-copy, .business-visual, #contact-form, .foot-grid')
     .forEach(element => entrances.observe(element));
 }
 
 // Manual slideshow. Visitors can take as long as they want to read.
 const slides = $$('.slide');
-const letters = $$('[data-letter]');
 let current = 0;
 function showSlide(index) {
   const direction = Math.sign(index - current);
@@ -89,10 +88,6 @@ function showSlide(index) {
       heading.replaceWith(replacement);
     }
   });
-  if (letters.length) {
-    letters.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
-    return;
-  }
   const counter = $('.counter');
   counter.textContent = String(current + 1).padStart(2, '0');
   counter.animate?.([
@@ -101,36 +96,23 @@ function showSlide(index) {
   ], {duration:280, easing:'ease-out'});
   $('.rail i').style.transform = 'translateX(' + current * 100 + '%)';
 }
-letters.forEach((button, i) => button.addEventListener('click', () => showSlide(i)));
-$$('[data-return]').forEach(button => button.addEventListener('click', () => {
-  const index = letters.findIndex(item => item.dataset.letter === button.dataset.return);
-  if (index < 0) return;
-  showSlide(index);
-  const url = new URL(location.href);
-  url.hash = 'top';
-  url.searchParams.set('slide', index);
-  history.replaceState(history.state, '', url);
-  $('.slide.is-active .btn').focus({preventScroll:true});
-  window.scrollTo({top:0, behavior:'smooth'});
-}));
 $$('[data-step]').forEach(button => {
   button.addEventListener('click', () => showSlide(current + Number(button.dataset.step)));
 });
-const hero = $('.hero');
-hero.addEventListener('keydown', event => {
+const hero = $('.slides')?.closest('.hero');
+hero?.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     const direction = event.key === 'ArrowLeft' ? -1 : 1;
     event.preventDefault();
-    if (event.target.closest('.slide') && !letters.length) $('.pager button').focus({preventScroll:true});
+    if (event.target.closest('.slide')) $('.pager button').focus({preventScroll:true});
     showSlide(current + direction);
-    if (letters.length && event.target.closest('.slide, [data-letter]')) letters[current].focus({preventScroll:true});
   }
 });
 // Keep a swipe on the same surface while the outgoing slide fades away.
 let swipe;
-hero.addEventListener('touchstart', e => { swipe = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
-hero.addEventListener('touchcancel', () => { swipe = null; }, {passive:true});
-hero.addEventListener('touchend', e => {
+hero?.addEventListener('touchstart', e => { swipe = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
+hero?.addEventListener('touchcancel', () => { swipe = null; }, {passive:true});
+hero?.addEventListener('touchend', e => {
   if (!swipe || !e.changedTouches.length) return;
   const dx = e.changedTouches[0].clientX - swipe.clientX;
   const dy = e.changedTouches[0].clientY - swipe.clientY;
@@ -178,16 +160,7 @@ function showView(id) {
   content.dataset.id = id;
   const title = $('h2',content);
   title.id = 'panel-title';
-  if (programs.includes(id)) {
-    const photo = $('.program-photo img', rows.find(row => row.dataset.open === id));
-    if (photo) {
-      const cover = document.createElement('div');
-      cover.className = 'panel-image';
-      cover.append(photo.cloneNode());
-      content.prepend(cover);
-    }
-    content.append(byId('training-request').content.cloneNode(true));
-  }
+  if (programs.includes(id)) content.append(byId('training-request').content.cloneNode(true));
   if (!panel.open) panel.showModal();
   else content.animate?.([{opacity:0, transform:'translateX(14px)'}, {opacity:1, transform:'none'}],
     {duration:260, easing:'ease-out'});
@@ -207,6 +180,7 @@ panel.addEventListener('close', async () => {
 });
 
 const services = $$('.service');
+const defaultService = services.find(item => item.open)?.id;
 function openService(service) {
   // Close preceding rows before the browser calculates the anchor's scroll position.
   const list = service.parentElement;
@@ -215,7 +189,7 @@ function openService(service) {
   requestAnimationFrame(() => list.classList.remove('positioning'));
 }
 function scrollTarget(target) {
-  if (target.classList.contains('service') && innerWidth > 900) return byId('services');
+  if (target.classList.contains('service') && innerWidth > 900) return target.closest('section');
   return target;
 }
 function showContactTopic(value) {
@@ -235,15 +209,32 @@ function navigateTo(target, link) {
   scrollTarget(target).scrollIntoView({behavior:'smooth', block:'start'});
 }
 
-// Page links carry only the view, never personal form values.
+// Both versions of the order example remain readable without scripting.
+const workflow = $('.flow-switch');
+if (workflow) {
+  const choices = $$('button',workflow);
+  function compare(id) {
+    for (const button of choices) {
+      const target = byId(button.getAttribute('aria-controls'));
+      button.setAttribute('aria-pressed', String(target.id === id));
+      target.hidden = target.id !== id;
+    }
+  }
+  choices.forEach(button => button.addEventListener('click', () => compare(button.getAttribute('aria-controls'))));
+  compare(initial.get('flow') === 'after' ? 'after' : 'before');
+  workflow.hidden = false;
+}
+
+// Language links carry only the view, never personal form values.
 function pageLink(link) {
   const url = new URL(link.getAttribute('href'), location.href);
-  if (current && link.dataset.locale) url.searchParams.set('slide',current);
+  if (workflow && !byId('after').hidden) url.searchParams.set('flow','after');
+  if (current) url.searchParams.set('slide',current);
   if (audience !== 'all') url.searchParams.set('for',audience);
   if (panel.open) url.searchParams.set('view',content.dataset.id);
   if (topics.value !== 'general') url.searchParams.set('topic',topics.value);
   const active = services.filter(item => item.open).map(item => item.id).join(',');
-  if (active !== 'education') url.searchParams.set('expanded',active);
+  if (services.length && active !== defaultService) url.searchParams.set('expanded',active);
   const top = header.offsetHeight + 40;
   const section = $$('main > section[id], .story').findLast(node => node.getBoundingClientRect().top < top);
   const focus = byId(location.hash.slice(1));
@@ -257,7 +248,7 @@ function pageLink(link) {
 document.addEventListener('click', event => {
   const control = event.target.closest('a, button');
   if (!control || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  if (control.dataset.locale || control.dataset.version) {
+  if (control.dataset.locale) {
     event.preventDefault();
     if (!control.hasAttribute('aria-current')) location.assign(pageLink(control));
     return;
@@ -272,6 +263,7 @@ document.addEventListener('click', event => {
     showView(control.dataset.open);
     return;
   }
+  if (control.closest('#nav') && control.matches('a')) toggleMenu(false);
   if (control.hash && control.getAttribute('href').startsWith('#')) {
     const target = byId(control.hash.slice(1));
     if (!target) return;
@@ -297,7 +289,10 @@ if (Number.isInteger(startSlide) && startSlide > 0 && startSlide < slides.length
 filterPrograms(initial.get('for'));
 if (initial.has('topic')) showContactTopic(initial.get('topic'));
 restoreSection();
-if (initial.has('view')) showView(initial.get('view'));
+// Older shared links opened the business summary in a homepage dialog.
+if (initial.get('view') === 'owners' && byId('business')) {
+  location.replace(byId('business').href);
+} else if (initial.has('view')) showView(initial.get('view'));
 
 // The homepage is static. Only the mail app can send a message.
 document.addEventListener('invalid', event => {

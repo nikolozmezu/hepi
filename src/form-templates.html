@@ -1,0 +1,19 @@
+<template id="draft">
+  <div class="draft wide" role="region" aria-label="{{წერილის მონახაზი|Email draft}}">
+    <h3 tabindex="-1">{{წერილი მზადაა გადასახედად|Your draft is ready to review}}</h3>
+    <p>{{წერილის გასაგზავნად გახსენით ელფოსტა ან დააკოპირეთ ტექსტი და მისწერეთ|Open your email app to send the draft, or copy it and write to}} <b>contact@hepi.ge</b>.</p>
+    <div class="draft-actions">
+      <a class="btn open-draft" href="mailto:contact@hepi.ge">{{ელფოსტის გახსნა|Open email app}} [icon:diagonal]</a>
+      <button class="text-link copy" type="button">{{კოპირება|Copy message}}</button>
+    </div>
+    <p role="status" class="copy-status"></p>
+  </div>
+</template>
+
+<template id="privacy">
+  <p class="eyebrow">HEPI</p>
+  <h2>{{კონფიდენციალურობა|Privacy}}</h2>
+  <p>{{ამ გვერდზე ფორმა თქვენს ბრაუზერში ამზადებს წერილის მონახაზს. მონაცემებს საიტზე არ ვინახავთ. წერილს HEPI მიიღებს მხოლოდ მაშინ, თუ მას თქვენი ელფოსტიდან გაგზავნით.|This form prepares an email draft in your browser. Your details are not stored on the site. HEPI only receives a message if you send it from your email account.}}</p>
+  <p>{{მონაცემების შესახებ კითხვებისთვის მოგვწერეთ.|For questions about your information, contact us by email.}}</p>
+  <a class="text-link" href="mailto:contact@hepi.ge">contact@hepi.ge [icon:diagonal]</a>
+</template>
