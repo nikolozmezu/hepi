@@ -75,7 +75,7 @@ if ('IntersectionObserver' in window) {
     }
   }, {rootMargin:'0px 0px 18px'});
   $$('.section-head, .portrait, .section-intro, .service, .approach-view, .approach-body, ' +
-     '.steps li, .filters, .program-list, .story, .about-copy, .business-visual, #contact-form, .foot-grid')
+     '.steps li, .filters, .program-list, .story, .business-visual, #contact-form, .foot-grid')
     .forEach(element => entrances.observe(element));
 }
 

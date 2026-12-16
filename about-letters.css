@@ -1,6 +1,8 @@
-/* The second About treatment is independent of the original white section. */
 .about-letters { position:relative; background:var(--navy); color:var(--white) }
-.letters-layout { display:grid; align-items:center; grid-template-columns:35fr 60fr; gap:5% }
+.letters-layout {
+  display:grid; align-items:center; grid-template-columns:35fr 60fr; gap:5%;
+  scroll-margin-top:var(--section)
+}
 .letters-copy p {
   font-size:clamp(16px,1.32vw,21px); line-height:1.68; color:#d6dce7;
   margin-block:22px 19px; text-wrap:pretty

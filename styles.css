@@ -216,7 +216,7 @@ h3 { line-height: 1.45; font-weight: 600; letter-spacing: -.03em }
 .program-format { color:var(--muted); font-size:15px }
 .program .circle,.panel-top .circle { border-color:#b8bec7 }
 
-/* Journal and about */
+/* Journal */
 .journal { background:#f0f1ef }
 .stories { display:grid; grid-template-columns:1fr 1fr; gap:calc(1.3 * var(--gap)) }
 .story button { width:100%; text-align:left }
@@ -228,8 +228,6 @@ h3 { line-height: 1.45; font-weight: 600; letter-spacing: -.03em }
 .story-label,.eyebrow { display:block; font-size:14px; font-weight:600; color:var(--muted); margin:20px 0 8px }
 .story-title { display:flex; justify-content:space-between; gap:34px; line-height:1.46; font-size:clamp(21px,1.7vw,28px); font-weight:600; letter-spacing:-.04em; text-wrap:balance }
 .story-title .icon { width:25px; margin-top:4px; transition:transform .2s }
-.about-copy p:first-child { font-size:clamp(22px,1.9vw,32px); font-weight:500; letter-spacing:-.036em; line-height:1.53 }
-.about-copy p + p { color:var(--muted); font-size:17px; margin:21px 0 16px }
 
 /* Contact and navigation */
 .contact,footer { background:var(--navy); color:var(--white) }
@@ -365,7 +363,6 @@ dialog::backdrop { background:rgba(2,8,26,.68) }
   .filters button { font-size:14px }
   .foot-grid { grid-template-columns:repeat(2,1fr); gap:30px }
   .contact .section-intro h2 { max-width:none; margin:18px 0 6px }
-  .about { gap:22px }
 }
 @media (max-width:740px) {
   :root { --section:54px; --head:68px; --width:calc(100% - 44px) }
@@ -405,7 +402,7 @@ dialog::backdrop { background:rgba(2,8,26,.68) }
   .portrait-content { flex-direction:row; left:6%; right:6%; align-items:center; top:auto; bottom:10%; gap:18px }
   .portrait-content .circle { align-self:center; width:40px; height:40px; background:transparent }
   .portrait strong { font-size:clamp(18px,4.85vw,23px) }
-  .section-intro > p,.about-copy p + p { font-size:16px }
+  .section-intro > p { font-size:16px }
   .service summary { padding-block:21px }
   .service h3 { font-size:17px }
   .service { --indent:33px }
@@ -427,7 +424,6 @@ dialog::backdrop { background:rgba(2,8,26,.68) }
   .story-label { margin:14px 0 5px }
   .story-title { font-size:20px; gap:17px }
   .story-title .icon { width:21px }
-  .about-copy p:first-child { font-size:20px }
   .mail-form { grid-template-columns:1fr; gap:19px }
   .form-end { align-items:flex-start; flex-direction:column; gap:14px }
   .form-end small { max-width:100% }
