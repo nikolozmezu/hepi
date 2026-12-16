@@ -87,8 +87,8 @@ if (deck) {
   const slides = $$('.slide', deck);
   const counter = $('.counter', hero);
   const bars = $$('.rail i', hero);
-  const slideDuration = 4000;
-  const hoverDuration = 12000;
+  const slideDuration = 3000;
+  const hoverDuration = 6000;
   const hoverSpeed = slideDuration / hoverDuration;
   let speed = matchMedia('(hover:hover)').matches && hero.matches(':hover') ? hoverSpeed : 1;
   let inView = true;
