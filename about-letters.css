@@ -1,17 +1,17 @@
-.about-letters { position:relative; background:var(--navy); color:var(--white) }
+.about-letters { position:relative; background:var(--sky); color:var(--navy) }
 .letters-layout {
   display:grid; align-items:center; grid-template-columns:35fr 60fr; gap:5%;
   scroll-margin-top:var(--section)
 }
 .letters-copy p {
-  font-size:clamp(16px,1.32vw,21px); line-height:1.68; color:#d6dce7;
+  font-size:clamp(16px,1.32vw,21px); line-height:1.68; color:var(--text);
   margin-block:22px 19px; text-wrap:pretty
 }
-.letters-copy .text-link { color:var(--peach); min-height:44px }
+.letters-copy .text-link { color:var(--deep-blue); min-height:44px }
 .letters-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:start }
 .letters-row button {
   display:grid; justify-items:center; padding-block:4px 10px; min-width:0;
-  font:600 clamp(13px,1.06vw,17px)/1.5 var(--latin); color:var(--white);
+  font:600 clamp(13px,1.06vw,17px)/1.5 var(--latin);
   transition:color .24s
 }
 .letters-row button > svg {
@@ -20,15 +20,15 @@
 }
 .letters-row span { display:flex; align-items:center; gap:.4em; min-width:0; letter-spacing:-.02em }
 .letters-row .icon {
-  width:.9em; height:.9em; color:var(--peach); opacity:.86;
+  width:.9em; height:.9em; color:var(--deep-blue); opacity:.86;
   transition:translate .28s var(--ease),opacity .24s
 }
-.about-letters :focus-visible { outline-color:var(--sky); outline-offset:3px }
-.letters-row button:focus-visible { color:var(--peach) }
+.about-letters :focus-visible { outline-color:var(--deep-blue); outline-offset:3px }
+.letters-row button:focus-visible { color:var(--deep-blue) }
 .letters-row button:focus-visible .icon { translate:2px -2px; opacity:1 }
 .letters-row button:focus-visible > svg { translate:0 -5px }
 @media (hover:hover) {
-  .letters-row button:hover { color:var(--peach) }
+  .letters-row button:hover { color:var(--deep-blue) }
   .letters-row button:hover > svg { translate:0 -5px }
   .letters-row button:hover .icon { translate:2px -2px; opacity:1 }
 }
