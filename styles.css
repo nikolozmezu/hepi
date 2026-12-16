@@ -232,13 +232,13 @@ h3 { line-height: 1.45; font-weight: 600; letter-spacing: -.03em }
 .story-title .icon { width:25px; margin-top:4px; transition:transform .2s }
 
 /* Contact and navigation */
-.contact { background:var(--white); color:var(--navy) }
+.contact { background:var(--sky); color:var(--navy) }
+.contact :focus-visible { outline-color:var(--deep-blue) }
 .contact .kicker { color:var(--deep-blue) }
 .contact h2 { margin:22px 0 26px; max-width:17ch }
 .contact .section-intro a { font-size:20px; font-weight:500; color:var(--deep-blue) }
 .mail-form { display:grid; grid-template-columns:1fr 1fr; gap:22px 28px; color:inherit }
 .mail-form label { font-size:14px; font-weight:500; display:block; min-width:0; line-height:1.5 }
-.mail-form small { color:var(--muted) }
 .wide { grid-column:1/-1 }
 input,textarea,select { padding:10px 0; background:transparent; width:100%; display:block; border:none; border-bottom:1px solid #070d2378; color:var(--navy); font-size:16px; font-weight:400 }
 input:focus,textarea:focus,select:focus { outline:none; border-color:var(--deep-blue); box-shadow:0 1px 0 var(--deep-blue) }
@@ -246,8 +246,9 @@ textarea { resize:vertical; min-height:88px }
 select option { color:var(--navy); background:var(--white) }
 .form-end,.draft-actions { display:flex; align-items:center; gap:22px; flex-wrap:wrap }
 .form-end { margin-top:4px }
-.form-end small { max-width:220px; line-height:1.6 }
+.form-end small { max-width:220px; line-height:1.6; color:var(--deep-blue) }
 .draft { border-top:1px solid var(--line); padding-top:24px }
+.contact .draft { border-color:#070d2350 }
 .draft h3 { font-size:18px }
 .draft p { font-size:14px; margin-top:9px }
 .draft-actions { margin-top:16px }
@@ -285,6 +286,7 @@ dialog::backdrop { background:rgba(2,8,26,.68) }
 .compact input { border-color:#a5abb7 }
 .compact input:focus { border-color:var(--navy); box-shadow:0 1px var(--navy) }
 .compact .btn, .compact small { grid-column:1/-1 }
+.compact small { color:var(--muted) }
 
 @media (min-width:1760px) {
   .hero-copy p { max-width:560px }

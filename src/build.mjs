@@ -28,7 +28,7 @@ const pages = {
     path: '',
     meta: render('home-meta'),
     main: ['lead', 'people', 'programs', 'stories', 'contact'].map(render).join('\n'),
-    css: 'about-letters.css?rev=sky'
+    css: 'about-letters.css?rev=sky-contact'
   },
   business: {
     path: 'business/',
