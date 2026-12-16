@@ -87,8 +87,10 @@ if (deck) {
   const slides = $$('.slide', deck);
   const counter = $('.counter', hero);
   const bars = $$('.rail i', hero);
-  const slideDuration = 6000;
-  let speed = matchMedia('(hover:hover)').matches && hero.matches(':hover') ? 0.5 : 1;
+  const slideDuration = 4000;
+  const hoverDuration = 12000;
+  const hoverSpeed = slideDuration / hoverDuration;
+  let speed = matchMedia('(hover:hover)').matches && hero.matches(':hover') ? hoverSpeed : 1;
   let inView = true;
   let swipe = null;
   let cycle;
@@ -144,7 +146,7 @@ if (deck) {
 
   function adjustSpeed(event) {
     if (event.pointerType === 'touch') return;
-    speed = event.type === 'pointerenter' ? 0.5 : 1;
+    speed = event.type === 'pointerenter' ? hoverSpeed : 1;
     cycle.updatePlaybackRate(speed);
   }
   hero.addEventListener('pointerenter', adjustSpeed);

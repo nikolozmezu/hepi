@@ -4,7 +4,7 @@
 
 HEPI’s bilingual site introduces its training, consulting and technology services. Open [index.html](index.html) locally for Georgian or [en/index.html](en/index.html) for English. All images and fonts are included.
 
-Each homepage slide has its own progress bar. It fills in six seconds, or at half speed while the pointer is over the slideshow. When the bar fills, it retracts as the next slide appears and its bar starts filling. The third slide loops back to the first. The arrows, keyboard and swipes restart the timer for the selected slide.
+Each homepage slide has its own progress bar. It fills in four seconds, or twelve seconds if the pointer stays over the slideshow. When the bar fills, it retracts as the next slide appears and its bar starts filling. The third slide loops back to the first. The arrows, keyboard and swipes restart the timer for the selected slide.
 
 The first internal page, For Business Owners, is available in [Georgian](ka/business/index.html) and [English](en/business/index.html). Compare an example delivery process before and after a change, choose a service and prepare an enquiry. Other destinations still open sections or dialogs on the homepage.
 
