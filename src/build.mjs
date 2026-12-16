@@ -11,6 +11,13 @@ const icons = {
   plus: '<path d="M4 12h16M12 4v16"/>',
   close: '<path d="m5 5 14 14M5 19 19 5"/>',
   menu: '<path d="M2 7h20M2 16h20"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  chat: '<path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 3V6a2 2 0 0 1 2-2ZM8 9h8M8 13h5"/>',
+  laptop: '<path d="M4 16V5h16v11M2 16h20l-1 3H3zM8.5 8.5l2 2-2 2M13 12.5h2.5"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 11q9 5 18 0M12 13v2"/>',
+  shop: '<path d="M4 12v8h16v-8M9 20v-5h6v5M5 4h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM9 9l1-5m5 5-1-5"/>',
+  copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/>',
+  print: '<path d="M6 8V3h12v5m0 9h3V8H3v9h3m0-3h12v7H6zM17 11h1"/>',
   mail: '<rect x="2" y="4.5" width="20" height="15" rx="1.5"/><path d="m3 6 9 7 9-7"/>'
 };
 const icon = name => {
@@ -27,7 +34,7 @@ const pages = {
   home: {
     path: '',
     meta: render('home-meta'),
-    main: ['lead', 'people', 'catalogue', 'programs', 'stories', 'contact'].map(render).join('\n'),
+    main: ['lead', 'catalogue', 'programs', 'stories', 'contact'].map(render).join('\n'),
     css: 'about-letters.css?rev=white-sky-black'
   },
   business: {
@@ -42,7 +49,16 @@ const pages = {
     meta: `  <title>{{პროფესიონალებისთვის|For Professionals &amp; Managers}} — HEPI</title>
   <meta name="description" content="{{შეარჩიეთ პროგრამა გუნდის მართვაში, AI-ის გამოყენებასა თუ ფინანსების ანალიზში. სცადეთ სავარჯიშო და დაგეგმეთ ტრენინგი თქვენი გუნდისთვის.|Explore HEPI programs in team leadership, AI at work and financial analysis. Try a budgeting exercise or request training for your team.}}">`,
     main: render('professionals'),
-    css: 'professionals.css'
+    css: 'professionals.css',
+    sections: ['programs']
+  },
+  'personal-development': {
+    path: 'personal-development/',
+    meta: `  <title>{{პიროვნული განვითარებისთვის|Personal Development}} — HEPI</title>
+  <meta name="description" content="{{აირჩიეთ ერთკვირიანი გეგმა დროის მართვის, კომუნიკაციის, AI-ის გამოყენების, კარიერის ან ბიზნესის საფუძვლების შესასწავლად. გაეცანით HEPI-ის ვორქშოფებს.|Choose a one-week plan for time management, communication, AI skills, career planning or business basics. Explore workshops at HEPI.}}">`,
+    main: render('personal-development'),
+    css: 'personal-development.css',
+    sections: ['programs', 'community']
   }
 };
 
@@ -51,15 +67,12 @@ function build(lang, name, dir = lang + '/' + pages[name].path) {
   const prefix = '../'.repeat(dir.split('/').length - 1);
   const href = (key, locale = lang) => prefix + locale + '/' + pages[key].path + 'index.html';
   const home = name === 'home' ? '' : href('home');
-  // Pending destinations retain their homepage summaries and dialogs.
+  // Use the current page's section where available, otherwise link to the homepage.
   function navigation(route) {
     if (route === 'home') return `href="${home || '#top'}"`;
     if (pages[route]) return `href="${href(route)}"` + (route === name ? ' aria-current="page"' : '');
-    if (route === 'contact' || (route === 'programs' && name === 'professionals')) return `href="#${route}"`;
-    const view = route === 'personal-development' ? 'individuals' : null;
-    const target = view ? 'personal' : route;
-    if (view && home) return `href="${home}?view=${view}#${target}"`;
-    return `href="${home}#${target}"` + (view ? ` data-open="${view}"` : '');
+    const local = route === 'contact' || page.sections?.includes(route);
+    return `href="${local ? '' : home}#${route}"`;
   }
   const html = render('home')
     .replace('%%meta%%', page.meta)

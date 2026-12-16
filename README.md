@@ -10,13 +10,14 @@ Each homepage slide has its own progress bar. It fills in three seconds, or six 
 
 - For Business Owners ([Georgian](ka/business/index.html) · [English](en/business/index.html)) lets visitors compare a delivery process before and after a change and choose a service.
 - For Professionals & Managers ([Georgian](ka/professionals/index.html) · [English](en/professionals/index.html)) features three training programs, an interactive budgeting exercise with sample figures and a team training enquiry. Switching languages preserves the selected expense and any open program. Older links with `?view=managers` on the homepage open this page.
+- Personal Development ([Georgian](ka/personal-development/index.html) · [English](en/personal-development/index.html)) offers five self-guided plans for the week, the AI workshop and free workshops from HEPI Community. Select a topic to copy or print the three exercises. Switching languages keeps the topic. Older homepage links with `?view=individuals` open this page.
 
 ## Editing the site
 
 - Edit shared HTML in [src/](src/). Each bilingual entry uses `{{ქართული|English}}`.
-- Edit the program details and next group form in [src/programs.html](src/programs.html). Both the homepage and [professionals page](src/professionals.html) use these templates.
-- Run `node src/build.mjs` from the project root to regenerate all seven HTML files, including the Georgian root copy. The build uses only Node.js built-in modules.
-- Edit [styles.css](styles.css), [about-letters.css](about-letters.css), [business.css](business.css), [professionals.css](professionals.css) and [script.js](script.js) directly. These files need no build step.
+- [src/programs.html](src/programs.html) includes the shared [AI workshop](src/ai-work.html) and [next group form](src/training-request.html). The [personal development page](src/personal-development.html) also uses those two templates and the homepage’s [community details](src/community-info.html).
+- Run `node src/build.mjs` from the project root to regenerate all nine HTML files, including the Georgian root copy. The build uses only Node.js built-in modules.
+- Edit [styles.css](styles.css), [about-letters.css](about-letters.css), [business.css](business.css), [professionals.css](professionals.css), [personal-development.css](personal-development.css) and [script.js](script.js) directly. These files need no build step.
 
 ## Before launch
 

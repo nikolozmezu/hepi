@@ -75,7 +75,7 @@ if ('IntersectionObserver' in window) {
     }
   }, {rootMargin:'0px 0px 18px'});
   $$('.section-head, .portrait, .section-intro, .service, .approach-view, .approach-body, ' +
-     '.steps li, .filters, .program-list, .story, .business-visual, .course, .budget-chart, #contact-form, .foot-grid')
+     '.steps li, .filters, .program-list, .story, .business-visual, .course, .budget-chart, .week-sheet, #contact-form, .foot-grid')
     .forEach(element => entrances.observe(element));
 }
 
@@ -319,10 +319,42 @@ for (const expense of expenses) {
   if (expense.value === initial.get('expense')) reviewExpense(expense);
 }
 
+// Use the same choices for the desktop list, mobile picker and language switch.
+const planPicker = $('.topic-select select');
+if (planPicker) {
+  const choices = $$('.topic-list button');
+  const status = $('.plan-status');
+  function choosePlan(choice) {
+    for (const button of choices) {
+      const active = button === choice;
+      button.setAttribute('aria-pressed', String(active));
+      byId(button.getAttribute('aria-controls')).setAttribute('aria-hidden', String(!active));
+    }
+    planPicker.value = choice.value;
+    status.replaceChildren();
+  }
+  for (const button of choices) {
+    planPicker.add(new Option(button.textContent.trim(), button.value));
+    button.addEventListener('click', () => choosePlan(button));
+  }
+  planPicker.addEventListener('change', () => choosePlan(choices[planPicker.selectedIndex]));
+  choosePlan(choices.find(choice => choice.value === initial.get('goal')) || choices[0]);
+  $('.plan-controls').hidden = false;
+  $('.week-tools').hidden = false;
+  byId('print-plan').addEventListener('click', () => window.print());
+  byId('copy-plan').addEventListener('click', () => {
+    const week = $('.weeks [aria-hidden="false"]');
+    const steps = $$('li', week).map(step => step.innerText.trim());
+    const heading = 'HEPI — ' + byId('plan-title').textContent + '\n' + $('h3', week).textContent;
+    copyText([heading, ...steps].join('\n\n'), status, local('გეგმა დაკოპირდა.', 'Plan copied.'), heading);
+  });
+}
+
 // Language links carry only the view, never personal form values.
 function pageLink(link) {
   const url = new URL(link.getAttribute('href'), location.href);
   if (workflow && !byId('after').hidden) url.searchParams.set('flow','after');
+  if (planPicker && planPicker.selectedIndex > 0) url.searchParams.set('goal', planPicker.value);
   const expense = expenses.find(item => item.getAttribute('aria-pressed') === 'true');
   if (expense) url.searchParams.set('expense', expense.value);
   if (current) url.searchParams.set('slide',current);
@@ -385,11 +417,27 @@ if (initial.has('topic')) showContactTopic(initial.get('topic'));
 restoreSection();
 // Older shared links opened these audience summaries in homepage dialogs.
 const view = initial.get('view');
-const destination = view === 'owners' ? $('a#business') : view === 'managers' ? $('a#professionals') : null;
+const oldAudienceLinks = {owners:'business', managers:'professionals', individuals:'personal'};
+const destination = Object.hasOwn(oldAudienceLinks, view) && byId(oldAudienceLinks[view]);
 if (destination) location.replace(destination.href);
 else if (view) showView(view);
 
-// The homepage is static. Only the mail app can send a message.
+// When clipboard access is blocked, leave the text selected for manual copying.
+async function copyText(text, status, message, label) {
+  try {
+    await navigator.clipboard.writeText(text);
+    status.textContent = message;
+  } catch {
+    const fallback = document.createElement('textarea');
+    fallback.value = text;
+    fallback.readOnly = true;
+    fallback.setAttribute('aria-label', label);
+    status.replaceChildren(fallback);
+    fallback.select();
+  }
+}
+
+// The site is static. Only the mail app can send a message.
 document.addEventListener('invalid', event => {
   const field = event.target;
   if (!field.closest('.mail-form')) return;
@@ -430,19 +478,8 @@ document.addEventListener('submit', event => {
   const draft = $('.draft',form);
   $('.open-draft',draft).href = 'mailto:contact@hepi.ge?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   const status = $('.copy-status',draft);
-  $('.copy',draft).addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(emailText);
-      status.textContent = local('ტექსტი დაკოპირდა.', 'Message copied.');
-    } catch {
-      const fallback = document.createElement('textarea');
-      fallback.value = emailText;
-      fallback.readOnly = true;
-      fallback.setAttribute('aria-label',local('წერილის ტექსტი','Message text'));
-      status.replaceChildren(fallback);
-      fallback.select();
-    }
-  });
+  $('.copy',draft).addEventListener('click', () => copyText(emailText, status,
+    local('ტექსტი დაკოპირდა.', 'Message copied.'), local('წერილის ტექსტი','Message text')));
   $('h3',draft).focus({preventScroll:true});
   draft.scrollIntoView({block:'nearest', behavior:'smooth'});
 });
