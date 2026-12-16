@@ -75,7 +75,7 @@ if ('IntersectionObserver' in window) {
     }
   }, {rootMargin:'0px 0px 18px'});
   $$('.section-head, .portrait, .section-intro, .service, .approach-view, .approach-body, ' +
-     '.steps li, .filters, .program-list, .story, .business-visual, #contact-form, .foot-grid')
+     '.steps li, .filters, .program-list, .story, .business-visual, .course, .budget-chart, #contact-form, .foot-grid')
     .forEach(element => entrances.observe(element));
 }
 
@@ -225,15 +225,15 @@ filters.forEach(b => b.addEventListener('click', () => filterPrograms(b.dataset.
 const panel = $('#panel');
 const content = $('.panel-body');
 const topics = $('#contact-form select');
-const programs = rows.map(row => row.dataset.open);
 const views = new Set($$('[data-open]').map(el => el.dataset.open));
 function showView(id) {
   if (!views.has(id)) return;
-  content.replaceChildren(byId(id).content.cloneNode(true));
+  const template = byId(id);
+  content.replaceChildren(template.content.cloneNode(true));
   content.dataset.id = id;
   const title = $('h2',content);
   title.id = 'panel-title';
-  if (programs.includes(id)) content.append(byId('training-request').content.cloneNode(true));
+  if (template.hasAttribute('data-program')) content.append(byId('training-request').content.cloneNode(true));
   if (!panel.open) panel.showModal();
   else content.animate?.([{opacity:0, transform:'translateX(14px)'}, {opacity:1, transform:'none'}],
     {duration:260, easing:'ease-out'});
@@ -298,10 +298,33 @@ if (workflow) {
   workflow.hidden = false;
 }
 
+// Keep each bar and the corresponding explanation in sync.
+const expenses = $$('.budget-chart .expense');
+function reviewExpense(selected) {
+  for (const expense of expenses) {
+    const active = expense === selected;
+    expense.setAttribute('aria-pressed', String(active));
+    byId('answer-' + expense.value).hidden = !active;
+  }
+  byId('budget-hint').hidden = true;
+}
+for (const expense of expenses) {
+  expense.addEventListener('click', () => {
+    reviewExpense(expense);
+    const feedback = $('.budget-review [role="status"]');
+    if (feedback.getBoundingClientRect().bottom > innerHeight) {
+      feedback.scrollIntoView({block:'nearest', behavior:'smooth'});
+    }
+  });
+  if (expense.value === initial.get('expense')) reviewExpense(expense);
+}
+
 // Language links carry only the view, never personal form values.
 function pageLink(link) {
   const url = new URL(link.getAttribute('href'), location.href);
   if (workflow && !byId('after').hidden) url.searchParams.set('flow','after');
+  const expense = expenses.find(item => item.getAttribute('aria-pressed') === 'true');
+  if (expense) url.searchParams.set('expense', expense.value);
   if (current) url.searchParams.set('slide',current);
   if (audience !== 'all') url.searchParams.set('for',audience);
   if (panel.open) url.searchParams.set('view',content.dataset.id);
@@ -360,10 +383,11 @@ if (initial.has('expanded')) {
 filterPrograms(initial.get('for'));
 if (initial.has('topic')) showContactTopic(initial.get('topic'));
 restoreSection();
-// Older shared links opened the business summary in a homepage dialog.
-if (initial.get('view') === 'owners' && byId('business')) {
-  location.replace(byId('business').href);
-} else if (initial.has('view')) showView(initial.get('view'));
+// Older shared links opened these audience summaries in homepage dialogs.
+const view = initial.get('view');
+const destination = view === 'owners' ? $('a#business') : view === 'managers' ? $('a#professionals') : null;
+if (destination) location.replace(destination.href);
+else if (view) showView(view);
 
 // The homepage is static. Only the mail app can send a message.
 document.addEventListener('invalid', event => {

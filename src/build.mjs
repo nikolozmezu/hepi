@@ -27,7 +27,7 @@ const pages = {
   home: {
     path: '',
     meta: render('home-meta'),
-    main: ['lead', 'people', 'programs', 'stories', 'contact'].map(render).join('\n'),
+    main: ['lead', 'people', 'catalogue', 'programs', 'stories', 'contact'].map(render).join('\n'),
     css: 'about-letters.css?rev=white-sky-black'
   },
   business: {
@@ -35,7 +35,14 @@ const pages = {
     meta: `  <title>{{ბიზნესისთვის|For business owners}} — HEPI</title>
   <meta name="description" content="{{გაიგეთ, რა აფერხებს ბიზნესის ზრდას და შეარჩიეთ დიაგნოსტიკა, კონსალტინგი ან გუნდის სწავლება.|Find out what’s holding your business back and choose between diagnostics, consulting and team training.}}">`,
     main: render('business'),
-    css: 'business.css'
+    css: 'business.css?rev=professionals'
+  },
+  professionals: {
+    path: 'professionals/',
+    meta: `  <title>{{პროფესიონალებისთვის|For Professionals &amp; Managers}} — HEPI</title>
+  <meta name="description" content="{{შეარჩიეთ პროგრამა გუნდის მართვაში, AI-ის გამოყენებასა თუ ფინანსების ანალიზში. სცადეთ სავარჯიშო და დაგეგმეთ ტრენინგი თქვენი გუნდისთვის.|Explore HEPI programs in team leadership, AI at work and financial analysis. Try a budgeting exercise or request training for your team.}}">`,
+    main: render('professionals'),
+    css: 'professionals.css'
   }
 };
 
@@ -48,9 +55,9 @@ function build(lang, name, dir = lang + '/' + pages[name].path) {
   function navigation(route) {
     if (route === 'home') return `href="${home || '#top'}"`;
     if (pages[route]) return `href="${href(route)}"` + (route === name ? ' aria-current="page"' : '');
-    if (route === 'contact') return 'href="#contact"';
-    const view = {professionals:'managers', 'personal-development':'individuals'}[route];
-    const target = route === 'personal-development' ? 'personal' : route;
+    if (route === 'contact' || (route === 'programs' && name === 'professionals')) return `href="#${route}"`;
+    const view = route === 'personal-development' ? 'individuals' : null;
+    const target = view ? 'personal' : route;
     if (view && home) return `href="${home}?view=${view}#${target}"`;
     return `href="${home}#${target}"` + (view ? ` data-open="${view}"` : '');
   }

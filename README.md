@@ -6,13 +6,17 @@ HEPI’s bilingual site introduces its training, consulting and technology servi
 
 Each homepage slide has its own progress bar. It fills in three seconds, or six seconds if the pointer stays over the slideshow. When the bar fills, it retracts as the next slide appears and its bar starts filling. The third slide loops back to the first. The arrows, keyboard and swipes restart the timer for the selected slide.
 
-The first internal page, For Business Owners, is available in [Georgian](ka/business/index.html) and [English](en/business/index.html). Compare an example delivery process before and after a change, choose a service and prepare an enquiry. Other destinations still open sections or dialogs on the homepage.
+## Audience pages
+
+- For Business Owners ([Georgian](ka/business/index.html) · [English](en/business/index.html)) lets visitors compare a delivery process before and after a change and choose a service.
+- For Professionals & Managers ([Georgian](ka/professionals/index.html) · [English](en/professionals/index.html)) features three training programs, an interactive budgeting exercise with sample figures and a team training enquiry. Switching languages preserves the selected expense and any open program. Older links with `?view=managers` on the homepage open this page.
 
 ## Editing the site
 
 - Edit shared HTML in [src/](src/). Each bilingual entry uses `{{ქართული|English}}`.
-- Run `node src/build.mjs` from the project root to regenerate the homepage and business page in both languages, including the Georgian root copy. The build uses only Node.js built-in modules.
-- Edit [styles.css](styles.css), [business.css](business.css) and [script.js](script.js) directly. These files need no build step.
+- Edit the program details and next group form in [src/programs.html](src/programs.html). Both the homepage and [professionals page](src/professionals.html) use these templates.
+- Run `node src/build.mjs` from the project root to regenerate all seven HTML files, including the Georgian root copy. The build uses only Node.js built-in modules.
+- Edit [styles.css](styles.css), [about-letters.css](about-letters.css), [business.css](business.css), [professionals.css](professionals.css) and [script.js](script.js) directly. These files need no build step.
 
 ## Before launch
 

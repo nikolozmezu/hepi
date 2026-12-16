@@ -8,9 +8,9 @@
   <meta name="theme-color" content="#070d23">
   <link rel="icon" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/favicon-180.png">
-  <link rel="stylesheet" href="../styles.css?rev=white-sky-black">
+  <link rel="stylesheet" href="../styles.css?rev=professionals">
   <link rel="stylesheet" href="../about-letters.css?rev=white-sky-black">
-  <script src="../script.js?rev=timing3-6" defer></script>
+  <script src="../script.js?rev=professionals" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -31,7 +31,7 @@
         <summary>Who We Serve <svg class="icon i-down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="drop-list">
           <a href="../en/business/index.html">For Business Owners <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
-          <a href="#professionals" data-open="managers">For Professionals &amp; Managers <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a href="../en/professionals/index.html">For Professionals &amp; Managers <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
           <a href="#personal" data-open="individuals">Personal Development <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </div>
       </details>
@@ -116,10 +116,10 @@
       <img src="../assets/images/business.jpg" alt="" width="850" height="567">
       <span class="portrait-content"><strong>Business owners</strong><span class="circle"><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
     </a>
-    <button type="button" class="portrait" id="professionals" data-open="managers">
+    <a class="portrait" id="professionals" href="../en/professionals/index.html">
       <img src="../assets/images/professionals.jpg" alt="" width="850" height="567">
       <span class="portrait-content"><strong>Professionals &amp; managers</strong><span class="circle"><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
-    </button>
+    </a>
     <button type="button" class="portrait" id="personal" data-open="individuals">
       <img src="../assets/images/personal.jpg" alt="" width="850" height="567">
       <span class="portrait-content"><strong>Personal development</strong><span class="circle"><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></span>
@@ -180,15 +180,6 @@
     </div>
   </div>
 </section>
-<template id="managers">
-  <div class="panel-image"><img src="../assets/images/professionals.jpg" alt=""></div>
-  <h2>For professionals and managers</h2>
-  <p>Explore team leadership, financial analysis and better ways to run everyday processes. Build one skill or plan a workshop for your entire team.</p>
-  <div class="panel-links">
-    <a href="#programs" data-audience="managers">Relevant programs <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-    <a href="#contact" data-topic="team">Request team training <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-  </div>
-</template>
 <template id="individuals">
   <div class="panel-image"><img src="../assets/images/personal.jpg" alt=""></div>
   <h2>Personal development</h2>
@@ -230,8 +221,7 @@
     </button>
   </div>
 </section>
-
-<template id="leadership">
+<template id="leadership" data-program>
   <p class="eyebrow">Training</p>
   <h2>Team leadership and delegation</h2>
   <p>For founders and managers who want to share responsibility and decision-making with their teams.</p>
@@ -242,7 +232,7 @@
     <li>Giving feedback on a specific piece of work</li>
   </ul>
 </template>
-<template id="ai-work">
+<template id="ai-work" data-program>
   <p class="eyebrow">Workshop</p>
   <h2>AI in everyday work</h2>
   <p>Work through a real task to see where AI helps and where you need to apply your own judgment.</p>
@@ -253,7 +243,7 @@
     <li>Checking statements against source material</li>
   </ul>
 </template>
-<template id="finance">
+<template id="finance" data-program>
   <p class="eyebrow">Masterclass</p>
   <h2>Finance for managers</h2>
   <p>For people managing a team budget who want to understand their financial reports.</p>
@@ -641,7 +631,7 @@
       <div>
         <h3>Who We Serve</h3>
         <a href="../en/business/index.html">For Business Owners</a>
-        <a href="#professionals" data-open="managers">For Professionals &amp; Managers</a>
+        <a href="../en/professionals/index.html">For Professionals &amp; Managers</a>
         <a href="#personal" data-open="individuals">Personal Development</a>
       </div>
       <div>

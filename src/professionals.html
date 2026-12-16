@@ -1,0 +1,88 @@
+<section class="hero page-lead is-active" aria-labelledby="professionals-title">
+  <div class="scene"><img class="scenery" src="%%root%%assets/images/professionals.jpg" width="850" height="567" alt="" fetchpriority="high"></div>
+  <div class="wrap hero-copy">
+    <div class="kicker">[rhythm]{{HEPI პროფესიონალებისთვის|HEPI for professionals &amp; managers}}</div>
+    <h1 id="professionals-title"><span class="line">{{რომელი უნარი|Which skill do you}}</span> <span class="line">{{გჭირდებათ დღეს|need at work}}<span>?</span></span></h1>
+    <p>{{ისწავლეთ, როგორ გადააბაროთ საქმე კოლეგას, გადაამოწმოთ AI-ის პასუხი ან აუხსნათ გუნდს, რატომ გაიზარდა ხარჯები.|Practise handing over a task, checking an AI draft against your notes or explaining a rise in costs to your team.}}</p>
+    <div class="page-actions">
+      <a class="btn btn-peach" href="#programs">{{პროგრამების ნახვა|Explore programs}} [icon:south]</a>
+      <a class="text-link" href="#contact" data-topic="team">{{ტრენინგი გუნდისთვის|Training for your team}} [icon:diagonal]</a>
+    </div>
+  </div>
+</section>
+
+<section id="programs" class="wrap section" aria-labelledby="programs-title">
+  <div class="section-head">
+    <h2 id="programs-title">{{სასწავლო პროგრამები|Training programs}}</h2>
+    [rhythm]
+  </div>
+  <div class="courses">
+    <article class="course">
+      <div class="course-photo"><img src="%%root%%assets/images/team.jpg" width="960" height="640" loading="lazy" alt=""></div>
+      <span class="course-format">{{ტრენინგი|Training}}</span>
+      <h3><button type="button" data-open="leadership" aria-haspopup="dialog">{{გუნდის მართვა და დელეგირება|Team leadership and delegation}}<span class="circle">[icon:diagonal]</span></button></h3>
+      <p>{{კოლეგას დავალებას ისე გადასცემთ, რომ იცოდეს, რა შედეგს ელით მისგან და რა ვადაში.|Hand over a task so your colleague knows what to deliver, by when and which decisions are theirs.}}</p>
+    </article>
+    <article class="course">
+      <div class="course-photo"><img src="%%root%%assets/images/analysis.jpg" width="900" height="1350" loading="lazy" alt=""></div>
+      <span class="course-format">{{ვორქშოფი|Workshop}}</span>
+      <h3><button type="button" data-open="ai-work" aria-haspopup="dialog">{{AI ყოველდღიურ სამუშაოში|AI in everyday work}}<span class="circle">[icon:diagonal]</span></button></h3>
+      <p>{{AI-ის დახმარებით შეხვედრის ჩანაწერებიდან ანგარიშს შეადგენთ და ფაქტებს გადაამოწმებთ.|Turn meeting notes into a draft report with AI, then check the facts against the original notes.}}</p>
+    </article>
+    <article class="course">
+      <div class="course-photo"><img src="%%root%%assets/images/course.jpg" width="1000" height="667" loading="lazy" alt=""></div>
+      <span class="course-format">{{მასტერკლასი|Masterclass}}</span>
+      <h3><button type="button" data-open="finance" aria-haspopup="dialog">{{ფინანსები მენეჯერებისთვის|Finance for managers}}<span class="circle">[icon:diagonal]</span></button></h3>
+      <p>{{შეადარებთ დაგეგმილ და რეალურ ხარჯებს, შემდეგ გუნდს სხვაობის მიზეზს აუხსნით.|Compare your team’s spending with the budget and prepare a short explanation of the difference.}}</p>
+    </article>
+  </div>
+</section>
+
+<section id="practice" class="section practice" aria-labelledby="practice-title">
+  <div class="wrap budget">
+    <div class="section-intro">
+      <div class="kicker">[rhythm]{{პრაქტიკული სავარჯიშო|Try an exercise}}</div>
+      <h2 id="practice-title">{{რამ გაზარდა ხარჯები?|What drove the overspend?}}</h2>
+      <p>{{გუნდმა დაგეგმილი 7&nbsp;000 ლარის ნაცვლად 7&nbsp;600 ლარი დახარჯა. რომელმა ხარჯმა გადააჭარბა გეგმას ყველაზე მეტად?|Your team spent ₾7,600 against a budget of ₾7,000. Which expense went over budget by the most?}}</p>
+    </div>
+    <div class="budget-chart" role="group" aria-labelledby="practice-title" aria-describedby="budget-hint">
+      <div class="chart-key">
+        <strong>{{თვიური ხარჯები, ₾|Monthly costs, ₾}}</strong>
+        <span id="planned">{{გეგმა|Planned}}</span><span id="actual">{{ფაქტი|Actual}}</span>
+      </div>
+      <button class="expense" type="button" value="ads" aria-pressed="false" aria-labelledby="ads-label planned ads-plan actual ads-cost">
+        <span id="ads-label">{{რეკლამა|Advertising}}</span>
+        <span class="bars">
+          <span id="ads-plan" style="--amount:4000">{{4 000|4,000}}</span>
+          <span id="ads-cost" style="--amount:4100">{{4 100|4,100}}</span>
+        </span>
+      </button>
+      <button class="expense" type="button" value="delivery" aria-pressed="false" aria-labelledby="delivery-label planned delivery-plan actual delivery-cost">
+        <span id="delivery-label">{{მიწოდება|Delivery}}</span>
+        <span class="bars">
+          <span id="delivery-plan" style="--amount:2000">{{2 000|2,000}}</span>
+          <span id="delivery-cost" style="--amount:2800">{{2 800|2,800}}</span>
+        </span>
+      </button>
+      <button class="expense" type="button" value="licences" aria-pressed="false" aria-labelledby="licences-label planned licences-plan actual licences-cost">
+        <span id="licences-label">{{ლიცენზიები|Licences}}</span>
+        <span class="bars">
+          <span id="licences-plan" style="--amount:1000">{{1 000|1,000}}</span>
+          <span id="licences-cost" style="--amount:700">700</span>
+        </span>
+      </button>
+    </div>
+    <div class="budget-review">
+      <div role="status" aria-atomic="true">
+        <p id="budget-hint">{{პასუხის შესამოწმებლად გრაფიკზე აირჩიეთ ხარჯი.|Select an expense in the chart to check your answer.}}</p>
+        <p id="answer-ads" hidden><strong>{{რეკლამა (+100 ₾)|Advertising (+₾100)}}</strong> {{რეკლამაზე ყველაზე მეტი დაიხარჯა, თუმცა სხვაობა მხოლოდ 100 ლარია. შეადარეთ დანარჩენი ორი ხარჯიც.|Advertising cost the most, but it was only ₾100 over budget. Compare the other two expenses.}}</p>
+        <p id="answer-delivery" hidden><strong>{{სწორია! მიწოდება (+800 ₾)|Correct! Delivery (+₾800)}}</strong> {{მიწოდების გარდა, რეკლამაზეც 100 ლარით მეტი დაიხარჯა. ლიცენზიებზე დაზოგილმა 300 ლარმა სხვაობა 600 ლარამდე შეამცირა.|Advertising added another ₾100. Saving ₾300 on licences brought the total overspend down to ₾600.}}</p>
+        <p id="answer-licences" hidden><strong>{{ლიცენზიები (−300 ₾)|Licences (−₾300)}}</strong> {{ლიცენზიებზე გუნდმა 300 ლარი დაზოგა. მოძებნეთ ხარჯი, რომლის ფაქტობრივი თანხაც დაგეგმილს აღემატება.|Your team saved ₾300 on licences. Look for a cost where actual spending exceeds the plan.}}</p>
+      </div>
+      <button class="text-link" type="button" data-open="finance" aria-haspopup="dialog">{{მასტერკლასის ნახვა|Explore the masterclass}} [icon:diagonal]</button>
+    </div>
+  </div>
+</section>
+
+@@programs
+@@contact
