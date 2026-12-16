@@ -195,16 +195,15 @@ if (deck) {
 
 const filters = $$('.filters button');
 const rows = $$('.program');
+const catalogue = byId('catalogue-filters');
+const fields = catalogue ? $$('select', catalogue) : [];
 let audience = 'all';
-function filterPrograms(group, animate = false) {
-  if (group === audience) return;
+function showPrograms(matches, animate) {
   // Measure before and after filtering, so retained programs move to their new slots.
   const previous = animate ? rows.map(row => row.hidden ? null : row.getBoundingClientRect()) : [];
-  audience = filters.some(b => b.dataset.filter === group) ? group : 'all';
-  filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === audience)));
   rows.forEach(row => {
     row.getAnimations?.().forEach(animation => animation.cancel());
-    row.hidden = audience !== 'all' && !row.dataset.groups.split(' ').includes(audience);
+    row.hidden = !matches(row);
   });
   if (!animate) return;
   const positions = rows.map(row => row.getBoundingClientRect());
@@ -220,12 +219,82 @@ function filterPrograms(group, animate = false) {
     ], {duration:340, delay:entering ? 60 + i * 35 : 0, fill:'backwards', easing:'cubic-bezier(.22,.75,.25,1)'});
   });
 }
+function forAudience(row, group) {
+  return group === 'all' || row.dataset.groups.split(' ').includes(group);
+}
+function filterPrograms(group, animate = false) {
+  if (!filters.length || group === audience) return;
+  audience = filters.some(b => b.dataset.filter === group) ? group : 'all';
+  filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === audience)));
+  showPrograms(row => forAudience(row, audience), animate);
+}
 filters.forEach(b => b.addEventListener('click', () => filterPrograms(b.dataset.filter, true)));
 
 const panel = $('#panel');
 const content = $('.panel-body');
-const topics = $('#contact-form select');
+const topics = $('#contact-form [name="topic"]');
+const programPicker = $('#contact-form [name="program"]');
+for (const program of $$('template[data-program]')) {
+  programPicker.add(new Option($('h2', program.content).textContent, program.id));
+}
 const views = new Set($$('[data-open]').map(el => el.dataset.open));
+
+// Only catalogue choices and the open program belong in a shareable catalogue link.
+function writeCatalogueState(url) {
+  for (const field of fields) {
+    if (field.value === 'all') url.searchParams.delete(field.name);
+    else url.searchParams.set(field.name, field.value);
+  }
+  if (panel.open) url.searchParams.set('view', content.dataset.id);
+  else url.searchParams.delete('view');
+}
+function syncCatalogueLink() {
+  if (!catalogue || location.protocol === 'file:') return;
+  const url = new URL(location.href);
+  writeCatalogueState(url);
+  history.replaceState(null, '', url);
+}
+if (catalogue) {
+  const mobileFilters = matchMedia('(max-width: 740px)');
+  const toggle = byId('toggle-filters');
+  const reset = $('[data-clear-filters]', catalogue);
+  const empty = $('.no-programs');
+  function displayFilters(expanded) {
+    toggle.hidden = !mobileFilters.matches;
+    toggle.setAttribute('aria-expanded', String(expanded));
+    catalogue.hidden = !expanded;
+  }
+  function applyFilters(animate) {
+    const active = fields.filter(field => field.value !== 'all');
+    showPrograms(row => active.every(field => field.name === 'for'
+      ? forAudience(row, field.value)
+      : row.dataset[field.name] === field.value), animate);
+    const count = rows.filter(row => !row.hidden).length;
+    byId('result-count').textContent = count + local(' პროგრამა', count === 1 ? ' program' : ' programs');
+    empty.hidden = count > 0;
+    reset.disabled = !active.length;
+    $('span', toggle).textContent = active.length ? '(' + active.length + ')' : '';
+    if (animate) syncCatalogueLink();
+  }
+  for (const field of fields) {
+    field.value = initial.get(field.name);
+    if (field.selectedIndex < 0) field.value = 'all';
+  }
+  catalogue.addEventListener('change', () => applyFilters(true));
+  toggle.addEventListener('click', () => displayFilters(catalogue.hidden));
+  $$('[data-clear-filters]').forEach(button => button.addEventListener('click', () => {
+    fields.forEach(field => { field.value = 'all'; });
+    applyFilters(true);
+    (catalogue.hidden ? toggle : fields[0]).focus({preventScroll:true});
+  }));
+  function sizeFilters() {
+    displayFilters(!mobileFilters.matches || fields.some(field => field.value !== 'all'));
+  }
+  mobileFilters.addEventListener('change', sizeFilters);
+  sizeFilters();
+  applyFilters(false);
+}
+
 function showView(id) {
   if (!views.has(id)) return;
   const template = byId(id);
@@ -239,6 +308,7 @@ function showView(id) {
     {duration:260, easing:'ease-out'});
   panel.scrollTop = 0;
   $('.panel-close').focus({preventScroll:true});
+  syncCatalogueLink();
 }
 $('.panel-close').addEventListener('click', () => panel.close());
 panel.addEventListener('click', event => {
@@ -247,6 +317,7 @@ panel.addEventListener('click', event => {
       event.clientY < bounds.top || event.clientY > bounds.bottom)) panel.close();
 });
 panel.addEventListener('close', async () => {
+  syncCatalogueLink();
   // Leave the panel intact until its visual exit, including a native Escape close.
   if (panel.getAnimations) await Promise.allSettled(panel.getAnimations().map(a => a.finished));
   if (!panel.open) content.replaceChildren();
@@ -265,14 +336,22 @@ function scrollTarget(target) {
   if (target.classList.contains('service') && innerWidth > 900) return target.closest('section');
   return target;
 }
-function showContactTopic(value) {
+function showProgramPicker(id) {
+  const available = programPicker.options.length > 1 && ['training', 'team'].includes(topics.value);
+  programPicker.disabled = !available;
+  programPicker.closest('label').hidden = !available;
+  programPicker.value = available && [...programPicker.options].some(o => o.value === id) ? id : '';
+}
+topics.addEventListener('change', () => showProgramPicker(programPicker.value));
+function showContactTopic(value, program) {
   topics.value = [...topics.options].some(opt => opt.value === value) ? value : 'general';
+  showProgramPicker(program);
   $('#contact-form .draft')?.remove();
 }
 function navigateTo(target, link) {
   if (target.classList.contains('service')) openService(target);
   if (target.id === 'programs') filterPrograms(link.dataset.audience);
-  if (target.id === 'contact') showContactTopic(link.dataset.topic);
+  if (target.id === 'contact') showContactTopic(link.dataset.topic, panel.open ? content.dataset.id : '');
   if (panel.open) panel.close();
   toggleMenu(false);
   if (location.hash !== link.hash) history.pushState(null,'',link.hash);
@@ -359,8 +438,9 @@ function pageLink(link) {
   if (expense) url.searchParams.set('expense', expense.value);
   if (current) url.searchParams.set('slide',current);
   if (audience !== 'all') url.searchParams.set('for',audience);
-  if (panel.open) url.searchParams.set('view',content.dataset.id);
+  writeCatalogueState(url);
   if (topics.value !== 'general') url.searchParams.set('topic',topics.value);
+  if (!programPicker.disabled && programPicker.value) url.searchParams.set('program',programPicker.value);
   const active = services.filter(item => item.open).map(item => item.id).join(',');
   if (services.length && active !== defaultService) url.searchParams.set('expanded',active);
   const top = header.offsetHeight + 40;
@@ -413,7 +493,7 @@ if (initial.has('expanded')) {
   services.forEach(s => { s.open = expanded.includes(s.id); });
 }
 filterPrograms(initial.get('for'));
-if (initial.has('topic')) showContactTopic(initial.get('topic'));
+if (initial.has('topic')) showContactTopic(initial.get('topic'), initial.get('program'));
 restoreSection();
 // Older shared links opened these audience summaries in homepage dialogs.
 const view = initial.get('view');
@@ -466,7 +546,8 @@ document.addEventListener('submit', event => {
   }
   const values = new FormData(form);
   const program = form.closest('.panel-body')?.querySelector('h2')?.textContent;
-  const topic = program || topics.selectedOptions[0].textContent;
+  const selectedProgram = values.get('program') ? programPicker.selectedOptions[0].textContent : '';
+  const topic = program || [topics.selectedOptions[0].textContent, selectedProgram].filter(Boolean).join(' — ');
   const message = program
     ? local('გთხოვთ, შემატყობინოთ, როდესაც გამოცხადდება შემდეგი ჯგუფი.', 'Please let me know when dates for the next group are available.')
     : values.get('message').trim();

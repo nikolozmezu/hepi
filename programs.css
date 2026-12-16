@@ -1,0 +1,117 @@
+/* Keep the catalogue title clear of the people at the table. */
+.page-lead .scenery { object-position:63% 42% }
+.page-lead h1 { letter-spacing:-.044em }
+.page-lead .hero-copy p { max-width:min(45%,500px) }
+.page-lead .scene::before {
+  background:linear-gradient(90deg,var(--navy),#070d23cf 17%,#070d232b 55%,transparent 78%),
+    linear-gradient(0deg,#070d234a,transparent 30%)
+}
+
+/* The compact homepage list and this catalogue use the same program entries. */
+.directory {
+  display:grid; grid-template-columns:minmax(290px,26%) minmax(0,1fr);
+  gap:7%; align-items:start
+}
+.catalogue-sidebar .section-head { margin-bottom:28px }
+#catalogue-filters { min-width:0 }
+#catalogue-filters label { display:block; position:relative; font-size:14px; color:var(--muted); font-weight:550 }
+#catalogue-filters label + label { margin-top:24px }
+#catalogue-filters select {
+  appearance:none; padding:8px 26px 14px 0; line-height:1.5; font-weight:550;
+  border-color:#aab3c0; letter-spacing:-.02em; text-overflow:ellipsis
+}
+#catalogue-filters select:focus-visible { outline:2px solid #508ec3; outline-offset:4px }
+#catalogue-filters .i-down { position:absolute; right:2px; bottom:19px; color:var(--navy); pointer-events:none }
+#catalogue-filters select:hover { border-color:var(--navy) }
+#catalogue-filters button { font-size:14px; gap:9px; color:var(--deep-blue); margin-top:16px }
+#catalogue-filters button:disabled { cursor:default; color:var(--muted); font-weight:500 }
+#catalogue-filters button:disabled::after { display:none }
+#catalogue-filters button:not(:disabled):hover .icon { transform:rotate(-45deg) }
+@media (min-width:1121px) and (min-height:710px) {
+  .catalogue-sidebar { position:sticky; top:calc(var(--head) + 32px) }
+}
+
+.catalogue-status {
+  display:flex; align-items:baseline; justify-content:space-between; gap:5px 20px; flex-wrap:wrap;
+  margin:9px 0 22px; font-size:14px; color:var(--muted)
+}
+.catalogue-status strong { font-size:18px; font-weight:600; color:var(--navy); font-variant-numeric:tabular-nums }
+.directory .program {
+  grid-template-columns:27% minmax(0,1fr) 44px;
+  grid-template-rows:1fr auto auto auto 1fr; column-gap:3.7%; padding-block:26px
+}
+.directory .program img { grid-area:1/1/6/2; height:100%; aspect-ratio:1.5; min-height:138px }
+.directory [data-open="ai-work"] img { object-position:center 46% }
+.directory .program-format { grid-area:2/2; font-size:14px; font-weight:600; color:var(--deep-blue) }
+.directory .program-title { grid-area:3/2; margin-block:7px; line-height:1.38; font-size:clamp(21px,1.72vw,28px); text-wrap:balance }
+.directory .program-summary {
+  grid-area:4/2; line-height:1.65; font-size:clamp(15px,1.08vw,17px);
+  color:var(--muted); text-wrap:pretty
+}
+.directory .circle { grid-area:1/3/6/4 }
+.no-programs { padding:42px 0; border-bottom:1px solid var(--line); animation:raise .35s var(--settle) }
+.no-programs h3 { font-size:clamp(20px,1.7vw,26px) }
+.no-programs p { color:var(--muted); margin:12px 0 17px }
+.training-questions { background:white }
+.training-questions .kicker { color:var(--deep-blue) }
+.training-questions h2 { margin-top:20px }
+.training-questions .service { --indent:clamp(34px,3.3vw,56px) }
+.training-questions .service h3 { text-wrap:pretty }
+@media (max-width:1120px) {
+  .page-lead .scenery { object-position:28% 42% }
+  .page-lead h1:lang(ka) { font-size:4.15vw }
+  .directory { grid-template-columns:minmax(0,1fr); gap:30px }
+  #catalogue-filters { display:grid; grid-template-columns:1.4fr 1.1fr 1fr; gap:0 28px }
+  #catalogue-filters label { min-width:0 }
+  #catalogue-filters label + label { margin:0 }
+  #catalogue-filters button { grid-column:1/-1; justify-self:start; margin-top:8px }
+  .catalogue-status { margin:0 0 15px }
+  .directory .program img { min-height:125px }
+}
+@media (min-width:741px) and (max-width:900px) {
+  .page-lead .scene::before { background:linear-gradient(90deg,var(--navy),#070d23ca 32%,#070d2326 82%) }
+  .page-lead .hero-copy p { max-width:55% }
+  .page-actions .text-link { font-size:14px; gap:8px }
+  #catalogue-filters select { font-size:14px }
+  #catalogue-filters { column-gap:18px }
+  .training-questions .split { row-gap:24px }
+}
+@media (max-width:740px) {
+  .page-lead h1:lang(ka) { font-size:clamp(24px,8.12vw,46px) }
+  .page-lead .scenery { object-position:58% 32% }
+  .page-lead .scene::before { background:linear-gradient(180deg,var(--navy),#070d23cc 16%,#070d2314 52%,transparent 76%) }
+  .page-lead .hero-copy p { max-width:420px }
+  .directory { gap:20px }
+  .catalogue-sidebar .section-head { margin:0; flex-wrap:wrap; gap:12px }
+  #toggle-filters {
+    display:inline-flex; align-items:center; gap:7px; padding:10px 13px; border:1px solid #aab3c0;
+    border-radius:5px; font-size:14px; font-weight:600; min-height:44px; transition:background-color .24s
+  }
+  #toggle-filters span:empty { display:none }
+  #toggle-filters[aria-expanded="true"] { color:white; background:var(--navy); border-color:var(--navy) }
+  #catalogue-filters { grid-template-columns:1fr; margin-top:20px; animation:raise .3s var(--ease); --rise:8px }
+  #catalogue-filters label + label { margin-top:15px }
+  #catalogue-filters select { padding:5px 26px 10px 0; min-height:44px }
+  #catalogue-filters .i-down { bottom:17px }
+  .catalogue-status { font-size:13px; gap:2px 12px; margin-bottom:13px }
+  .catalogue-status strong { font-size:16px }
+  .directory .program {
+    grid-template-columns:24% minmax(0,1fr) 26px; grid-template-rows:auto auto auto;
+    gap:4px 13px; padding-block:22px
+  }
+  .directory .program img { grid-area:1/1/3/2; aspect-ratio:1.05; min-height:72px }
+  .directory .program-format { grid-area:1/2; font-size:13px; align-self:end }
+  .directory .program-title { grid-area:2/2; font-size:18px; align-self:start; margin:0 }
+  .directory .program-summary { grid-area:3/1/4/4; margin-top:9px; font-size:15px }
+  .directory .circle { grid-area:1/3/3/4; width:26px }
+  .training-questions h2 { margin-top:14px }
+  .training-questions .split { row-gap:23px }
+}
+@media (max-width:370px) {
+  #toggle-filters { padding-inline:9px; gap:5px; font-size:13px }
+  #toggle-filters .icon { display:none }
+  .directory .program { gap:3px 10px; grid-template-columns:22% minmax(0,1fr) 20px }
+  .directory .program-title { font-size:16px }
+  .directory .circle { width:20px }
+  .directory .program-summary { font-size:14px }
+}

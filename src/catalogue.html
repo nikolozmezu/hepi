@@ -10,23 +10,7 @@
     <button type="button" data-filter="individuals" aria-pressed="false">{{პიროვნული განვითარებისთვის|Personal development}}</button>
   </div>
   <div class="program-list" aria-live="polite">
-    <button type="button" class="program" data-groups="owners managers" data-open="leadership">
-      <img src="%%root%%assets/images/team.jpg" loading="lazy" alt="">
-      <span class="program-title">{{გუნდის მართვა და დელეგირება|Team leadership and delegation}}</span>
-      <span class="program-format">{{ტრენინგი|Training}}</span>
-      <span class="circle">[icon:diagonal]</span>
-    </button>
-    <button type="button" class="program" data-groups="managers individuals" data-open="ai-work">
-      <img src="%%root%%assets/images/analysis.jpg" loading="lazy" alt="">
-      <span class="program-title">{{AI ყოველდღიურ სამუშაოში|AI in everyday work}}</span>
-      <span class="program-format">{{ვორქშოფი|Workshop}}</span>
-      <span class="circle">[icon:diagonal]</span>
-    </button>
-    <button type="button" class="program" data-groups="owners managers" data-open="finance">
-      <img src="%%root%%assets/images/course.jpg" loading="lazy" alt="">
-      <span class="program-title">{{ფინანსები მენეჯერებისთვის|Finance for managers}}</span>
-      <span class="program-format">{{მასტერკლასი|Masterclass}}</span>
-      <span class="circle">[icon:diagonal]</span>
-    </button>
+@@program-items
   </div>
+  <a class="text-link all-programs" [nav:programs]>{{სრული კატალოგი|Full catalogue}} [icon:diagonal]</a>
 </section>

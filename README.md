@@ -12,11 +12,18 @@ Each homepage slide has its own progress bar. It fills in three seconds, or six 
 - For Professionals & Managers ([Georgian](ka/professionals/index.html) · [English](en/professionals/index.html)) features three training programs, an interactive budgeting exercise with sample figures and a team training enquiry. Switching languages preserves the selected expense and any open program. Older links with `?view=managers` on the homepage open this page.
 - Personal Development ([Georgian](ka/personal-development/index.html) · [English](en/personal-development/index.html)) offers five self-guided plans for the week, the AI workshop and free workshops from HEPI Community. Select a topic to copy or print the three exercises. Switching languages keeps the topic. Older homepage links with `?view=individuals` open this page.
 
+## Training programs
+
+The [Georgian](ka/programs/index.html) and [English](en/programs/index.html) catalogues support combined audience, subject and format filters. Links from audience pages start with the relevant audience selected. The Services menu opens the complete list. On the published site, the URL preserves the filters and the open program, for example `/ka/programs/?for=managers&subject=ai&format=workshop#programs`.
+
+The team training link inside a program selects that program in the contact form. Visitors can change it before preparing the email. No group dates have been published yet.
+
 ## Editing the site
 
 - Edit shared HTML in [src/](src/). Each bilingual entry uses `{{ქართული|English}}`.
 - [src/programs.html](src/programs.html) includes the shared [AI workshop](src/ai-work.html) and [next group form](src/training-request.html). The [personal development page](src/personal-development.html) also uses those two templates and the homepage’s [community details](src/community-info.html).
-- Run `node src/build.mjs` from the project root to regenerate all nine HTML files, including the Georgian root copy. The build uses only Node.js built-in modules.
+- Edit the catalogue in [src/programs-page.html](src/programs-page.html) and [programs.css](programs.css). The homepage and catalogue both use [src/program-items.html](src/program-items.html) for program names, photographs and filter values.
+- Run `node src/build.mjs` from the project root to regenerate all eleven HTML files, including the Georgian root copy. The build uses only Node.js built-in modules.
 - Edit [styles.css](styles.css), [about-letters.css](about-letters.css), [business.css](business.css), [professionals.css](professionals.css), [personal-development.css](personal-development.css) and [script.js](script.js) directly. These files need no build step.
 
 ## Before launch

@@ -8,9 +8,9 @@
   <meta name="theme-color" content="#070d23">
   <link rel="icon" href="../assets/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/favicon-180.png">
-  <link rel="stylesheet" href="../styles.css?rev=professionals">
+  <link rel="stylesheet" href="../styles.css?rev=programs">
   <link rel="stylesheet" href="../about-letters.css?rev=white-sky-black">
-  <script src="../script.js?rev=personal-development" defer></script>
+  <script src="../script.js?rev=programs" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +38,7 @@
       <details class="dropdown">
         <summary>Services <svg class="icon i-down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="drop-list">
-          <a href="#programs">Training Programs <svg class="icon i-south" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+          <a href="../en/programs/index.html">Training Programs <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
           <a href="#consulting">Consulting &amp; Implementation <svg class="icon i-south" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
           <a href="#platform">Business Management Platform <small>In development</small></a>
           <a href="#diagnostics">Diagnostics &amp; Improvement <svg class="icon i-south" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
@@ -138,7 +138,7 @@
         <summary><span class="num">01</span><h3>Learning &amp; development</h3><svg class="icon i-plus" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
         <div>
           <p>Workshops, courses and company programs. Participants practise leading teams, analysing data and using AI with tasks from their own work.</p>
-          <a class="text-link" href="#programs">Browse programs <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a class="text-link" href="../en/programs/index.html">Browse programs <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
         </div>
       </details>
       <details id="consulting" class="service">
@@ -192,25 +192,29 @@
     <button type="button" data-filter="individuals" aria-pressed="false">Personal development</button>
   </div>
   <div class="program-list" aria-live="polite">
-    <button type="button" class="program" data-groups="owners managers" data-open="leadership">
+    <button type="button" class="program" data-groups="owners managers" data-open="leadership" data-subject="leadership" data-format="training" aria-haspopup="dialog">
       <img src="../assets/images/team.jpg" loading="lazy" alt="">
       <span class="program-title">Team leadership and delegation</span>
       <span class="program-format">Training</span>
+      <span class="program-summary">Agree on an outcome, a deadline and which decisions your colleague can make.</span>
       <span class="circle"><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
     </button>
-    <button type="button" class="program" data-groups="managers individuals" data-open="ai-work">
+    <button type="button" class="program" data-groups="managers individuals" data-open="ai-work" data-subject="ai" data-format="workshop" aria-haspopup="dialog">
       <img src="../assets/images/analysis.jpg" loading="lazy" alt="">
       <span class="program-title">AI in everyday work</span>
       <span class="program-format">Workshop</span>
+      <span class="program-summary">Turn meeting notes into a report and check the AI draft against the original.</span>
       <span class="circle"><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
     </button>
-    <button type="button" class="program" data-groups="owners managers" data-open="finance">
+    <button type="button" class="program" data-groups="owners managers" data-open="finance" data-subject="finance" data-format="masterclass" aria-haspopup="dialog">
       <img src="../assets/images/course.jpg" loading="lazy" alt="">
       <span class="program-title">Finance for managers</span>
       <span class="program-format">Masterclass</span>
+      <span class="program-summary">Compare planned and actual costs and explain the difference to your team.</span>
       <span class="circle"><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
     </button>
   </div>
+  <a class="text-link all-programs" href="../en/programs/index.html">Full catalogue <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 </section>
 <template id="leadership" data-program>
   <p class="eyebrow">Training</p>
@@ -584,6 +588,11 @@
           <option value="community">HEPI Community</option>
         </select>
       </label>
+      <label class="wide" hidden>Program
+        <select name="program" disabled>
+          <option value="">I haven’t chosen yet</option>
+        </select>
+      </label>
       <label class="wide">Message<textarea name="message" rows="3" maxlength="1200" required></textarea></label>
       <div class="wide form-end">
         <button class="btn btn-navy" type="submit">Prepare email <svg class="icon i-mail" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="1.5"/><path d="m3 6 9 7 9-7"/></svg></button>
@@ -627,7 +636,7 @@
       </div>
       <div>
         <h3>Services</h3>
-        <a href="#programs">Training Programs</a>
+        <a href="../en/programs/index.html">Training Programs</a>
         <a href="#consulting">Consulting &amp; Implementation</a>
         <a href="#platform">Management Platform</a>
         <a href="#diagnostics">Business Diagnostics</a>

@@ -18,6 +18,8 @@ const icons = {
   shop: '<path d="M4 12v8h16v-8M9 20v-5h6v5M5 4h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM9 9l1-5m5 5-1-5"/>',
   copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/>',
   print: '<path d="M6 8V3h12v5m0 9h3V8H3v9h3m0-3h12v7H6zM17 11h1"/>',
+  reset: '<path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/>',
+  sliders: '<path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>',
   mail: '<rect x="2" y="4.5" width="20" height="15" rx="1.5"/><path d="m3 6 9 7 9-7"/>'
 };
 const icon = name => {
@@ -49,8 +51,7 @@ const pages = {
     meta: `  <title>{{პროფესიონალებისთვის|For Professionals &amp; Managers}} — HEPI</title>
   <meta name="description" content="{{შეარჩიეთ პროგრამა გუნდის მართვაში, AI-ის გამოყენებასა თუ ფინანსების ანალიზში. სცადეთ სავარჯიშო და დაგეგმეთ ტრენინგი თქვენი გუნდისთვის.|Explore HEPI programs in team leadership, AI at work and financial analysis. Try a budgeting exercise or request training for your team.}}">`,
     main: render('professionals'),
-    css: 'professionals.css',
-    sections: ['programs']
+    css: 'professionals.css'
   },
   'personal-development': {
     path: 'personal-development/',
@@ -58,7 +59,14 @@ const pages = {
   <meta name="description" content="{{აირჩიეთ ერთკვირიანი გეგმა დროის მართვის, კომუნიკაციის, AI-ის გამოყენების, კარიერის ან ბიზნესის საფუძვლების შესასწავლად. გაეცანით HEPI-ის ვორქშოფებს.|Choose a one-week plan for time management, communication, AI skills, career planning or business basics. Explore workshops at HEPI.}}">`,
     main: render('personal-development'),
     css: 'personal-development.css',
-    sections: ['programs', 'community']
+    sections: ['community']
+  },
+  programs: {
+    path: 'programs/',
+    meta: `  <title>{{სასწავლო პროგრამები|Training Programs}} — HEPI</title>
+  <meta name="description" content="{{შეარჩიეთ HEPI-ის ტრენინგი, ვორქშოფი ან მასტერკლასი თემისა და აუდიტორიის მიხედვით. მოითხოვეთ ინფორმაცია შემდეგი ჯგუფის შესახებ ან დაგეგმეთ ტრენინგი გუნდისთვის.|Explore HEPI training, workshops and masterclasses by audience, subject and format. Ask about the next group or arrange training for your team.}}">`,
+    main: render('programs-page'),
+    css: 'programs.css'
   }
 };
 
@@ -80,6 +88,7 @@ function build(lang, name, dir = lang + '/' + pages[name].path) {
     .replace('%%extraStyles%%', page.css ? `\n  <link rel="stylesheet" href="${prefix}${page.css}">` : '')
     .replace(/\[nav:([\w-]+)\]/g, (_,route) => navigation(route))
     .replaceAll('%%home%%', href('home'))
+    .replaceAll('%%programs%%', href('programs'))
     .replaceAll('%%kaPage%%', href(name,'ka'))
     .replaceAll('%%enPage%%', href(name,'en'))
     .replaceAll('%%otherPage%%', href(name,lang === 'ka' ? 'en' : 'ka'))
