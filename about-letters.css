@@ -1,4 +1,4 @@
-.about-letters { position:relative; background:var(--white); color:var(--navy) }
+.about-letters { position:relative; background:#fff; color:var(--navy) }
 .letters-layout {
   display:grid; align-items:center; grid-template-columns:35fr 60fr; gap:5%;
   scroll-margin-top:var(--section)

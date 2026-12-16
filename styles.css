@@ -253,7 +253,7 @@ select option { color:var(--navy); background:var(--white) }
 .draft p { font-size:14px; margin-top:9px }
 .draft-actions { margin-top:16px }
 .draft .btn { min-height:44px }
-footer { background:var(--navy); color:var(--white) }
+footer { background:#000; color:var(--white) }
 .foot-grid { display:grid; grid-template-columns:1.3fr 1.3fr 1.15fr .75fr; padding:54px 0; gap:var(--gap) }
 .foot-grid h3 { font-size:15px; margin-bottom:16px; letter-spacing:-.01em }
 .foot-grid a:not(.brand), .foot-grid p,.foot-base { color:#c0c8d5; font-size:14px; line-height:1.55 }
