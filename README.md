@@ -26,14 +26,19 @@ The [Georgian](ka/consulting/index.html) and [English](en/consulting/index.html)
 
 The [Georgian](ka/diagnostics/index.html) and [English](en/diagnostics/index.html) pages compare website and phone orders using fictional data. Both charts use the same scale. Switching languages keeps the selected channel. Assessment requests select business diagnostics in the contact form.
 
+## HEPI Community
+
+The [Georgian](ka/community/index.html) and [English](en/community/index.html) pages cover free workshops, networking events and conversations with experts. Visitors can explore four sample exercises. The event form prepares an email enquiry for the selected format or topic. No event date is confirmed and registration is closed.
+
 ## Editing the site
 
 - Edit shared HTML in [src/](src/). Each bilingual entry uses `{{ქართული|English}}`.
-- [src/programs.html](src/programs.html) includes the shared [AI workshop](src/ai-work.html) and [next group form](src/training-request.html). The [personal development page](src/personal-development.html) also uses those two templates and the homepage’s [community details](src/community-info.html).
+- [src/programs.html](src/programs.html) and the [personal development page](src/personal-development.html) share the [AI workshop](src/ai-work.html) and [next group form](src/training-request.html).
+- Edit the event formats in [src/community-info.html](src/community-info.html), workshop exercises and event enquiries in [src/community.html](src/community.html), and layout in [community.css](community.css).
 - Edit the catalogue in [src/programs-page.html](src/programs-page.html) and [programs.css](programs.css). The homepage and catalogue both use [src/program-items.html](src/program-items.html) for program names, photographs and filter values.
 - Edit the consulting examples and approval limits in [src/consulting.html](src/consulting.html), and their layout in [consulting.css](consulting.css).
 - Edit the sales figures and their explanations together in [src/diagnostics.html](src/diagnostics.html). The chart uses the values in the two tables. Its styles are in [diagnostics.css](diagnostics.css).
-- Run `node src/build.mjs` from the project root to regenerate all fifteen HTML files, including the Georgian root copy. The build uses only Node.js built-in modules.
+- Run `node src/build.mjs` from the project root to regenerate all seventeen HTML files, including the Georgian root copy. The build uses only Node.js built-in modules.
 - Edit [styles.css](styles.css), [about-letters.css](about-letters.css), [business.css](business.css), [professionals.css](professionals.css), [personal-development.css](personal-development.css) and [script.js](script.js) directly. These files need no build step.
 
 ## Before launch

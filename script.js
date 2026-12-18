@@ -76,7 +76,8 @@ if ('IntersectionObserver' in window) {
   }, {rootMargin:'0px 0px 18px'});
   $$('.section-head, .portrait, .section-intro, .service, .approach-view, .approach-body, ' +
      '.steps li, .filters, .program-list, .story, .business-visual, .course, .budget-chart, .week-sheet, ' +
-     '.area-layout, .approval, .sales-chart, .review-process figure, .review-process li, #contact-form, .foot-grid')
+     '.area-layout, .approval, .sales-chart, .review-process figure, .review-process li, ' +
+     '.event-format, .exercise-book, #contact-form, .foot-grid')
     .forEach(element => entrances.observe(element));
 }
 
@@ -346,10 +347,10 @@ function showPicker(picker, applicable, id) {
   picker.closest('label').hidden = !available;
   picker.value = available && [...picker.options].some(o => o.value === id) ? id : '';
 }
-topics.addEventListener('change', () => showContactTopic(topics.value, programPicker.value, projectPicker?.value));
+topics.addEventListener('change', () => showContactTopic(topics.value, programPicker?.value, projectPicker?.value));
 function showContactTopic(value, program, project) {
-  topics.value = [...topics.options].some(opt => opt.value === value) ? value : 'general';
-  showPicker(programPicker, ['training', 'team'].includes(topics.value), program);
+  topics.value = [...topics.options].some(opt => opt.value === value) ? value : topics.options[0].value;
+  if (programPicker) showPicker(programPicker, ['training', 'team'].includes(topics.value), program);
   if (projectPicker) showPicker(projectPicker, topics.value === 'consulting', project);
   $('#contact-form .draft')?.remove();
 }
@@ -405,7 +406,7 @@ for (const expense of expenses) {
 
 // Use the same choices for the desktop list, mobile picker and language switch.
 const topicPicker = $('.topic-select select');
-const topicKey = projectPicker ? 'area' : 'goal';
+const topicKey = topicPicker?.dataset.key || (projectPicker ? 'area' : 'goal');
 if (topicPicker) {
   const choices = $$('.topic-list button');
   const status = $('.plan-status');
@@ -426,7 +427,7 @@ if (topicPicker) {
   }
   topicPicker.addEventListener('change', () => chooseTopic(choices[topicPicker.selectedIndex]));
   chooseTopic(choices.find(choice => choice.value === initial.get(topicKey)) || choices[0]);
-  topicPicker.closest('.plan-controls, .area-controls').hidden = false;
+  topicPicker.closest('.plan-controls, .area-controls, .workshop-controls').hidden = false;
 }
 if ($('.week-tools')) {
   const status = $('.plan-status');
@@ -507,8 +508,8 @@ function pageLink(link) {
   if (current) url.searchParams.set('slide',current);
   if (audience !== 'all') url.searchParams.set('for',audience);
   writeCatalogueState(url);
-  if (topics.value !== 'general') url.searchParams.set('topic',topics.value);
-  if (!programPicker.disabled && programPicker.value) url.searchParams.set('program',programPicker.value);
+  if (topics.selectedIndex > 0) url.searchParams.set('topic',topics.value);
+  if (programPicker && !programPicker.disabled && programPicker.value) url.searchParams.set('program',programPicker.value);
   if (projectPicker && !projectPicker.disabled && projectPicker.value) url.searchParams.set('project',projectPicker.value);
   const active = services.filter(item => item.open).map(item => item.id).join(',');
   if (services.length && active !== defaultService) url.searchParams.set('expanded',active);
@@ -568,10 +569,11 @@ if (initial.has('expanded')) {
 filterPrograms(initial.get('for'));
 if (initial.has('topic')) showContactTopic(initial.get('topic'), initial.get('program'), initial.get('project'));
 restoreSection();
-// Older shared links opened these audience summaries in homepage dialogs.
+// Older shared links opened audience and community summaries in dialogs.
 const view = initial.get('view');
 const oldAudienceLinks = {owners:'business', managers:'professionals', individuals:'personal'};
-const destination = Object.hasOwn(oldAudienceLinks, view) && byId(oldAudienceLinks[view]);
+const destination = view === 'community-info' ? $('[data-community-link]')
+  : Object.hasOwn(oldAudienceLinks, view) && byId(oldAudienceLinks[view]);
 if (destination) location.replace(destination.href);
 else if (view) showView(view);
 
@@ -621,11 +623,16 @@ document.addEventListener('submit', event => {
   const program = form.closest('.panel-body')?.querySelector('h2')?.textContent;
   const selectedProgram = values.get('program') ? programPicker.selectedOptions[0].textContent : '';
   const selectedArea = values.get('area') ? projectPicker.selectedOptions[0].textContent : '';
-  const topic = program || [topics.selectedOptions[0].textContent, selectedProgram, selectedArea].filter(Boolean).join(' — ');
-  const message = program
-    ? local('გთხოვთ, შემატყობინოთ, როდესაც გამოცხადდება შემდეგი ჯგუფი.', 'Please let me know when dates for the next group are available.')
-    : values.get('message').trim();
-  const subject = 'HEPI — ' + topic;
+  const choice = topics.selectedOptions[0];
+  const topic = program || [choice.closest('optgroup')?.label, choice.textContent, selectedProgram, selectedArea].filter(Boolean).join(' — ');
+  const community = form.hasAttribute('data-event-request');
+  const subject = (community ? 'HEPI Community — ' : 'HEPI — ') + topic;
+  let message = values.get('message')?.trim();
+  if (program) {
+    message = local('გთხოვთ, შემატყობინოთ, როდესაც გამოცხადდება შემდეგი ჯგუფი.', 'Please let me know when dates for the next group are available.');
+  } else if (community) {
+    message = [local('გთხოვთ, გამომიგზავნოთ მომდევნო შეხვედრის დეტალები, როცა თარიღი გამოცხადდება.', 'Please send me details of the next event when the date is announced.'), message].filter(Boolean).join('\r\n\r\n');
+  }
   const body = [message, '',values.get('name').trim(), values.get('email').trim()].join('\r\n');
   const emailText = subject + '\n\n' + body;
   form.querySelector('.draft')?.remove();

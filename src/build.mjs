@@ -19,6 +19,8 @@ const icons = {
   globe: '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>',
   phone: '<path d="M8.5 3H5a2 2 0 0 0-2 2.3A18 18 0 0 0 18.7 21a2 2 0 0 0 2.3-2v-3.5l-5-2-2.2 2.2a15 15 0 0 1-5.5-5.5L10.5 8z"/>',
   briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 11q9 5 18 0M12 13v2"/>',
+  chart: '<path d="M3 20h18M6 16V9m6 7V4m6 12v-5"/>',
+  people: '<circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v2M16 4a3.5 3.5 0 0 1 0 7m2 3q4 1 4 6"/>',
   shop: '<path d="M4 12v8h16v-8M9 20v-5h6v5M5 4h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM9 9l1-5m5 5-1-5"/>',
   copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/>',
   print: '<path d="M6 8V3h12v5m0 9h3V8H3v9h3m0-3h12v7H6zM17 11h1"/>',
@@ -62,8 +64,7 @@ const pages = {
     meta: `  <title>{{პიროვნული განვითარებისთვის|Personal Development}} — HEPI</title>
   <meta name="description" content="{{აირჩიეთ ერთკვირიანი გეგმა დროის მართვის, კომუნიკაციის, AI-ის გამოყენების, კარიერის ან ბიზნესის საფუძვლების შესასწავლად. გაეცანით HEPI-ის ვორქშოფებს.|Choose a one-week plan for time management, communication, AI skills, career planning or business basics. Explore workshops at HEPI.}}">`,
     main: render('personal-development'),
-    css: 'personal-development.css',
-    sections: ['community']
+    css: 'personal-development.css'
   },
   programs: {
     path: 'programs/',
@@ -85,6 +86,13 @@ const pages = {
   <meta name="description" content="{{ნახეთ, როგორ ადგენს HEPI, სად ფერხდება სამუშაო პროცესი. შეადარეთ გაყიდვების ორი არხი და მოითხოვეთ თქვენი ბიზნესის შეფასება.|See how HEPI reviews your processes and data to decide what to improve first. Compare two sales channels and request a business assessment.}}">`,
     main: render('diagnostics'),
     css: 'diagnostics.css'
+  },
+  community: {
+    path: 'community/',
+    meta: `  <title>HEPI Community — {{ვორქშოფები და შეხვედრები|Workshops &amp; events}}</title>
+  <meta name="description" content="{{გაეცანით HEPI Community-ის უფასო ვორქშოფებს, პროფესიულ შეხვედრებსა და საუბრებს ექსპერტებთან. აირჩიეთ თემა და მოითხოვეთ მომდევნო შეხვედრის დეტალები.|Explore free HEPI Community workshops, networking events and conversations with experts. Choose a topic and ask about the next event.}}">`,
+    main: render('community'),
+    css: 'community.css'
   }
 };
 
@@ -97,8 +105,7 @@ function build(lang, name, dir = lang + '/' + pages[name].path) {
   function navigation(route) {
     if (route === 'home') return `href="${home || '#top'}"`;
     if (pages[route]) return `href="${href(route)}"` + (route === name ? ' aria-current="page"' : '');
-    const local = route === 'contact' || page.sections?.includes(route);
-    return `href="${local ? '' : home}#${route}"`;
+    return `href="${route === 'contact' ? '' : home}#${route}"`;
   }
   const html = render('home')
     .replace('%%meta%%', page.meta)
@@ -108,6 +115,7 @@ function build(lang, name, dir = lang + '/' + pages[name].path) {
     .replaceAll('%%home%%', href('home'))
     .replaceAll('%%programs%%', href('programs'))
     .replaceAll('%%consulting%%', href('consulting'))
+    .replaceAll('%%community%%', href('community'))
     .replaceAll('%%kaPage%%', href(name,'ka'))
     .replaceAll('%%enPage%%', href(name,'en'))
     .replaceAll('%%otherPage%%', href(name,lang === 'ka' ? 'en' : 'ka'))
