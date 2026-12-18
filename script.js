@@ -76,7 +76,7 @@ if ('IntersectionObserver' in window) {
   }, {rootMargin:'0px 0px 18px'});
   $$('.section-head, .portrait, .section-intro, .service, .approach-view, .approach-body, ' +
      '.steps li, .filters, .program-list, .story, .business-visual, .course, .budget-chart, .week-sheet, ' +
-     '.area-layout, .approval, #contact-form, .foot-grid')
+     '.area-layout, .approval, .sales-chart, .review-process figure, .review-process li, #contact-form, .foot-grid')
     .forEach(element => entrances.observe(element));
 }
 
@@ -473,12 +473,35 @@ if (discount) {
   $('.example-instruction').hidden = false;
 }
 
+// Use one scale for both channels. Without JavaScript both tables remain readable.
+const channelSwitch = $('.channel-switch');
+if (channelSwitch) {
+  const channels = $$('button', channelSwitch);
+  const cells = $$('.sales-chart td');
+  const peak = Math.max(...cells.map(cell => Number(cell.textContent)));
+  for (const cell of cells) {
+    cell.style.setProperty('--height', Number(cell.textContent) / peak * 100 + '%');
+  }
+  function selectChannel(selected) {
+    for (const button of channels) {
+      const active = button === selected;
+      button.setAttribute('aria-pressed', String(active));
+      for (const id of button.getAttribute('aria-controls').split(' ')) byId(id).hidden = !active;
+    }
+  }
+  for (const button of channels) button.addEventListener('click', () => selectChannel(button));
+  selectChannel(channels.find(button => button.value === initial.get('channel')) || channels[0]);
+  $('.sales-chart').classList.add('interactive');
+  channelSwitch.hidden = false;
+}
+
 // Language links carry only the view, never personal form values.
 function pageLink(link) {
   const url = new URL(link.getAttribute('href'), location.href);
   if (workflow && !byId('after').hidden) url.searchParams.set('flow','after');
   if (topicPicker && topicPicker.selectedIndex > 0) url.searchParams.set(topicKey, topicPicker.value);
   if (discount && discount.value !== discount.defaultValue) url.searchParams.set('discount', discount.value);
+  if (channelSwitch) url.searchParams.set('channel', $('[aria-pressed="true"]',channelSwitch).value);
   const expense = expenses.find(item => item.getAttribute('aria-pressed') === 'true');
   if (expense) url.searchParams.set('expense', expense.value);
   if (current) url.searchParams.set('slide',current);

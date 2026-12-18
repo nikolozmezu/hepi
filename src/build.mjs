@@ -16,6 +16,8 @@ const icons = {
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   chat: '<path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 3V6a2 2 0 0 1 2-2ZM8 9h8M8 13h5"/>',
   laptop: '<path d="M4 16V5h16v11M2 16h20l-1 3H3zM8.5 8.5l2 2-2 2M13 12.5h2.5"/>',
+  globe: '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>',
+  phone: '<path d="M8.5 3H5a2 2 0 0 0-2 2.3A18 18 0 0 0 18.7 21a2 2 0 0 0 2.3-2v-3.5l-5-2-2.2 2.2a15 15 0 0 1-5.5-5.5L10.5 8z"/>',
   briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 11q9 5 18 0M12 13v2"/>',
   shop: '<path d="M4 12v8h16v-8M9 20v-5h6v5M5 4h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM9 9l1-5m5 5-1-5"/>',
   copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/>',
@@ -76,6 +78,13 @@ const pages = {
   <meta name="description" content="{{გაეცანით HEPI-ის საკონსულტაციო მიმართულებებს, ნახეთ პროცესის დანერგვის მაგალითი და განიხილეთ თქვენი პროექტი ჩვენს გუნდთან.|Explore HEPI consulting in sales, strategy, management, people, finance and operations. See how a new approval process works and discuss your project.}}">`,
     main: render('consulting'),
     css: 'consulting.css'
+  },
+  diagnostics: {
+    path: 'diagnostics/',
+    meta: `  <title>{{დიაგნოსტიკა და გაუმჯობესება|Diagnostics &amp; Continuous Improvement}} — HEPI</title>
+  <meta name="description" content="{{ნახეთ, როგორ ადგენს HEPI, სად ფერხდება სამუშაო პროცესი. შეადარეთ გაყიდვების ორი არხი და მოითხოვეთ თქვენი ბიზნესის შეფასება.|See how HEPI reviews your processes and data to decide what to improve first. Compare two sales channels and request a business assessment.}}">`,
+    main: render('diagnostics'),
+    css: 'diagnostics.css'
   }
 };
 
