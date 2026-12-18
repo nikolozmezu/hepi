@@ -72,15 +72,7 @@
       <label>{{ელფოსტა|Email}}<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
       <label class="wide">{{რომელი შეხვედრა გაინტერესებთ?|Which event interests you?}}
         <select name="topic">
-          <option value="community">{{ნებისმიერი შეხვედრა|Any event}}</option>
-          <option value="meetup">{{პროფესიული შეხვედრა|Networking event}}</option>
-          <option value="talk">{{საუბარი ექსპერტთან|Expert conversation}}</option>
-          <optgroup label="{{უფასო ვორქშოფი|Free workshop}}">
-            <option value="management">{{ბიზნესის მართვა|Business management}}</option>
-            <option value="finance">{{ფინანსები|Finance}}</option>
-            <option value="hr">{{ადამიანური რესურსები|Human resources}}</option>
-            <option value="ai">{{AI ყოველდღიურ სამუშაოში|AI at work}}</option>
-          </optgroup>
+@@event-options
         </select>
       </label>
       <label class="wide">{{შეკითხვა (არასავალდებულო)|Question (optional)}}<textarea name="message" rows="3" maxlength="1200"></textarea></label>

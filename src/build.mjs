@@ -5,6 +5,7 @@ const root = new URL('../', import.meta.url);
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const rhythm = '<i class="rhythm" aria-hidden="true">' + '<i></i>'.repeat(4) + '</i>';
 const icons = {
+  book: '<path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
   arrow: '<path d="M3 12h17m-7-7 7 7-7 7"/>',
   diagonal: '<path d="M5 19 19 5M6 5h13v13"/>',
@@ -38,6 +39,22 @@ const icon = name => {
 // Each page shares one header, footer, and pair of language links.
 function render(key) {
   return read(key + '.html').trimEnd().replace(/@@([\w-]+)/g, (_,name) => render(name));
+}
+
+// Use the same labels as the quick enquiry forms, program dialogs and consulting list.
+function contactPage() {
+  const symbols = {general:'chat', training:'book', team:'people', consulting:'briefcase', diagnostics:'chart', community:'globe'};
+  const buttons = render('contact-options').trim().replace(/<option value="([\w-]+)">([^<]+)<\/option>/g,
+    (_,value,label) => `<button type="button" value="${value}" aria-controls="contact-form">[icon:${symbols[value]}]${label}[icon:arrow]</button>`);
+  function options(source, pattern) {
+    const matches = [...render(source).matchAll(pattern)];
+    if (!matches.length) throw Error('No contact options for ' + source);
+    return matches.map(([,value,label]) => `<option value="${value}">${label}</option>`).join('\n          ');
+  }
+  return render('contact-page')
+    .replace('%%subjectButtons%%', buttons)
+    .replace('%%programOptions%%', options('programs', /<template id="([\w-]+)" data-program>[\s\S]*?<h2>([^<]+)<\/h2>/g))
+    .replace('%%areaOptions%%', options('consulting', /aria-controls="case-([\w-]+)">([^<]+?)\[icon:arrow\]<\/button>/g));
 }
 
 const pages = {
@@ -103,6 +120,13 @@ const pages = {
     main: render('about'),
     css: 'about.css'
   },
+  contact: {
+    path: 'contact/',
+    meta: `  <title>{{კონტაქტი|Contact}} — HEPI</title>
+  <meta name="description" content="{{მოგვწერეთ მისამართზე contact@hepi.ge ან მოამზადეთ წერილი სასწავლო პროგრამებზე, კონსალტინგზე, დიაგნოსტიკასა თუ HEPI Community-ის შეხვედრებზე.|Email contact@hepi.ge or prepare an enquiry about training, consulting, business diagnostics or HEPI Community events.}}">`,
+    main: contactPage(),
+    css: 'contact.css'
+  },
   ...blogPages(render)
 };
 
@@ -111,11 +135,15 @@ function build(lang, name, dir = lang + '/' + pages[name].path) {
   const prefix = '../'.repeat(dir.split('/').length - 1);
   const href = (key, locale = lang) => prefix + locale + '/' + pages[key].path + 'index.html';
   const home = name === 'home' ? '' : href('home');
-  // Use the current page's section where available, otherwise link to the homepage.
+  const contactTopic = {programs:'training', consulting:'consulting', diagnostics:'diagnostics', community:'community'}[name];
   function navigation(route) {
     if (route === 'home') return `href="${home || '#top'}"`;
+    if (route === 'contact') {
+      if (name === 'contact') return 'href="#contact" aria-current="page"';
+      return `href="${href(route)}${contactTopic ? '?topic=' + contactTopic : ''}" data-contact-link`;
+    }
     if (pages[route]) return `href="${href(route)}"` + (route === (page.parent || name) ? ' aria-current="page"' : '');
-    return `href="${route === 'contact' ? '' : home}#${route}"`;
+    return `href="${home}#${route}"`;
   }
   const html = render('home')
     .replace('%%meta%%', page.meta)

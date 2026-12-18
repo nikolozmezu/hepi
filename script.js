@@ -240,6 +240,10 @@ const programPicker = $('#contact-form [name="program"]');
 const projectField = byId('project-field');
 if (projectField) topics.closest('label').after(projectField.content);
 const projectPicker = $('#contact-form [name="area"]');
+const eventPicker = $('#contact-form [name="event"]');
+const contactDesk = $('.contact-desk');
+const contactLinks = $$('[data-contact-link]');
+const contactTarget = contactLinks[0]?.href;
 for (const program of $$('template[data-program]')) {
   programPicker.add(new Option($('h2', program.content).textContent, program.id));
 }
@@ -346,19 +350,82 @@ function showPicker(picker, applicable, id) {
   const available = applicable && picker.options.length > 1;
   picker.disabled = !available;
   picker.closest('label').hidden = !available;
-  picker.value = available && [...picker.options].some(o => o.value === id) ? id : '';
+  picker.value = available && [...picker.options].some(o => o.value === id) ? id : picker.options[0].value;
 }
-topics.addEventListener('change', () => showContactTopic(topics.value, programPicker?.value, projectPicker?.value));
-function showContactTopic(value, program, project) {
+
+// Share only the selected options. The Community quick form uses the event as its topic.
+function writeContactState(url) {
+  if (topics.selectedIndex > 0) url.searchParams.set('topic',topics.value);
+  for (const [picker,key] of [[programPicker,'program'],[projectPicker,'project'],[eventPicker,'event']]) {
+    if (picker && !picker.disabled && picker.selectedIndex > 0) url.searchParams.set(key,picker.value);
+  }
+}
+function updateContactLinks(detail, value) {
+  if (!contactTarget) return;
+  const url = new URL(contactTarget);
+  if (detail) url.searchParams.set(detail,value);
+  else if (topics.form.hasAttribute('data-event-request')) {
+    if (topics.selectedIndex > 0) url.searchParams.set('event',topics.value);
+  } else {
+    // An explicit general enquiry overrides the service page's suggested topic.
+    url.searchParams.delete('topic');
+    writeContactState(url);
+  }
+  contactLinks.forEach(link => { link.href = url.href; });
+}
+topics.addEventListener('change', () => showContactTopic(topics.value, programPicker?.value, projectPicker?.value, eventPicker?.value));
+for (const picker of [programPicker,projectPicker]) {
+  picker?.addEventListener('change', () => updateContactLinks());
+}
+function showContactTopic(value, program, project, eventId) {
   topics.value = [...topics.options].some(opt => opt.value === value) ? value : topics.options[0].value;
   if (programPicker) showPicker(programPicker, ['training', 'team'].includes(topics.value), program);
   if (projectPicker) showPicker(projectPicker, topics.value === 'consulting', project);
+  if (eventPicker) showPicker(eventPicker, topics.value === 'community', eventId);
+  if (contactDesk) {
+    for (const button of $$('.topic-list button', contactDesk)) {
+      button.setAttribute('aria-pressed',String(button.value === topics.value));
+    }
+  }
   $('#contact-form .draft')?.remove();
+  updateContactLinks();
+}
+if (contactDesk) {
+  $('.section-intro',contactDesk).hidden = false;
+  topics.form.hidden = false;
+  for (const button of $$('.topic-list button',contactDesk)) {
+    button.addEventListener('click', () => {
+      if (button.value === topics.value) return;
+      topics.value = button.value;
+      topics.dispatchEvent(new Event('change'));
+    });
+  }
+  const message = $('textarea',contactDesk);
+  const count = $('.message-count',contactDesk);
+  const showLength = () => { count.textContent = message.value.length + ' / ' + message.maxLength; };
+  message.addEventListener('input',showLength);
+  window.addEventListener('pageshow',showLength);
+
+  const copy = $('.copy-address');
+  const status = $('.address-status');
+  copy.hidden = false;
+  let clearStatus;
+  copy.addEventListener('click', async () => {
+    clearTimeout(clearStatus);
+    const address = $('.direct-mail a').href.slice('mailto:'.length);
+    await copyText(address,status,local('მისამართი დაკოპირდა.', 'Address copied.'),local('ელფოსტა','Email address'));
+    if ($('textarea',status)) return;
+    copy.classList.add('copied');
+    clearStatus = setTimeout(() => {
+      status.replaceChildren();
+      copy.classList.remove('copied');
+    },2600);
+  });
 }
 function navigateTo(target, link) {
   if (target.classList.contains('service')) openService(target);
   if (target.id === 'programs') filterPrograms(link.dataset.audience);
-  if (target.id === 'contact') showContactTopic(link.dataset.topic, panel.open ? content.dataset.id : '', link.dataset.project);
+  if (target.id === 'contact' && !contactDesk) showContactTopic(link.dataset.topic, panel.open ? content.dataset.id : '', link.dataset.project);
   if (panel.open) panel.close();
   toggleMenu(false);
   if (location.hash !== link.hash) history.pushState(null,'',link.hash);
@@ -411,13 +478,15 @@ const topicKey = topicPicker?.dataset.key || (projectPicker ? 'area' : 'goal');
 if (topicPicker) {
   const choices = $$('.topic-list button');
   const status = $('.plan-status');
-  function chooseTopic(choice) {
+  function chooseTopic(choice, explicit = true) {
     for (const button of choices) {
       const active = button === choice;
       button.setAttribute('aria-pressed', String(active));
       byId(button.getAttribute('aria-controls')).setAttribute('aria-hidden', String(!active));
     }
     topicPicker.value = choice.value;
+    if (explicit && projectPicker) updateContactLinks('project',choice.value);
+    if (explicit && topicKey === 'workshop') updateContactLinks('event',choice.value);
     status?.replaceChildren();
   }
   for (const button of choices) {
@@ -427,7 +496,8 @@ if (topicPicker) {
     button.addEventListener('click', () => chooseTopic(button));
   }
   topicPicker.addEventListener('change', () => chooseTopic(choices[topicPicker.selectedIndex]));
-  chooseTopic(choices.find(choice => choice.value === initial.get(topicKey)) || choices[0]);
+  const startChoice = choices.find(choice => choice.value === initial.get(topicKey));
+  chooseTopic(startChoice || choices[0], Boolean(startChoice));
   topicPicker.closest('.plan-controls, .area-controls, .workshop-controls').hidden = false;
 }
 if ($('.week-tools')) {
@@ -619,9 +689,7 @@ function pageLink(link) {
   if (current) url.searchParams.set('slide',current);
   if (audience !== 'all') url.searchParams.set('for',audience);
   writeCatalogueState(url);
-  if (topics.selectedIndex > 0) url.searchParams.set('topic',topics.value);
-  if (programPicker && !programPicker.disabled && programPicker.value) url.searchParams.set('program',programPicker.value);
-  if (projectPicker && !projectPicker.disabled && projectPicker.value) url.searchParams.set('project',projectPicker.value);
+  writeContactState(url);
   const active = services.filter(item => item.open).map(item => item.id).join(',');
   if (services.length && active !== defaultService) url.searchParams.set('expanded',active);
   const top = header.offsetHeight + 40;
@@ -678,7 +746,9 @@ if (initial.has('expanded')) {
   services.forEach(s => { s.open = expanded.includes(s.id); });
 }
 filterPrograms(initial.get('for'));
-if (initial.has('topic')) showContactTopic(initial.get('topic'), initial.get('program'), initial.get('project'));
+if (contactDesk || initial.has('topic')) {
+  showContactTopic(initial.get('topic'), initial.get('program'), initial.get('project'), initial.get('event'));
+}
 restoreSection();
 // Older shared links opened these pages in dialogs.
 const view = initial.get('view');
@@ -736,9 +806,12 @@ document.addEventListener('submit', event => {
   const selectedProgram = values.get('program') ? programPicker.selectedOptions[0].textContent : '';
   const selectedArea = values.get('area') ? projectPicker.selectedOptions[0].textContent : '';
   const choice = topics.selectedOptions[0];
-  const topic = program || [choice.closest('optgroup')?.label, choice.textContent, selectedProgram, selectedArea].filter(Boolean).join(' — ');
+  const selectedEvent = values.get('event') && eventPicker.selectedIndex > 0 ? eventPicker.selectedOptions[0] : null;
+  const topic = program || [choice.closest('optgroup')?.label, choice.textContent, selectedProgram, selectedArea,
+    selectedEvent?.closest('optgroup')?.label, selectedEvent?.textContent].filter(Boolean).join(' — ');
   const community = form.hasAttribute('data-event-request');
-  const subject = (community ? 'HEPI Community — ' : 'HEPI — ') + topic;
+  const prefix = community ? 'HEPI Community — ' : 'HEPI — ';
+  const subject = topic.startsWith('HEPI ') ? topic : prefix + topic;
   let message = values.get('message')?.trim();
   if (program) {
     message = local('გთხოვთ, შემატყობინოთ, როდესაც გამოცხადდება შემდეგი ჯგუფი.', 'Please let me know when dates for the next group are available.');
@@ -750,6 +823,12 @@ document.addEventListener('submit', event => {
   form.querySelector('.draft')?.remove();
   form.append(byId('draft').content.cloneNode(true));
   const draft = $('.draft',form);
+  if (contactDesk) {
+    const preview = document.createElement('p');
+    preview.className = 'message-preview';
+    preview.textContent = emailText;
+    $('h3',draft).after(preview);
+  }
   $('.open-draft',draft).href = 'mailto:contact@hepi.ge?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   const status = $('.copy-status',draft);
   $('.copy',draft).addEventListener('click', () => copyText(emailText, status,
