@@ -1,0 +1,42 @@
+<section class="hero page-lead is-active blog-lead" aria-labelledby="blog-title">
+  <div class="scene">%%cover%%</div>
+  <div class="wrap hero-copy">
+    <div class="kicker">[rhythm]{{HEPI ბლოგი|HEPI Blog}}</div>
+    <h1 id="blog-title"><span class="line">%%featureTitle%%</span></h1>
+    <p>%%featureIntro%%</p>
+    <div class="page-actions">
+      <a class="btn btn-peach" %%featureLink%%>{{სტატიის წაკითხვა|Read article}} [icon:arrow]</a>
+      <a class="text-link" href="#articles">{{სხვა სტატიები|More articles}} [icon:south]</a>
+    </div>
+    <div class="feature-meta"><span>%%featureTopic%%</span>%%featureDate%%</div>
+  </div>
+</section>
+
+<section id="articles" class="wrap section" aria-labelledby="articles-title">
+  <div class="section-head">
+    <h2 id="articles-title">{{სხვა სტატიები|More articles}}</h2>
+    <div class="blog-filters" role="search" aria-label="{{სტატიების ძიება|Find articles}}" hidden>
+      <label class="article-search">
+        [icon:search]
+        <input type="search" placeholder="{{სტატიის ძიება|Search articles}}" aria-label="{{სტატიის ძიება|Search articles}}" maxlength="100">
+      </label>
+      <label class="article-category">
+        [icon:sliders]
+        <select aria-label="{{თემის არჩევა|Choose a topic}}">
+          <option value="all">{{ყველა თემა|All topics}}</option>
+          %%categories%%
+        </select>
+        [icon:down]
+      </label>
+    </div>
+  </div>
+  <div class="blog-results" hidden>
+    <p role="status" aria-live="polite"></p>
+    <button class="text-link" type="button">[icon:reset] {{გასუფთავება|Clear filters}}</button>
+  </div>
+  <div class="post-list">
+    %%cards%%
+  </div>
+</section>
+
+@@contact

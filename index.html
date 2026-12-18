@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="assets/favicon-180.png">
   <link rel="stylesheet" href="styles.css?rev=community">
   <link rel="stylesheet" href="about-letters.css?rev=white-sky-black">
-  <script src="script.js?rev=community" defer></script>
+  <script src="script.js?rev=blog" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">მთავარ შინაარსზე გადასვლა</a>
@@ -45,7 +45,7 @@
         </div>
       </details>
       <a href="ka/community/index.html" data-community-link>HEPI Community</a>
-      <a href="#blog">ბლოგი</a>
+      <a href="ka/blog/index.html">ბლოგი</a>
       <a href="#about">ჩვენ შესახებ</a>
       <a class="mobile-link" href="#contact">კონტაქტი <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </nav>
@@ -278,11 +278,11 @@
         </a>
       </article>
       <article class="story" id="blog">
-        <button type="button" data-open="article">
+        <a href="ka/blog/before-automation/index.html" data-article-link>
           <span class="story-image"><img src="assets/images/office.jpg" alt="" loading="lazy"></span>
           <span class="story-label">ბლოგი &nbsp; / &nbsp; პროდუქტიულობა</span>
           <span class="story-title">რა უნდა გავარკვიოთ პროცესის ავტომატიზაციამდე? <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
-        </button>
+        </a>
       </article>
     </div>
   </div>
@@ -539,23 +539,6 @@
     <a href="ka/consulting/index.html">კონსალტინგი და დანერგვა <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
   </div>
 </template>
-
-<template id="article">
-  <div class="panel-image"><img src="assets/images/office.jpg" alt=""></div>
-  <p class="eyebrow">ბლოგი &nbsp; / &nbsp; პროდუქტიულობა</p>
-  <h2>რა უნდა გავარკვიოთ პროცესის ავტომატიზაციამდე?</h2>
-  <p>წარმოიდგინეთ, რომ ყოველ პარასკევს გაყიდვების გუნდის სამი წევრი სხვადასხვა ცხრილიდან ერთ ანგარიშს აწყობს. სანამ ახალ ხელსაწყოს შეარჩევთ, ბოლო ანგარიშს გადახედეთ და გუნდს სამი კითხვა დაუსვით.</p>
-  <h3>ვინ იყენებს ანგარიშს და რისთვის?</h3>
-  <p>სთხოვეთ მკითხველს, გაჩვენოთ ბოლო გადაწყვეტილება, რომელიც ამ მონაცემების საფუძველზე მიიღო. შეიძლება ათი სვეტიდან მხოლოდ ოთხს იყენებდეს. დანარჩენი ექვსის მომზადება შესაძლოა საერთოდ აღარ გჭირდებოდეთ.</p>
-  <h3>რომელი ნაბიჯი მეორდება ყოველ ჯერზე?</h3>
-  <p>ერთი ანგარიშის მომზადებას თავიდან ბოლომდე დააკვირდით. თარიღის ფორმატის შეცვლა მკაფიო წესს ემორჩილება. უჩვეულოდ დიდი შეკვეთის მიზეზის შეფასება კი შეიძლება კოლეგასთან საუბარს მოითხოვდეს.</p>
-  <h3>როგორ გავიგებთ, რომ ცვლილებამ იმუშავა?</h3>
-  <p>აირჩიეთ ერთი განმეორებადი ნაბიჯი. შემდეგ პარასკევს ახალი და ძველი მეთოდით მიღებული შედეგები ერთმანეთს შეადარეთ. ჩაინიშნეთ მომზადების დროც და შესასწორებელი შეცდომებიც. გადაწყვეტილება ამ შედარების შემდეგ მიიღეთ.</p>
-  <div class="panel-links">
-    <button class="text-link" data-open="ai-work">ვორქშოფი — AI ყოველდღიურ სამუშაოში <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
-    <a href="ka/diagnostics/index.html">გაეცანით ბიზნესის დიაგნოსტიკას <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-  </div>
-</template>
 <section id="contact" class="contact section">
   <div class="wrap split">
     <div class="section-intro">
@@ -632,7 +615,7 @@
       <div>
         <h3>HEPI</h3>
         <a href="ka/community/index.html">HEPI Community</a>
-        <a href="#blog">ბლოგი</a>
+        <a href="ka/blog/index.html">ბლოგი</a>
         <a href="#about">ჩვენ შესახებ</a>
         <a href="#contact">კონტაქტი</a>
       </div>

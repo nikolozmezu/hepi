@@ -1,0 +1,40 @@
+<article class="post">
+  <header class="wrap post-lead">
+    <div>
+      <a class="text-link return-link" href="%%blog%%#articles">[icon:arrow] {{ბლოგი|Blog}}</a>
+      <p class="post-topic">%%postTopic%%</p>
+      <h1>%%postTitle%%</h1>
+      <p class="post-intro">%%postIntro%%</p>
+      <div class="post-byline"><span>HEPI</span>%%postDate%%</div>
+    </div>
+    <figure>%%postImage%%</figure>
+  </header>
+  <div class="reading-area">
+    <div class="wrap reading-layout">
+      <aside>
+        <nav aria-labelledby="contents-title">
+          <details class="contents" open>
+            <summary id="contents-title">{{ამ სტატიაში|In this article}} [icon:down]</summary>
+            <ol>%%sectionLinks%%</ol>
+          </details>
+        </nav>
+        <button class="text-link copy-post" data-published="https://nikolozmezu.github.io/hepi/%%lang%%/blog/%%slug%%/" type="button" hidden>[icon:copy] {{ბმულის კოპირება|Copy link}}</button>
+        <div class="share-status" role="status"></div>
+      </aside>
+      <div class="post-body">
+        %%postBody%%
+      </div>
+    </div>
+  </div>
+</article>
+
+<section id="next" class="section wrap read-next" aria-labelledby="read-next-title">
+  <div id="read-next-title" class="kicker">[rhythm]{{ასევე წაიკითხეთ|Read next}}</div>
+  <a %%nextLink%%>
+    <figure>%%nextPhoto%%</figure>
+    <h2>%%nextTitle%%</h2>
+    <span class="circle">[icon:arrow]</span>
+  </a>
+</section>
+
+@@contact

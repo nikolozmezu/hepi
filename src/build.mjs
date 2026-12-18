@@ -1,5 +1,6 @@
 // Build the stand-alone site. No runtime packages are required.
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { blogPages } from './blog.mjs';
 const root = new URL('../', import.meta.url);
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const rhythm = '<i class="rhythm" aria-hidden="true">' + '<i></i>'.repeat(4) + '</i>';
@@ -20,6 +21,7 @@ const icons = {
   phone: '<path d="M8.5 3H5a2 2 0 0 0-2 2.3A18 18 0 0 0 18.7 21a2 2 0 0 0 2.3-2v-3.5l-5-2-2.2 2.2a15 15 0 0 1-5.5-5.5L10.5 8z"/>',
   briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 11q9 5 18 0M12 13v2"/>',
   chart: '<path d="M3 20h18M6 16V9m6 7V4m6 12v-5"/>',
+  search: '<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>',
   people: '<circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v2M16 4a3.5 3.5 0 0 1 0 7m2 3q4 1 4 6"/>',
   shop: '<path d="M4 12v8h16v-8M9 20v-5h6v5M5 4h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM9 9l1-5m5 5-1-5"/>',
   copy: '<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/>',
@@ -93,7 +95,8 @@ const pages = {
   <meta name="description" content="{{გაეცანით HEPI Community-ის უფასო ვორქშოფებს, პროფესიულ შეხვედრებსა და საუბრებს ექსპერტებთან. აირჩიეთ თემა და მოითხოვეთ მომდევნო შეხვედრის დეტალები.|Explore free HEPI Community workshops, networking events and conversations with experts. Choose a topic and ask about the next event.}}">`,
     main: render('community'),
     css: 'community.css'
-  }
+  },
+  ...blogPages(render)
 };
 
 function build(lang, name, dir = lang + '/' + pages[name].path) {
@@ -104,7 +107,7 @@ function build(lang, name, dir = lang + '/' + pages[name].path) {
   // Use the current page's section where available, otherwise link to the homepage.
   function navigation(route) {
     if (route === 'home') return `href="${home || '#top'}"`;
-    if (pages[route]) return `href="${href(route)}"` + (route === name ? ' aria-current="page"' : '');
+    if (pages[route]) return `href="${href(route)}"` + (route === (page.parent || name) ? ' aria-current="page"' : '');
     return `href="${route === 'contact' ? '' : home}#${route}"`;
   }
   const html = render('home')
@@ -116,6 +119,9 @@ function build(lang, name, dir = lang + '/' + pages[name].path) {
     .replaceAll('%%programs%%', href('programs'))
     .replaceAll('%%consulting%%', href('consulting'))
     .replaceAll('%%community%%', href('community'))
+    .replaceAll('%%blog%%', href('blog'))
+    .replaceAll('%%personal%%', href('personal-development'))
+    .replaceAll('%%diagnostics%%', href('diagnostics'))
     .replaceAll('%%kaPage%%', href(name,'ka'))
     .replaceAll('%%enPage%%', href(name,'en'))
     .replaceAll('%%otherPage%%', href(name,lang === 'ka' ? 'en' : 'ka'))

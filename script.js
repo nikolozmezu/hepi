@@ -77,7 +77,7 @@ if ('IntersectionObserver' in window) {
   $$('.section-head, .portrait, .section-intro, .service, .approach-view, .approach-body, ' +
      '.steps li, .filters, .program-list, .story, .business-visual, .course, .budget-chart, .week-sheet, ' +
      '.area-layout, .approval, .sales-chart, .review-process figure, .review-process li, ' +
-     '.event-format, .exercise-book, #contact-form, .foot-grid')
+     '.event-format, .exercise-book, .post-card, .post-lead, .read-next, #contact-form, .foot-grid')
     .forEach(element => entrances.observe(element));
 }
 
@@ -496,9 +496,71 @@ if (channelSwitch) {
   channelSwitch.hidden = false;
 }
 
+// The unfiltered grid follows the lead story. Searching includes that story too.
+const blogFilters = $('.blog-filters');
+if (blogFilters) {
+  const category = $('select',blogFilters);
+  const search = $('input',blogFilters);
+  const results = $('.blog-results');
+  const heading = byId('articles-title');
+  const original = heading.textContent;
+  const normalize = text => text.normalize().toLowerCase().replace(/\s+/g,' ').trim();
+  const cards = $$('.post-card').map(card => ({
+    card, text: normalize($$('h3, p, .post-meta span',card).map(el => el.textContent).join(' '))
+  }));
+  function filterPosts() {
+    const query = normalize(search.value);
+    const filtered = category.value !== 'all' || !!query;
+    let count = 0;
+    for (const {card,text} of cards) {
+      const matches = category.value === 'all' || category.value === card.dataset.category;
+      card.hidden = filtered ? !(matches && text.includes(query)) : card.hasAttribute('data-featured');
+      if (!card.hidden) count++;
+    }
+    heading.textContent = filtered ? local('შედეგები','Results') : original;
+    results.hidden = !filtered;
+    $('[role=status]', results).textContent = count
+      ? count + local(' სტატია',count === 1 ? ' article' : ' articles')
+      : local('სტატია ვერ მოიძებნა. სცადეთ სხვა სიტყვა ან თემა.', 'No articles found. Try another word or topic.');
+  }
+  function updateCategory() {
+    filterPosts();
+    if (location.protocol === 'file:') return;
+    const url = new URL(location.href);
+    if (category.value === 'all') url.searchParams.delete('category');
+    else url.searchParams.set('category',category.value);
+    history.replaceState(null,'',url);
+  }
+  category.value = initial.get('category');
+  if (category.selectedIndex < 0) category.value = 'all';
+  category.addEventListener('change', updateCategory);
+  search.addEventListener('input',filterPosts);
+  $('button',results).addEventListener('click', () => {
+    category.value = 'all';
+    search.value = '';
+    updateCategory();
+    search.focus({preventScroll:true});
+  });
+  blogFilters.hidden = false;
+  filterPosts();
+  window.addEventListener('pageshow',filterPosts);
+}
+const sharePost = $('.copy-post');
+if (sharePost) {
+  sharePost.hidden = false;
+  if (innerWidth <= 900) $('.contents').open = false;
+  sharePost.addEventListener('click', () => {
+    const url = new URL(location.protocol === 'file:' ? sharePost.dataset.published : location.href);
+    url.hash = '';
+    url.search = '';
+    copyText(url.href, $('.share-status'), local('ბმული დაკოპირდა.', 'Link copied.'), local('სტატიის ბმული','Article link'));
+  });
+}
+
 // Language links carry only the view, never personal form values.
 function pageLink(link) {
   const url = new URL(link.getAttribute('href'), location.href);
+  if (blogFilters && $('select', blogFilters).value !== 'all') url.searchParams.set('category', $('select', blogFilters).value);
   if (workflow && !byId('after').hidden) url.searchParams.set('flow','after');
   if (topicPicker && topicPicker.selectedIndex > 0) url.searchParams.set(topicKey, topicPicker.value);
   if (discount && discount.value !== discount.defaultValue) url.searchParams.set('discount', discount.value);
@@ -514,7 +576,7 @@ function pageLink(link) {
   const active = services.filter(item => item.open).map(item => item.id).join(',');
   if (services.length && active !== defaultService) url.searchParams.set('expanded',active);
   const top = header.offsetHeight + 40;
-  const section = $$('main > section[id], .story').findLast(node => node.getBoundingClientRect().top < top);
+  const section = $$('main > section[id], .story, .post-body h2[id]').findLast(node => node.getBoundingClientRect().top < top);
   const focus = byId(location.hash.slice(1));
   // Focusing a field or revealing the email draft can move the form away from the header.
   if (focus?.id === 'contact' && focus.getBoundingClientRect().top < innerHeight / 2 &&
@@ -569,10 +631,11 @@ if (initial.has('expanded')) {
 filterPrograms(initial.get('for'));
 if (initial.has('topic')) showContactTopic(initial.get('topic'), initial.get('program'), initial.get('project'));
 restoreSection();
-// Older shared links opened audience and community summaries in dialogs.
+// Older shared links opened these pages in dialogs.
 const view = initial.get('view');
 const oldAudienceLinks = {owners:'business', managers:'professionals', individuals:'personal'};
-const destination = view === 'community-info' ? $('[data-community-link]')
+const oldViews = {'community-info':'[data-community-link]', article:'[data-article-link]'};
+const destination = Object.hasOwn(oldViews, view) ? $(oldViews[view])
   : Object.hasOwn(oldAudienceLinks, view) && byId(oldAudienceLinks[view]);
 if (destination) location.replace(destination.href);
 else if (view) showView(view);
