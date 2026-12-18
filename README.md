@@ -4,6 +4,8 @@
 
 HEPI’s bilingual site introduces its training, consulting and technology services. Open [index.html](index.html) locally for Georgian or [en/index.html](en/index.html) for English. All images and fonts are included.
 
+The WordPress design prototype uses three illustrated audience links and a worked example of how a team could handle customer enquiries. The program filter uses buttons on desktop and a dropdown on mobile. Opening the full catalogue keeps the selected audience. Homepage styles are in [homepage.css](homepage.css).
+
 Each homepage slide has its own progress bar. It fills in three seconds, or six seconds if the pointer stays over the slideshow. When the bar fills, it retracts as the next slide appears and its bar starts filling. The third slide loops back to the first. The arrows, keyboard and swipes restart the timer for the selected slide.
 
 ## Audience pages
@@ -71,4 +73,5 @@ Use of the original code, design and copy requires prior written permission from
 The license preserves [GitHub's public repository viewing and forking rights](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository#choosing-the-right-license).
 
 - [Manrope](assets/fonts/Manrope-OFL.txt) and [Noto Sans Georgian](assets/fonts/NotoSansGeorgian-OFL.txt) are bundled under the SIL Open Font License 1.1.
-- The [photographs](README-ka.md#ფოტოები) are covered by the [Pexels License](https://www.pexels.com/license/).
+- The three homepage slides use AI-generated scenes for the demo. They do not depict HEPI staff or clients.
+- The [photos credited to Pexels](README-ka.md#ფოტოები) are covered by the [Pexels License](https://www.pexels.com/license/).

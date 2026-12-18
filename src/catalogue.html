@@ -1,7 +1,7 @@
 <section id="programs" class="wrap section programs">
   <div class="section-head">
     <h2>{{სასწავლო პროგრამები|Training programs}}</h2>
-    <a class="text-link" href="#contact" data-topic="team">{{ტრენინგი გუნდისთვის|Training for your team}} [icon:diagonal]</a>
+    <a class="text-link catalogue-link" [nav:programs]>{{კატალოგის ნახვა|View catalogue}} [icon:diagonal]</a>
   </div>
   <div class="filters" role="group" aria-label="{{პროგრამები აუდიტორიის მიხედვით|Programs by audience}}">
     <button type="button" data-filter="all" aria-pressed="true">{{ყველა|All}}</button>
@@ -9,8 +9,11 @@
     <button type="button" data-filter="managers" aria-pressed="false">{{პროფესიონალებისთვის|Professionals}}</button>
     <button type="button" data-filter="individuals" aria-pressed="false">{{პიროვნული განვითარებისთვის|Personal development}}</button>
   </div>
+  <div class="audience-picker" hidden>
+    [icon:sliders]<select aria-label="{{პროგრამები აუდიტორიის მიხედვით|Programs by audience}}"></select>[icon:down]
+  </div>
   <div class="program-list" aria-live="polite">
 @@program-items
   </div>
-  <a class="text-link all-programs" [nav:programs]>{{სრული კატალოგი|Full catalogue}} [icon:diagonal]</a>
+  <a class="text-link all-programs" href="#contact" data-topic="team">{{ტრენინგი გუნდისთვის|Training for your team}} [icon:arrow]</a>
 </section>

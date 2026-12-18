@@ -74,7 +74,7 @@ if ('IntersectionObserver' in window) {
       section.classList.add('arrived');
     }
   }, {rootMargin:'0px 0px 18px'});
-  $$('.section-head, .portrait, .section-intro, .service, .approach-view, .approach-body, ' +
+  $$('.section-head, .audience-link, .section-intro, .service, ' +
      '.steps li, .filters, .program-list, .story, .business-visual, .course, .budget-chart, .week-sheet, ' +
      '.area-layout, .approval, .sales-chart, .review-process figure, .review-process li, ' +
      '.event-format, .exercise-book, .post-card, .post-lead, .read-next, .name-letters, ' +
@@ -197,6 +197,17 @@ if (deck) {
 }
 
 const filters = $$('.filters button');
+const audiencePicker = $('.audience-picker select');
+const catalogueLink = $('.catalogue-link');
+if (audiencePicker) {
+  for (const button of filters) {
+    const value = button.dataset.filter;
+    const label = value === 'all' ? local('ყველა პროგრამა','All programs') : button.textContent.trim();
+    audiencePicker.add(new Option(label,value));
+  }
+  audiencePicker.addEventListener('change', () => filterPrograms(audiencePicker.value,true));
+  audiencePicker.parentElement.hidden = false;
+}
 const rows = $$('.program');
 const catalogue = byId('catalogue-filters');
 const fields = catalogue ? $$('select', catalogue) : [];
@@ -229,6 +240,14 @@ function filterPrograms(group, animate = false) {
   if (!filters.length || group === audience) return;
   audience = filters.some(b => b.dataset.filter === group) ? group : 'all';
   filters.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === audience)));
+  if (audiencePicker) audiencePicker.value = audience;
+  if (catalogueLink) {
+    const url = new URL(catalogueLink.href);
+    if (audience === 'all') url.searchParams.delete('for');
+    else url.searchParams.set('for',audience);
+    url.hash = 'programs';
+    catalogueLink.href = url.href;
+  }
   showPrograms(row => forAudience(row, audience), animate);
 }
 filters.forEach(b => b.addEventListener('click', () => filterPrograms(b.dataset.filter, true)));
@@ -424,7 +443,7 @@ if (contactDesk) {
 }
 function navigateTo(target, link) {
   if (target.classList.contains('service')) openService(target);
-  if (target.id === 'programs') filterPrograms(link.dataset.audience);
+  if (target.id === 'programs' && link.dataset.audience) filterPrograms(link.dataset.audience);
   if (target.id === 'contact' && !contactDesk) showContactTopic(link.dataset.topic, panel.open ? content.dataset.id : '', link.dataset.project);
   if (panel.open) panel.close();
   toggleMenu(false);

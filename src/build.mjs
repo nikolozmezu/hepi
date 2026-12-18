@@ -62,7 +62,7 @@ const pages = {
     path: '',
     meta: render('home-meta'),
     main: ['lead', 'catalogue', 'programs', 'stories', 'contact'].map(render).join('\n'),
-    css: 'about-letters.css?rev=white-sky-black'
+    css: ['about-letters.css?rev=white-sky-black', 'homepage.css']
   },
   business: {
     path: 'business/',
@@ -148,7 +148,9 @@ function build(lang, name, dir = lang + '/' + pages[name].path) {
   const html = render('home')
     .replace('%%meta%%', page.meta)
     .replace('%%main%%', page.main)
-    .replace('%%extraStyles%%', page.css ? `\n  <link rel="stylesheet" href="${prefix}${page.css}">` : '')
+    .replace('%%extraStyles%%', [page.css].flat().filter(Boolean)
+      .map(css => `\n  <link rel="stylesheet" href="${prefix}${css}">`).join(''))
+    .replace('%%scriptRev%%', name === 'home' ? 'homepage' : 'contact')
     .replace(/\[nav:([\w-]+)\]/g, (_,route) => navigation(route))
     .replaceAll('%%home%%', href('home'))
     .replaceAll('%%programs%%', href('programs'))
