@@ -8,27 +8,6 @@
 /* Topic list and one-week plan */
 .week-layout { display:grid; grid-template-columns:minmax(0,37fr) minmax(0,56fr); gap:7%; align-items:start }
 .plan-controls p { margin:14px 0 30px; font-size:17px; color:var(--muted); text-wrap:pretty }
-.topic-list { border-top:1px solid var(--line) }
-.topic-list button {
-  display:flex; align-items:center; gap:17px; width:100%; padding:19px 3px; text-align:left;
-  border-bottom:1px solid var(--line); line-height:1.42; font-size:clamp(17px,1.36vw,22px);
-  font-weight:550; letter-spacing:-.025em; color:var(--muted); position:relative;
-  transition:color .24s
-}
-.topic-list button::after {
-  content:""; position:absolute; inset:auto 0 -1px; height:2px; background:var(--deep-blue);
-  transform-origin:left; transform:scaleX(0); transition:transform .45s var(--settle)
-}
-.topic-list .icon { width:24px; height:24px; stroke-width:1.5 }
-.topic-list .i-arrow { margin-left:auto; opacity:0; translate:-10px; transition:opacity .25s,translate .33s var(--ease) }
-.topic-list [aria-pressed="true"] { color:var(--navy); font-weight:650 }
-.topic-list [aria-pressed="true"]::after { transform:scaleX(1) }
-.topic-list [aria-pressed="true"] .i-arrow { opacity:1; translate:0 }
-.topic-select { display:none }
-@media (hover:hover) {
-  .topic-list button:hover { color:var(--deep-blue) }
-  .topic-list button:hover .i-arrow { opacity:1; translate:0 }
-}
 .week-sheet {
   position:relative; padding:var(--pad); --pad:clamp(30px,3vw,52px);
   background:#e6f4fb; border-radius:6px; --rule:#b6cfdd;
@@ -65,7 +44,6 @@
 #ai-workshop img { object-position:center 46% }
 @media (max-width:1120px) {
   .week-layout { grid-template-columns:minmax(0,38fr) minmax(0,57fr); gap:5% }
-  .topic-list button { gap:12px }
   .weeks li { grid-template-columns:3.6em 1fr; column-gap:12px; padding:16px 0 }
   .week-sheet { --pad:26px }
   .plan-controls p { font-size:16px }
@@ -74,14 +52,6 @@
   .page-lead .scene::before { background:linear-gradient(90deg,var(--navy),#070d23ce 30%,#070d2314 76%) }
   .week-layout { grid-template-columns:1fr; gap:24px }
   .plan-controls p { margin:12px 0 15px }
-  .topic-list { display:none }
-  .topic-select { display:block; position:relative }
-  .topic-select select {
-    appearance:none; padding:13px 44px 13px 16px; background:white;
-    border:1px solid #95a9bb; border-radius:5px; font-weight:600; line-height:1.55
-  }
-  .topic-select select:focus-visible { outline:3px solid #508ec3; outline-offset:2px }
-  .topic-select .icon { width:19px; height:19px; position:absolute; right:16px; top:calc(50% - 9px); pointer-events:none }
   .weeks li { padding:18px 0 }
 }
 @media (max-width:740px) {

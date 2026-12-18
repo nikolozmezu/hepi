@@ -18,12 +18,17 @@ The [Georgian](ka/programs/index.html) and [English](en/programs/index.html) cat
 
 The team training link inside a program selects that program in the contact form. Visitors can change it before preparing the email. No group dates have been published yet.
 
+## Consulting and implementation
+
+The [Georgian](ka/consulting/index.html) and [English](en/consulting/index.html) pages show six consulting areas. Each project link selects the relevant area in the contact form. The discount example uses fictional approval limits. Switching languages preserves the area and discount, and the example rate stays out of the email.
+
 ## Editing the site
 
 - Edit shared HTML in [src/](src/). Each bilingual entry uses `{{ქართული|English}}`.
 - [src/programs.html](src/programs.html) includes the shared [AI workshop](src/ai-work.html) and [next group form](src/training-request.html). The [personal development page](src/personal-development.html) also uses those two templates and the homepage’s [community details](src/community-info.html).
 - Edit the catalogue in [src/programs-page.html](src/programs-page.html) and [programs.css](programs.css). The homepage and catalogue both use [src/program-items.html](src/program-items.html) for program names, photographs and filter values.
-- Run `node src/build.mjs` from the project root to regenerate all eleven HTML files, including the Georgian root copy. The build uses only Node.js built-in modules.
+- Edit the consulting examples and approval limits in [src/consulting.html](src/consulting.html), and their layout in [consulting.css](consulting.css).
+- Run `node src/build.mjs` from the project root to regenerate all thirteen HTML files, including the Georgian root copy. The build uses only Node.js built-in modules.
 - Edit [styles.css](styles.css), [about-letters.css](about-letters.css), [business.css](business.css), [professionals.css](professionals.css), [personal-development.css](personal-development.css) and [script.js](script.js) directly. These files need no build step.
 
 ## Before launch

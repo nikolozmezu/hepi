@@ -75,7 +75,8 @@ if ('IntersectionObserver' in window) {
     }
   }, {rootMargin:'0px 0px 18px'});
   $$('.section-head, .portrait, .section-intro, .service, .approach-view, .approach-body, ' +
-     '.steps li, .filters, .program-list, .story, .business-visual, .course, .budget-chart, .week-sheet, #contact-form, .foot-grid')
+     '.steps li, .filters, .program-list, .story, .business-visual, .course, .budget-chart, .week-sheet, ' +
+     '.area-layout, .approval, #contact-form, .foot-grid')
     .forEach(element => entrances.observe(element));
 }
 
@@ -234,6 +235,9 @@ const panel = $('#panel');
 const content = $('.panel-body');
 const topics = $('#contact-form [name="topic"]');
 const programPicker = $('#contact-form [name="program"]');
+const projectField = byId('project-field');
+if (projectField) topics.closest('label').after(projectField.content);
+const projectPicker = $('#contact-form [name="area"]');
 for (const program of $$('template[data-program]')) {
   programPicker.add(new Option($('h2', program.content).textContent, program.id));
 }
@@ -336,22 +340,23 @@ function scrollTarget(target) {
   if (target.classList.contains('service') && innerWidth > 900) return target.closest('section');
   return target;
 }
-function showProgramPicker(id) {
-  const available = programPicker.options.length > 1 && ['training', 'team'].includes(topics.value);
-  programPicker.disabled = !available;
-  programPicker.closest('label').hidden = !available;
-  programPicker.value = available && [...programPicker.options].some(o => o.value === id) ? id : '';
+function showPicker(picker, applicable, id) {
+  const available = applicable && picker.options.length > 1;
+  picker.disabled = !available;
+  picker.closest('label').hidden = !available;
+  picker.value = available && [...picker.options].some(o => o.value === id) ? id : '';
 }
-topics.addEventListener('change', () => showProgramPicker(programPicker.value));
-function showContactTopic(value, program) {
+topics.addEventListener('change', () => showContactTopic(topics.value, programPicker.value, projectPicker?.value));
+function showContactTopic(value, program, project) {
   topics.value = [...topics.options].some(opt => opt.value === value) ? value : 'general';
-  showProgramPicker(program);
+  showPicker(programPicker, ['training', 'team'].includes(topics.value), program);
+  if (projectPicker) showPicker(projectPicker, topics.value === 'consulting', project);
   $('#contact-form .draft')?.remove();
 }
 function navigateTo(target, link) {
   if (target.classList.contains('service')) openService(target);
   if (target.id === 'programs') filterPrograms(link.dataset.audience);
-  if (target.id === 'contact') showContactTopic(link.dataset.topic, panel.open ? content.dataset.id : '');
+  if (target.id === 'contact') showContactTopic(link.dataset.topic, panel.open ? content.dataset.id : '', link.dataset.project);
   if (panel.open) panel.close();
   toggleMenu(false);
   if (location.hash !== link.hash) history.pushState(null,'',link.hash);
@@ -399,26 +404,32 @@ for (const expense of expenses) {
 }
 
 // Use the same choices for the desktop list, mobile picker and language switch.
-const planPicker = $('.topic-select select');
-if (planPicker) {
+const topicPicker = $('.topic-select select');
+const topicKey = projectPicker ? 'area' : 'goal';
+if (topicPicker) {
   const choices = $$('.topic-list button');
   const status = $('.plan-status');
-  function choosePlan(choice) {
+  function chooseTopic(choice) {
     for (const button of choices) {
       const active = button === choice;
       button.setAttribute('aria-pressed', String(active));
       byId(button.getAttribute('aria-controls')).setAttribute('aria-hidden', String(!active));
     }
-    planPicker.value = choice.value;
-    status.replaceChildren();
+    topicPicker.value = choice.value;
+    status?.replaceChildren();
   }
   for (const button of choices) {
-    planPicker.add(new Option(button.textContent.trim(), button.value));
-    button.addEventListener('click', () => choosePlan(button));
+    const label = button.textContent.trim();
+    topicPicker.add(new Option(label, button.value));
+    if (projectPicker) projectPicker.add(new Option(label, button.value));
+    button.addEventListener('click', () => chooseTopic(button));
   }
-  planPicker.addEventListener('change', () => choosePlan(choices[planPicker.selectedIndex]));
-  choosePlan(choices.find(choice => choice.value === initial.get('goal')) || choices[0]);
-  $('.plan-controls').hidden = false;
+  topicPicker.addEventListener('change', () => chooseTopic(choices[topicPicker.selectedIndex]));
+  chooseTopic(choices.find(choice => choice.value === initial.get(topicKey)) || choices[0]);
+  topicPicker.closest('.plan-controls, .area-controls').hidden = false;
+}
+if ($('.week-tools')) {
+  const status = $('.plan-status');
   $('.week-tools').hidden = false;
   byId('print-plan').addEventListener('click', () => window.print());
   byId('copy-plan').addEventListener('click', () => {
@@ -429,11 +440,45 @@ if (planPicker) {
   });
 }
 
+// The three example limits are illustrative. The selected rate stays out of enquiries.
+const discount = byId('discount');
+if (discount) {
+  const levels = $$('.approval-levels li');
+  const steps = $$('.discount-stepper button');
+  const amount = $('.discount-stepper output');
+  const min = Number(discount.min), max = Number(discount.max);
+  function showApproval() {
+    const rate = discount.valueAsNumber;
+    const active = levels.find(level => rate <= Number(level.dataset.limit));
+    for (const level of levels) {
+      if (level === active) level.setAttribute('aria-current', 'true');
+      else level.removeAttribute('aria-current');
+    }
+    amount.value = rate + '%';
+    discount.setAttribute('aria-valuetext', amount.value + ' — ' + $('strong',active).textContent);
+    discount.style.setProperty('--fill', (rate - min) / (max - min) * 100 + '%');
+    for (const button of steps) button.disabled = Number(button.dataset.adjust) < 0 ? rate === min : rate === max;
+  }
+  for (const button of steps) {
+    button.addEventListener('click', () => {
+      discount.stepUp(Number(button.dataset.adjust));
+      showApproval();
+    });
+  }
+  const start = Number(initial.get('discount'));
+  if (Number.isInteger(start) && start >= min && start <= max) discount.value = start;
+  discount.addEventListener('input',showApproval);
+  showApproval();
+  $('.discount-control').hidden = false;
+  $('.example-instruction').hidden = false;
+}
+
 // Language links carry only the view, never personal form values.
 function pageLink(link) {
   const url = new URL(link.getAttribute('href'), location.href);
   if (workflow && !byId('after').hidden) url.searchParams.set('flow','after');
-  if (planPicker && planPicker.selectedIndex > 0) url.searchParams.set('goal', planPicker.value);
+  if (topicPicker && topicPicker.selectedIndex > 0) url.searchParams.set(topicKey, topicPicker.value);
+  if (discount && discount.value !== discount.defaultValue) url.searchParams.set('discount', discount.value);
   const expense = expenses.find(item => item.getAttribute('aria-pressed') === 'true');
   if (expense) url.searchParams.set('expense', expense.value);
   if (current) url.searchParams.set('slide',current);
@@ -441,12 +486,17 @@ function pageLink(link) {
   writeCatalogueState(url);
   if (topics.value !== 'general') url.searchParams.set('topic',topics.value);
   if (!programPicker.disabled && programPicker.value) url.searchParams.set('program',programPicker.value);
+  if (projectPicker && !projectPicker.disabled && projectPicker.value) url.searchParams.set('project',projectPicker.value);
   const active = services.filter(item => item.open).map(item => item.id).join(',');
   if (services.length && active !== defaultService) url.searchParams.set('expanded',active);
   const top = header.offsetHeight + 40;
   const section = $$('main > section[id], .story').findLast(node => node.getBoundingClientRect().top < top);
   const focus = byId(location.hash.slice(1));
-  if (focus && (focus.matches('.story') || focus.matches('.service[open]')) &&
+  // Focusing a field or revealing the email draft can move the form away from the header.
+  if (focus?.id === 'contact' && focus.getBoundingClientRect().top < innerHeight / 2 &&
+      focus.getBoundingClientRect().bottom > top) {
+    url.hash = focus.id;
+  } else if (focus && (focus.matches('.story') || focus.matches('.service[open]')) &&
       focus.getBoundingClientRect().bottom > top && focus.getBoundingClientRect().top < innerHeight) {
     url.hash = focus.id;
   } else if (section) url.hash = section.id;
@@ -493,7 +543,7 @@ if (initial.has('expanded')) {
   services.forEach(s => { s.open = expanded.includes(s.id); });
 }
 filterPrograms(initial.get('for'));
-if (initial.has('topic')) showContactTopic(initial.get('topic'), initial.get('program'));
+if (initial.has('topic')) showContactTopic(initial.get('topic'), initial.get('program'), initial.get('project'));
 restoreSection();
 // Older shared links opened these audience summaries in homepage dialogs.
 const view = initial.get('view');
@@ -547,7 +597,8 @@ document.addEventListener('submit', event => {
   const values = new FormData(form);
   const program = form.closest('.panel-body')?.querySelector('h2')?.textContent;
   const selectedProgram = values.get('program') ? programPicker.selectedOptions[0].textContent : '';
-  const topic = program || [topics.selectedOptions[0].textContent, selectedProgram].filter(Boolean).join(' — ');
+  const selectedArea = values.get('area') ? projectPicker.selectedOptions[0].textContent : '';
+  const topic = program || [topics.selectedOptions[0].textContent, selectedProgram, selectedArea].filter(Boolean).join(' — ');
   const message = program
     ? local('გთხოვთ, შემატყობინოთ, როდესაც გამოცხადდება შემდეგი ჯგუფი.', 'Please let me know when dates for the next group are available.')
     : values.get('message').trim();

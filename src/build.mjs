@@ -9,6 +9,8 @@ const icons = {
   diagonal: '<path d="M5 19 19 5M6 5h13v13"/>',
   south: '<path d="M12 3v17M5 13l7 7 7-7"/>',
   plus: '<path d="M4 12h16M12 4v16"/>',
+  minus: '<path d="M4 12h16"/>',
+  check: '<path d="m4 12 5 5L20 6"/>',
   close: '<path d="m5 5 14 14M5 19 19 5"/>',
   menu: '<path d="M2 7h20M2 16h20"/>',
   clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -67,6 +69,13 @@ const pages = {
   <meta name="description" content="{{შეარჩიეთ HEPI-ის ტრენინგი, ვორქშოფი ან მასტერკლასი თემისა და აუდიტორიის მიხედვით. მოითხოვეთ ინფორმაცია შემდეგი ჯგუფის შესახებ ან დაგეგმეთ ტრენინგი გუნდისთვის.|Explore HEPI training, workshops and masterclasses by audience, subject and format. Ask about the next group or arrange training for your team.}}">`,
     main: render('programs-page'),
     css: 'programs.css'
+  },
+  consulting: {
+    path: 'consulting/',
+    meta: `  <title>{{კონსალტინგი და დანერგვა|Consulting &amp; Implementation}} — HEPI</title>
+  <meta name="description" content="{{გაეცანით HEPI-ის საკონსულტაციო მიმართულებებს, ნახეთ პროცესის დანერგვის მაგალითი და განიხილეთ თქვენი პროექტი ჩვენს გუნდთან.|Explore HEPI consulting in sales, strategy, management, people, finance and operations. See how a new approval process works and discuss your project.}}">`,
+    main: render('consulting'),
+    css: 'consulting.css'
   }
 };
 
@@ -89,6 +98,7 @@ function build(lang, name, dir = lang + '/' + pages[name].path) {
     .replace(/\[nav:([\w-]+)\]/g, (_,route) => navigation(route))
     .replaceAll('%%home%%', href('home'))
     .replaceAll('%%programs%%', href('programs'))
+    .replaceAll('%%consulting%%', href('consulting'))
     .replaceAll('%%kaPage%%', href(name,'ka'))
     .replaceAll('%%enPage%%', href(name,'en'))
     .replaceAll('%%otherPage%%', href(name,lang === 'ka' ? 'en' : 'ka'))
