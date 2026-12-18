@@ -36,9 +36,14 @@ The [Georgian](ka/blog/index.html) and [English](en/blog/index.html) editions op
 
 Each article has its own address, contents, related resources and a link to another article. The old homepage link `?view=article` now opens the article about automation.
 
+## About us
+
+The [Georgian](ka/about/index.html) and [English](en/about/index.html) pages use one order and its delivery to illustrate each letter of HEPI. Select an illustration or use the left and right arrow keys. Switching languages keeps the selected letter. On the published site, share a specific example with a link such as `/en/about/?letter=p#meaning`. The team section describes the work. Photos illustrate the setting.
+
 ## Editing the site
 
 - Edit shared HTML in [src/](src/). Each bilingual entry uses `{{ქართული|English}}`.
+- Edit the four examples and the team section in [src/about.html](src/about.html) and their layout in [about.css](about.css). The homepage and About page share the [letter illustrations](src/architecture.html).
 - [src/programs.html](src/programs.html) and the [personal development page](src/personal-development.html) share the [AI workshop](src/ai-work.html) and [next group form](src/training-request.html).
 - Edit the event formats in [src/community-info.html](src/community-info.html), workshop exercises and event enquiries in [src/community.html](src/community.html), and layout in [community.css](community.css).
 - Edit the catalogue in [src/programs-page.html](src/programs-page.html) and [programs.css](programs.css). The homepage and catalogue both use [src/program-items.html](src/program-items.html) for program names, photographs and filter values.

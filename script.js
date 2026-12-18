@@ -77,7 +77,8 @@ if ('IntersectionObserver' in window) {
   $$('.section-head, .portrait, .section-intro, .service, .approach-view, .approach-body, ' +
      '.steps li, .filters, .program-list, .story, .business-visual, .course, .budget-chart, .week-sheet, ' +
      '.area-layout, .approval, .sales-chart, .review-process figure, .review-process li, ' +
-     '.event-format, .exercise-book, .post-card, .post-lead, .read-next, #contact-form, .foot-grid')
+     '.event-format, .exercise-book, .post-card, .post-lead, .read-next, .name-letters, ' +
+     '.team-layout figure, .team-work li, #contact-form, .foot-grid')
     .forEach(element => entrances.observe(element));
 }
 
@@ -557,9 +558,57 @@ if (sharePost) {
   });
 }
 
+// Without JavaScript the four examples remain readable in order.
+const letters = $$('.name-letters button');
+if (letters.length) {
+  const strip = $('.name-letters');
+  strip.setAttribute('role','tablist');
+  strip.setAttribute('aria-labelledby','meaning-title');
+  const storyFor = tab => byId(tab.getAttribute('aria-controls'));
+  function selectLetter(selected, updateUrl = false) {
+    for (const tab of letters) {
+      const active = tab === selected;
+      tab.setAttribute('aria-selected',String(active));
+      tab.tabIndex = active ? 0 : -1;
+      storyFor(tab).setAttribute('aria-hidden',String(!active));
+    }
+    if (updateUrl && location.protocol !== 'file:') {
+      const url = new URL(location.href);
+      url.searchParams.set('letter',selected.value);
+      url.hash = 'meaning';
+      history.replaceState(null,'',url);
+    }
+  }
+  letters.forEach((tab, index) => {
+    tab.setAttribute('role','tab');
+    const story = storyFor(tab);
+    story.setAttribute('role','tabpanel');
+    story.setAttribute('aria-labelledby',tab.id);
+    story.tabIndex = 0;
+    tab.addEventListener('click', () => selectLetter(tab,true));
+    tab.addEventListener('keydown', event => {
+      const keys = {ArrowRight:(index+1)%letters.length, ArrowLeft:(index+letters.length-1)%letters.length,
+        Home:0, End:letters.length-1};
+      if (!Object.hasOwn(keys,event.key)) return;
+      event.preventDefault();
+      const next = letters[keys[event.key]];
+      next.focus({preventScroll:true});
+      selectLetter(next,true);
+    });
+  });
+  function restoreLetter() {
+    const value = new URLSearchParams(location.search).get('letter');
+    selectLetter(letters.find(tab => tab.value === value) || letters[0]);
+  }
+  restoreLetter();
+  if (location.protocol !== 'file:') window.addEventListener('popstate',restoreLetter);
+}
+
 // Language links carry only the view, never personal form values.
 function pageLink(link) {
   const url = new URL(link.getAttribute('href'), location.href);
+  const letter = letters.find(tab => tab.getAttribute('aria-selected') === 'true');
+  if (letter) url.searchParams.set('letter',letter.value);
   if (blogFilters && $('select', blogFilters).value !== 'all') url.searchParams.set('category', $('select', blogFilters).value);
   if (workflow && !byId('after').hidden) url.searchParams.set('flow','after');
   if (topicPicker && topicPicker.selectedIndex > 0) url.searchParams.set(topicKey, topicPicker.value);

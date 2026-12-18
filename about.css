@@ -1,0 +1,113 @@
+.page-lead .scenery { object-position:63% 67% }
+.page-lead .text-link:hover .i-south { transform:translateY(4px) }
+.page-lead h1 { font-size:clamp(50px,4.7vw,80px) }
+.page-lead .line span { font-weight:750; letter-spacing:.01em }
+
+/* The four buildings share their SVG drawings with the homepage. */
+.name-letters { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-bottom:1px solid var(--line) }
+.name-letters button {
+  position:relative; display:flex; flex-wrap:wrap; align-items:center; justify-content:center;
+  padding-bottom:clamp(16px,1.6vw,26px); gap:0 10px; color:var(--muted);
+  font:650 clamp(16px,1.45vw,23px)/1.4 var(--latin); letter-spacing:-.025em;
+  transition:color .25s
+}
+.name-letters button::after {
+  content:""; position:absolute; inset:auto 0 -1px; height:3px; background:var(--deep-blue);
+  transform:scaleX(0); transition:transform .4s var(--settle)
+}
+.name-letters button > svg:first-child {
+  display:block; width:100%; height:clamp(158px,15.5vw,246px); margin:0 auto 16px; overflow:visible;
+  transition:translate .45s var(--settle)
+}
+.name-letters .icon { width:1em; height:1em; transition:translate .3s var(--ease),opacity .3s }
+.name-letters button[aria-selected="true"] { color:var(--deep-blue) }
+.name-letters button[aria-selected="true"]::after { transform:scaleX(1) }
+.name-letters button[aria-selected="false"] .icon { opacity:.5 }
+.name-letters button:active > svg:first-child { translate:0 2px }
+
+/* Stack the panels in the same grid cell so changing letters never shifts the next section. */
+.name-stories { display:grid; gap:30px; margin-top:clamp(28px,2.6vw,46px) }
+.name-stories > div { display:grid; grid-template-columns:39fr 55fr; gap:6%; align-items:start }
+.name-stories [role="tabpanel"] { grid-area:1/1; --rise:10px }
+.name-stories > [aria-hidden="true"] { visibility:hidden }
+.name-stories > [aria-hidden="false"] { animation:raise .45s var(--settle) backwards }
+.name-stories h3 { font-size:clamp(24px,2.2vw,36px); line-height:1.4; letter-spacing:-.04em }
+.name-stories p[lang] { font-size:16px; font-weight:700; margin-bottom:7px; color:var(--deep-blue) }
+.name-stories [role="tabpanel"] p[lang] { display:none }
+.name-stories > div > div + div p { color:var(--text); font-size:clamp(16px,1.28vw,20px); line-height:1.75; text-wrap:pretty }
+.name-stories .text-link { color:var(--deep-blue); margin-top:12px; min-height:44px }
+
+.about-team { background:white }
+.team-layout { display:grid; align-items:start; grid-template-columns:46fr 47fr; column-gap:7%; grid-template-rows:auto 1fr }
+.team-layout .kicker { color:var(--deep-blue) }
+.team-layout h2 { margin-block:18px 28px }
+.team-layout figure { grid-area:1/1/3/2; align-self:stretch; overflow:hidden; position:relative; border-radius:6px }
+.team-layout img { position:absolute; inset:0; width:100%; height:100%; object-position:52% 50%; transition:scale .8s var(--settle) }
+.team-layout figure.arrived img { animation:photo-in 1s var(--settle) backwards }
+.team-work { list-style:none; padding:0; counter-reset:step }
+.team-work li {
+  position:relative; counter-increment:step; border-top:1px solid var(--line);
+  padding:20px 0 22px clamp(42px,4vw,64px); --rise:12px
+}
+.team-work li:last-child { padding-bottom:0 }
+.team-work li::before {
+  content:counter(step,decimal-leading-zero); position:absolute; top:23px; left:0; color:var(--deep-blue);
+  font-size:15px; font-variant-numeric:tabular-nums; font-weight:600
+}
+.team-work h3 { font-size:clamp(19px,1.48vw,24px) }
+.team-work a { display:flex; align-items:center; justify-content:space-between; gap:12px; transition:color .2s }
+.team-work .icon { width:1.05em; height:1.05em; transition:transform .32s var(--ease) }
+.team-work p { margin-top:7px; color:var(--muted); text-wrap:pretty; font-size:clamp(15px,1.12vw,18px) }
+
+@media (hover:hover) {
+  .name-letters button:hover, .team-work a:hover { color:var(--deep-blue) }
+  .name-letters button:hover > svg:first-child { translate:0 -7px }
+  .name-letters button:hover .icon { translate:0 3px; opacity:1 }
+  .team-layout figure:hover img { scale:1.035 }
+  .team-work a:hover .icon { transform:translate(3px,-3px) }
+}
+@media (min-width:741px) and (max-width:1200px) {
+  .page-lead .scene::before { background:linear-gradient(90deg,var(--navy),#070d23dc 28%,#070d2317 65%) }
+  .page-lead .hero-copy p { max-width:50% }
+}
+@media (max-width:1120px) {
+  .team-layout { grid-template-columns:42fr 53fr; column-gap:5% }
+  .team-work li { padding-block:16px }
+  .team-work li::before { top:17px }
+}
+@media (max-width:900px) {
+  .page-lead h1 { font-size:5.6vw }
+  .page-lead .scenery { object-position:76% 65% }
+  .name-letters button > svg:first-child { height:17vw }
+  .name-letters button { gap:5px; font-size:15px }
+  .team-layout { grid-template-columns:1fr; grid-template-rows:auto; max-width:690px }
+  .team-layout figure { grid-area:auto; aspect-ratio:2; width:100%; margin-bottom:26px }
+  .team-work li { padding-block:20px }
+  .team-work li::before { top:21px }
+}
+@media (max-width:740px) {
+  .page-lead h1, .page-lead h1:lang(en) { font-size:clamp(32px,9.45vw,51px) }
+  .page-lead .scenery { object-position:center 56% }
+  .name-letters button { font-size:14px; padding-bottom:12px }
+  .name-letters button > svg:first-child { height:20vw; margin-bottom:5px }
+  .name-stories { margin-top:24px }
+  .name-stories > div { grid-template-columns:1fr; gap:12px; align-content:start }
+  .name-stories h3 { font-size:clamp(21px,4.8vw,25px); text-wrap:pretty }
+  .name-stories > div > div + div p { font-size:15px }
+  .name-stories .text-link { font-size:14px; margin-top:9px }
+  .team-layout figure { aspect-ratio:1.6; margin-bottom:20px }
+  .team-layout h2 { margin-block:14px 21px }
+  .team-work li { padding-left:36px }
+  .team-work li::before { font-size:14px; top:22px }
+}
+@media (max-width:590px) {
+  .name-letters button span { display:none }
+  .name-letters .icon { width:18px; height:18px }
+  .name-stories [role="tabpanel"] p[lang] { display:block }
+  .name-stories p[lang] { font-size:14px }
+}
+@media (max-width:410px) {
+  .page-actions { column-gap:15px }
+  .page-actions .text-link { gap:4px }
+  .page-actions .btn { padding-inline:12px; gap:10px }
+}
