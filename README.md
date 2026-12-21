@@ -12,7 +12,7 @@ Each homepage slide has its own progress bar. It fills in three seconds, or six 
 
 - For Business Owners ([Georgian](ka/business/index.html) · [English](en/business/index.html)) connects three business needs to services and prefills the enquiry subject. The illustrated courier example uses fictional times. Switching languages keeps the selected need and the before or after view.
 - For Professionals & Managers ([Georgian](ka/professionals/index.html) · [English](en/professionals/index.html)) pairs each program with a short exercise on delegation, checking an AI report or comparing sample costs with a budget. Switching languages preserves the exercise, answers and any open program. Reset clears only the current answer. Older links with `?view=managers` on the homepage open this page.
-- Personal Development ([Georgian](ka/personal-development/index.html) · [English](en/personal-development/index.html)) offers five self-guided plans for the week, the AI workshop and free workshops from HEPI Community. Select a topic to copy or print the three exercises. Switching languages keeps the topic. Older homepage links with `?view=individuals` open this page.
+- Personal Development ([Georgian](ka/personal-development/index.html) · [English](en/personal-development/index.html)) offers five illustrated weekly plans, an AI workshop and free HEPI Community workshops. Visitors can tick off three tasks per plan and copy or print the sheet with their marks. Where available, browser storage keeps progress separately for each topic across both languages. Shared links such as `/en/personal-development/?goal=career#plan` open the chosen topic without sharing completion details. Older homepage links with `?view=individuals` open this page.
 
 ## Training programs
 
@@ -73,5 +73,5 @@ Use of the original code, design and copy requires prior written permission from
 The license preserves [GitHub's public repository viewing and forking rights](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository#choosing-the-right-license).
 
 - [Manrope](assets/fonts/Manrope-OFL.txt) and [Noto Sans Georgian](assets/fonts/NotoSansGeorgian-OFL.txt) are bundled under the SIL Open Font License 1.1.
-- The homepage slides, order packing scene on the Business Owners page and studio meeting on the Professionals page use AI-generated images for the demo. They do not depict HEPI staff or clients.
+- The homepage slides, order packing scene on the Business Owners page, studio meeting on the Professionals page and study scene on the Personal Development page use AI-generated images for the demo. They do not depict HEPI staff or clients.
 - The [photos credited to Pexels](README-ka.md#ფოტოები) are covered by the [Pexels License](https://www.pexels.com/license/).

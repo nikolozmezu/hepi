@@ -83,7 +83,8 @@ const pages = {
     meta: `  <title>{{პიროვნული განვითარებისთვის|Personal Development}} — HEPI</title>
   <meta name="description" content="{{აირჩიეთ ერთკვირიანი გეგმა დროის მართვის, კომუნიკაციის, AI-ის გამოყენების, კარიერის ან ბიზნესის საფუძვლების შესასწავლად. გაეცანით HEPI-ის ვორქშოფებს.|Choose a one-week plan for time management, communication, AI skills, career planning or business basics. Explore workshops at HEPI.}}">`,
     main: render('personal-development'),
-    css: 'personal-development.css'
+    css: 'personal-development.css?rev=week',
+    scriptRev: 'week'
   },
   programs: {
     path: 'programs/',
@@ -148,6 +149,7 @@ function build(lang, name, dir = lang + '/' + pages[name].path) {
   const html = render('home')
     .replace('%%meta%%', page.meta)
     .replace('%%main%%', page.main)
+    .replace('%%scriptRev%%', page.scriptRev || 'contact-pages')
     .replace('%%extraStyles%%', [page.css].flat().filter(Boolean)
       .map(css => `\n  <link rel="stylesheet" href="${prefix}${css}">`).join(''))
     .replace(/\[nav:([\w-]+)\]/g, (_,route) => navigation(route))

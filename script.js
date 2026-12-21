@@ -583,23 +583,73 @@ if (topicPicker) {
     if (explicit && topicKey === 'workshop') updateContactLinks('event',choice.value);
     status?.replaceChildren();
   }
+  function pickTopic(choice) {
+    chooseTopic(choice);
+    if (topicKey !== 'goal' || location.protocol === 'file:') return;
+    const url = new URL(location.href);
+    url.searchParams.set('goal',choice.value);
+    url.hash = 'plan';
+    history.replaceState(null, '', url);
+  }
   for (const button of choices) {
     const label = button.textContent.trim();
     topicPicker.add(new Option(label, button.value));
-    button.addEventListener('click', () => chooseTopic(button));
+    button.addEventListener('click', () => pickTopic(button));
   }
-  topicPicker.addEventListener('change', () => chooseTopic(choices[topicPicker.selectedIndex]));
+  topicPicker.addEventListener('change', () => pickTopic(choices[topicPicker.selectedIndex]));
   const startChoice = choices.find(choice => choice.value === initial.get(topicKey));
   chooseTopic(startChoice || choices[0], Boolean(startChoice));
+  if (topicKey === 'goal' && location.protocol !== 'file:') {
+    window.addEventListener('popstate', () => {
+      const goal = new URLSearchParams(location.search).get('goal');
+      chooseTopic(choices.find(button => button.value === goal) || choices[0], false);
+    });
+  }
   topicPicker.closest('.plan-controls, .area-controls, .workshop-controls').hidden = false;
 }
 if ($('.week-tools')) {
   const status = $('.plan-status');
+
+  // The two languages use the same plan IDs. Only the topic goes into a shared URL.
+  for (const plan of $$('.weeks article')) {
+    const key = 'hepi.' + plan.id;
+    const boxes = $$('input[type="checkbox"]',plan);
+    const count = $('output',plan);
+    function showCount() {
+      const done = boxes.filter(box => box.checked).length;
+      count.textContent = local('შესრულებულია ', 'Completed ') + done + ' / ' + boxes.length;
+      count.style.setProperty('--done', done / boxes.length);
+      count.hidden = false;
+    }
+    function restoreChecks() {
+      try {
+        const saved = localStorage.getItem(key) || '';
+        boxes.forEach((box,i) => { box.checked = saved[i] === '1'; });
+      } catch { /* Checkboxes still work in a browser with storage disabled. */ }
+      showCount();
+    }
+    restoreChecks();
+    window.addEventListener('pageshow', event => { if (event.persisted) restoreChecks(); });
+    plan.addEventListener('change', () => {
+      showCount();
+      status.replaceChildren();
+      try {
+        const ticks = boxes.map(box => box.checked ? '1' : '0').join('');
+        if (ticks.includes('1')) localStorage.setItem(key,ticks);
+        else localStorage.removeItem(key);
+      } catch {
+        status.textContent = local('ამ ბრაუზერში მონიშვნები ვერ შეინახება.', 'This browser cannot save your ticks.');
+      }
+    });
+  }
   $('.week-tools').hidden = false;
   byId('print-plan').addEventListener('click', () => window.print());
   byId('copy-plan').addEventListener('click', () => {
     const week = $('.weeks [aria-hidden="false"]');
-    const steps = $$('li', week).map(step => step.innerText.trim());
+    const steps = $$('li', week).map(step => {
+      const mark = $('input',step).checked ? '[x]' : '[ ]';
+      return mark + ' ' + $('.week-day',step).textContent + ' — ' + $('.week-task',step).textContent;
+    });
     const heading = 'HEPI — ' + byId('plan-title').textContent + '\n' + $('h3', week).textContent;
     copyText([heading, ...steps].join('\n\n'), status, local('გეგმა დაკოპირდა.', 'Plan copied.'), heading);
   });
