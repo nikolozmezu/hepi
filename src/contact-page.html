@@ -1,5 +1,5 @@
-<section class="hero page-lead is-active" aria-labelledby="contact-title">
-  <div class="scene"><img class="scenery" src="%%root%%assets/images/team.jpg" width="960" height="640" alt="" fetchpriority="high"></div>
+<section class="hero page-lead is-active contact-lead" aria-labelledby="contact-title">
+  <div class="scene"><img class="scenery" src="%%root%%assets/images/contact-note.jpg" width="1536" height="1024" alt="" fetchpriority="high"></div>
   <div class="wrap hero-copy">
     <div class="kicker">[rhythm]{{კონტაქტი|Contact}}</div>
     <h1 id="contact-title"><span class="line">{{როგორ დაგეხმაროთ|How can we help}}<span>?</span></span></h1>
@@ -20,43 +20,88 @@
   </div>
   <div class="contact letter-sheet">
     <div class="section-head">
-      <h2 id="write-title">{{მოგვწერეთ|Write to us}}</h2>
-      [rhythm]
+      <h2 id="write-title" data-review="{{წერილის მონახაზი|Email draft}}">{{მოგვწერეთ|Write to us}}</h2>
+      <svg class="postmark" viewBox="0 0 128 76" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <g transform="rotate(8 91 38)">
+            <path d="M61 6h59v64H61z" fill="#fcfbf7" stroke-width="4" stroke="#fcfbf7" stroke-dasharray="3.5 3"/>
+            <path d="M66 11h49v54H66z" fill="#e7f5fc" stroke-width="1"/>
+            <path d="m73 34 34-12-9 26-12-8-6 6 1-10Z" fill="#fdd4a2"/>
+            <path d="m81 36 26-14-21 18-6 6 1-10Z" fill="currentColor"/>
+            <path d="M76 54h29" stroke-width="1"/>
+          </g>
+          <circle cx="46" cy="43" r="23"/><circle cx="46" cy="43" r="18" stroke-width=".8"/>
+          <path d="M2 35q10-6 20 0t20 0 20 0 20 0M2 43q10-6 20 0t20 0 20 0 20 0M2 51q10-6 20 0t20 0 20 0 20 0"/>
+        </g>
+      </svg>
     </div>
     <noscript><p>{{მოგვწერეთ პირდაპირ ელფოსტაზე|Email us directly at}} <a href="mailto:contact@hepi.ge">contact@hepi.ge</a></p></noscript>
     <form class="mail-form" method="post" id="contact-form" hidden>
-      <label class="wide subject-field">{{თემა|Topic}}
-        <select name="topic">
+      <div id="contact-fields">
+        <label class="wide subject-field">{{თემა|Topic}}
+          <select name="topic">
 @@contact-options
-        </select>
-      </label>
-      <label class="wide" hidden>{{პროგრამა|Program}}
-        <select name="program" disabled>
-          <option value="">{{ჯერ არ ამირჩევია|I haven’t chosen yet}}</option>
-          %%programOptions%%
-        </select>
-      </label>
-      <label class="wide" hidden>{{საკონსულტაციო მიმართულება|Consulting area}}
-        <select name="area" disabled>
-          <option value="">{{ჯერ არ ამირჩევია|I haven’t chosen yet}}</option>
-          %%areaOptions%%
-        </select>
-      </label>
-      <label class="wide" hidden>{{შეხვედრა ან ვორქშოფი|Event or workshop}}
-        <select name="event" disabled>
+          </select>
+        </label>
+        <label class="wide" hidden>{{პროგრამა|Program}}
+          <select name="program" disabled>
+            <option value="">{{ჯერ არ ამირჩევია|I haven’t chosen yet}}</option>
+            %%programOptions%%
+          </select>
+        </label>
+        <label class="wide" hidden>{{საკონსულტაციო მიმართულება|Consulting area}}
+          <select name="area" disabled>
+            <option value="">{{ჯერ არ ამირჩევია|I haven’t chosen yet}}</option>
+            %%areaOptions%%
+          </select>
+        </label>
+        <label class="wide" hidden>{{შეხვედრა ან ვორქშოფი|Event or workshop}}
+          <select name="event" disabled>
 @@event-options
-        </select>
-      </label>
-      <label>{{სახელი და გვარი|Full name}}<input name="name" autocomplete="name" maxlength="90" required></label>
-      <label>{{ელფოსტა|Email}}<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
-      <label class="wide message-field">{{შეტყობინება|Message}}
-        <textarea name="message" rows="3" maxlength="1200" required></textarea>
-        <span class="message-count" aria-hidden="true">0 / 1200</span>
-      </label>
-      <div class="wide form-end">
-        <button class="btn btn-navy" type="submit">{{წერილის მომზადება|Prepare email}} [icon:mail]</button>
-        <small>{{წერილს გადახედავთ და თქვენი ელფოსტიდან გაგზავნით.|Review your message, then send it from your email app.}}</small>
+          </select>
+        </label>
+        <div class="field">
+          <label for="sender-name">{{სახელი და გვარი|Full name}}</label>
+          <input id="sender-name" name="name" autocomplete="name" maxlength="90" aria-describedby="name-error" required>
+          <p class="field-error" id="name-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="sender-email">{{ელფოსტა|Email}}</label>
+          <input id="sender-email" type="email" name="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="160" aria-describedby="email-error" required>
+          <p class="field-error" id="email-error" hidden></p>
+        </div>
+        <div class="wide message-field">
+          <label for="sender-message">{{შეტყობინება|Message}}</label>
+          <textarea id="sender-message" name="message" rows="3" maxlength="1200" aria-describedby="message-error" required></textarea>
+          <p class="field-error" id="message-error" hidden></p>
+          <div class="message-tools">
+            <button type="button" class="use-example" aria-controls="sender-message">[icon:plus] {{ნიმუშის ჩასმა|Insert example}}</button>
+            <span class="message-count" aria-hidden="true">0 / 1200</span>
+          </div>
+        </div>
+        <div class="wide form-end">
+          <button class="btn btn-navy" type="submit">{{წერილის მომზადება|Prepare email}} [icon:mail]</button>
+          <small>{{ჯერ მონახაზს ნახავთ. წერილს თქვენი ელფოსტიდან გაგზავნით.|Review your draft, then send it from your email app.}}</small>
+        </div>
       </div>
     </form>
+    <template id="contact-preview">
+      <div class="draft" role="region" aria-labelledby="write-title">
+        <div class="draft-to">
+          <span>{{ვის|To}} <b>contact@hepi.ge</b></span>
+          <button class="text-link edit-draft" type="button" aria-controls="contact-fields">[icon:arrow] {{რედაქტირება|Edit}}</button>
+        </div>
+        <div class="preview-paper">
+          <h3 tabindex="-1"></h3>
+          <p class="message-preview"></p>
+        </div>
+        <p>{{გასაგზავნად გახსენით ელფოსტის აპი ან დააკოპირეთ ტექსტი და თქვენს წერილში ჩასვით.|To send this draft, open your email app or copy the text into a new email.}}</p>
+        <div class="draft-actions">
+          <a class="btn btn-navy open-draft" href="mailto:contact@hepi.ge">{{ელფოსტის გახსნა|Open email app}} [icon:diagonal]</a>
+          <button class="text-link copy" type="button">[icon:copy] {{კოპირება|Copy message}}</button>
+        </div>
+        <p role="status" class="copy-status"></p>
+      </div>
+    </template>
   </div>
 </section>

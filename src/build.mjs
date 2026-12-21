@@ -159,7 +159,8 @@ const pages = {
     meta: `  <title>{{კონტაქტი|Contact}} — HEPI</title>
   <meta name="description" content="{{მოგვწერეთ მისამართზე contact@hepi.ge ან მოამზადეთ წერილი სასწავლო პროგრამებზე, კონსალტინგზე, დიაგნოსტიკასა თუ HEPI Community-ის შეხვედრებზე.|Email contact@hepi.ge or prepare an enquiry about training, consulting, business diagnostics or HEPI Community events.}}">`,
     main: contactPage(),
-    css: 'contact.css'
+    css: 'contact.css?rev=letter',
+    scriptRev: 'letter'
   },
   ...blogPages(render)
 };

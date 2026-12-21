@@ -430,6 +430,7 @@ function showPicker(picker, applicable, id) {
   const available = applicable && picker.options.length > 1;
   picker.disabled = !available;
   picker.closest('label').hidden = !available;
+  if (!available && contactDesk) return;
   picker.value = available && [...picker.options].some(o => o.value === id) ? id : picker.options[0].value;
 }
 
@@ -466,13 +467,104 @@ function showContactTopic(value, program, project, eventId) {
     for (const button of $$('.topic-list button', contactDesk)) {
       button.setAttribute('aria-pressed',String(button.value === topics.value));
     }
-  }
-  $('#contact-form .draft')?.remove();
+    contactEditor.refresh();
+  } else $('#contact-form .draft')?.remove();
   updateContactLinks();
 }
-if (contactDesk) {
+
+// Keep the enquiry on the Contact page in memory until the visitor opens their mail app.
+function setupContactEditor() {
+  const form = topics.form;
+  const fields = byId('contact-fields');
+  const title = byId('write-title');
+  const composeTitle = title.textContent;
+  const message = form.elements.message;
+  const count = $('.message-count',form);
+  const example = $('.use-example',form);
+  const required = $$('input[required], textarea[required]',fields);
+  let inserted = '';
+  form.noValidate = true;
   $('.section-intro',contactDesk).hidden = false;
-  topics.form.hidden = false;
+  form.hidden = false;
+
+  function suggestion() {
+    const prompts = {
+      general: local('გამარჯობა, როგორ შევარჩიო ჩემთვის შესაფერისი სერვისი?', 'Hello, could you help me choose the right service?'),
+      training: programPicker.value
+        ? local('გამარჯობა, როდის იწყება შემდეგი ჯგუფი და როგორ შემიძლია ჩაწერა?', 'Hello, when does the next group start and how can I join?')
+        : local('გამარჯობა, რომელი პროგრამით მირჩევთ დაწყებას?', 'Hello, which program would you recommend starting with?'),
+      team: local('გამარჯობა, როგორ შეგვიძლია ტრენინგი ჩვენი გუნდის საჭიროებებს მოვარგოთ?', 'Hello, how could we adapt the training to our team’s needs?'),
+      consulting: local('გამარჯობა, რა ინფორმაცია დაგჭირდებათ პირველი კონსულტაციისთვის?', 'Hello, what information would you need for an initial consultation?'),
+      diagnostics: local('გამარჯობა, როგორ მოვემზადოთ ბიზნესის დიაგნოსტიკისთვის?', 'Hello, how should we prepare for a business diagnostic?'),
+      community: local('გამარჯობა, როდის გაიმართება შეხვედრა და როგორ დავესწრო?', 'Hello, when is the next event and how can I take part?')
+    };
+    return prompts[topics.value];
+  }
+  function showLength() {
+    count.textContent = message.value.length + ' / ' + message.maxLength;
+    if (message.value !== inserted) inserted = '';
+    example.hidden = message.value.length > 0;
+  }
+  function checkField(field) {
+    const error = byId(field.getAttribute('aria-describedby'));
+    const missing = {
+      name:local('მიუთითეთ სახელი და გვარი.', 'Enter your full name.'),
+      email:local('მიუთითეთ თქვენი ელფოსტა.', 'Enter your email address.'),
+      message:local('დაწერეთ შეტყობინება ან ჩასვით ნიმუში.', 'Write a message or insert the example.')
+    };
+    const text = !field.value.trim() ? missing[field.name] : field.validity.typeMismatch
+      ? local('შეამოწმეთ მისამართი, მაგალითად, name@example.com', 'Check the address, for example name@example.com') : '';
+    error.textContent = text;
+    error.hidden = !text;
+    if (text) field.setAttribute('aria-invalid','true');
+    else field.removeAttribute('aria-invalid');
+    return !text;
+  }
+  function validate() {
+    const errors = required.filter(field => !checkField(field));
+    errors[0]?.focus();
+    return errors.length === 0;
+  }
+  for (const field of required) {
+    field.addEventListener('input', () => {
+      if (field.hasAttribute('aria-invalid')) checkField(field);
+    });
+  }
+  message.addEventListener('input',showLength);
+  example.addEventListener('click', () => {
+    if (message.value) return;
+    inserted = message.placeholder;
+    message.value = inserted;
+    message.dispatchEvent(new Event('input',{bubbles:true}));
+    message.focus({preventScroll:true});
+    message.setSelectionRange(message.value.length,message.value.length);
+  });
+  function edit() {
+    $('.draft',form)?.remove();
+    title.textContent = composeTitle;
+    fields.hidden = false;
+  }
+  function refresh() {
+    edit();
+    message.placeholder = suggestion();
+    if (inserted && message.value === inserted) {
+      inserted = message.placeholder;
+      message.value = inserted;
+    }
+    showLength();
+  }
+  function review(draft,subject,body) {
+    title.textContent = title.dataset.review;
+    fields.hidden = true;
+    $('h3',draft).textContent = subject;
+    $('.message-preview',draft).textContent = body;
+    $('.edit-draft',draft).addEventListener('click', () => {
+      edit();
+      message.focus({preventScroll:true});
+      fields.scrollIntoView({block:'nearest',behavior:'smooth'});
+    });
+  }
+
   for (const button of $$('.topic-list button',contactDesk)) {
     button.addEventListener('click', () => {
       if (button.value === topics.value) return;
@@ -480,11 +572,26 @@ if (contactDesk) {
       topics.dispatchEvent(new Event('change'));
     });
   }
-  const message = $('textarea',contactDesk);
-  const count = $('.message-count',contactDesk);
-  const showLength = () => { count.textContent = message.value.length + ' / ' + message.maxLength; };
-  message.addEventListener('input',showLength);
+  function saveChoices() {
+    if (location.protocol === 'file:') return;
+    const url = new URL(location.href);
+    for (const key of ['topic','program','project','event']) url.searchParams.delete(key);
+    writeContactState(url);
+    history.replaceState(null,'',url);
+  }
+  topics.addEventListener('change',saveChoices);
+  for (const picker of [programPicker,projectPicker,eventPicker]) {
+    picker.addEventListener('change', () => { refresh(); saveChoices(); });
+  }
   window.addEventListener('pageshow',showLength);
+  if (location.protocol !== 'file:') window.addEventListener('popstate', () => {
+    const p = new URLSearchParams(location.search);
+    showContactTopic(p.get('topic'),p.get('program'),p.get('project'),p.get('event'));
+  });
+  return {refresh,validate,review};
+}
+const contactEditor = contactDesk && setupContactEditor();
+if (contactDesk) {
 
   const copy = $('.copy-address');
   const status = $('.address-status');
@@ -1253,6 +1360,8 @@ document.addEventListener('submit', event => {
   const form = event.target;
   if (!form.matches('.mail-form')) return;
   event.preventDefault();
+  const isDesk = contactEditor && form === topics.form;
+  if (isDesk && !contactEditor.validate()) return;
   for (const field of $$('[required]',form)) {
     if (!field.value.trim()) {
       field.setCustomValidity(local('გთხოვთ, შეავსოთ ველი.', 'Please fill out this field.'));
@@ -1276,18 +1385,14 @@ document.addEventListener('submit', event => {
   const body = [message, '',values.get('name').trim(), values.get('email').trim()].join('\r\n');
   const emailText = subject + '\n\n' + body;
   form.querySelector('.draft')?.remove();
-  form.append(byId('draft').content.cloneNode(true));
+  form.append(byId(isDesk ? 'contact-preview' : 'draft').content.cloneNode(true));
   const draft = $('.draft',form);
-  if (contactDesk) {
-    const preview = document.createElement('p');
-    preview.className = 'message-preview';
-    preview.textContent = emailText;
-    $('h3',draft).after(preview);
-  }
+  if (isDesk) contactEditor.review(draft,subject,body);
   $('.open-draft',draft).href = 'mailto:contact@hepi.ge?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   const status = $('.copy-status',draft);
   $('.copy',draft).addEventListener('click', () => copyText(emailText, status,
     local('ტექსტი დაკოპირდა.', 'Message copied.'), local('წერილის ტექსტი','Message text')));
   $('h3',draft).focus({preventScroll:true});
-  draft.scrollIntoView({block:'nearest', behavior:'smooth'});
+  if (isDesk) draft.closest('.letter-sheet').scrollIntoView({block:'start',behavior:'smooth'});
+  else draft.scrollIntoView({block:'nearest', behavior:'smooth'});
 });

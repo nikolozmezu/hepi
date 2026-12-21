@@ -1,15 +1,15 @@
 .header-contact[aria-current]:not(:hover) { color:var(--peach); border-color:currentColor }
 
 /* Keep the email address and the first form fields within easy reach. */
-.page-lead .hero-copy { padding-block:clamp(56px,5.15vw,82px) }
-.page-lead .scenery { object-position:50% 20% }
-.page-lead .scene { mask-image:linear-gradient(90deg,transparent,black 3%) }
-.page-lead .scene::before {
-  background:linear-gradient(90deg,var(--navy),#070d23eb 13%,#070d2340 42%,transparent 68%),
+.contact-lead .hero-copy { padding-block:clamp(56px,5.15vw,82px) }
+.contact-lead .scenery { object-position:50% 47% }
+.contact-lead .scene { mask-image:linear-gradient(90deg,transparent,black 3%) }
+.contact-lead .scene::before {
+  background:linear-gradient(90deg,var(--navy),#070d23eb 15%,#070d2340 40%,transparent 65%),
     linear-gradient(0deg,#070d2340,transparent 45%)
 }
-.page-lead h1 { font-size:clamp(39px,3.75vw,65px) }
-.page-lead h1:lang(en) { font-size:clamp(48px,4.28vw,72px) }
+.contact-lead h1 { font-size:clamp(39px,3.75vw,65px) }
+.contact-lead h1:lang(en) { font-size:clamp(48px,4.28vw,72px) }
 .direct-mail {
   display:flex; align-items:center; gap:18px; margin-top:24px;
   --rise:9px; animation:raise .5s var(--ease) .23s backwards
@@ -29,66 +29,121 @@
 .address-status textarea { min-height:42px; height:42px; border-radius:4px; background:white; padding:6px 12px; resize:none }
 .address-status:not(:empty) { --rise:4px; animation:raise .32s var(--ease) backwards }
 
+.copy-address:is(:hover,:focus-visible) { background:var(--white); border-color:var(--white); color:var(--navy) }
+.direct-mail a:is(:hover,:focus-visible) { color:var(--white) }
+
+/* Topic selector and correspondence */
 .contact-desk {
-  display:grid; grid-template-columns:38fr 55fr; align-items:start; gap:7%;
-  padding-block:clamp(52px,4.75vw,88px)
+  display:grid; grid-template-columns:37fr 56fr; align-items:start; gap:7%;
+  padding-block:clamp(48px,4.35vw,78px)
 }
-.contact-desk h2 { font-size:clamp(28px,2.52vw,42px); margin:0 }
-.contact-desk .section-intro { padding-top:7px }
-.contact-desk .topic-list { margin-top:clamp(24px,2.1vw,35px) }
-.contact-desk .topic-list button { padding-block:clamp(15px,1.26vw,21px); font-size:clamp(16px,1.3vw,21px) }
-.letter-sheet { grid-column:2; border-radius:6px; padding:clamp(32px,3.1vw,52px); min-width:0 }
-.letter-sheet .section-head { margin-bottom:clamp(24px,2vw,32px) }
-.letter-sheet .rhythm { width:43px; height:23px; --bar:5px }
-.letter-sheet .mail-form { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 28px }
+.contact-desk h2 { font-size:clamp(28px,2.48vw,40px); margin:0; max-width:none; text-wrap:balance }
+.contact-desk .section-intro { padding-top:clamp(23px,2.4vw,40px) }
+.contact-desk .topic-list { margin-top:clamp(23px,2vw,34px) }
+.contact-desk .topic-list button { padding-block:clamp(16px,1.36vw,22px); font-size:clamp(16px,1.3vw,21px) }
+.contact-desk .topic-list button:focus-visible .i-arrow { opacity:1; translate:0 }
+.letter-sheet {
+  grid-column:2; min-width:0; padding:clamp(23px,2.4vw,40px) clamp(30px,2.9vw,50px) clamp(30px,2.7vw,46px);
+  border-radius:6px; scroll-margin-top:16px
+}
+.letter-sheet .section-head { position:relative; margin-bottom:clamp(25px,2.2vw,38px); padding-right:100px }
+.postmark {
+  width:clamp(96px,8.4vw,125px); position:absolute; top:50%; translate:0 -50%; right:-4px;
+  color:var(--deep-blue); pointer-events:none
+}
+.letter-sheet .mail-form { display:block }
+#contact-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 22px; scroll-margin-block:18px }
 .letter-sheet .subject-field { display:none }
-.letter-sheet label:has(select) { --rise:7px; animation:raise .35s var(--settle) backwards }
-.letter-sheet select { text-overflow:ellipsis; padding-right:4px }
-.message-count { display:block; text-align:right; color:var(--deep-blue); margin-top:7px; font:500 12px/1.4 var(--latin); font-variant-numeric:tabular-nums }
-.letter-sheet .form-end { margin-top:-8px }
-.letter-sheet small { flex:1 1 170px; max-width:280px }
-.letter-sheet .draft { min-width:0 }
-.letter-sheet .message-preview {
-  background:#ffffff8c; padding:18px 20px; border-radius:4px;
-  white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.7; margin-block:16px
+.letter-sheet .field,.letter-sheet .message-field { min-width:0 }
+.letter-sheet label { font-weight:600 }
+.letter-sheet label:has(select) { --rise:6px; animation:raise .33s var(--settle) backwards }
+.letter-sheet :is(input,select,textarea) {
+  min-width:0; min-height:48px; margin-top:7px; padding:11px 14px; font-size:16px;
+  line-height:1.55; color:var(--navy); border-radius:4px; background:#f7fcff;
+  border:1px solid transparent; scroll-margin-block:30px
 }
-@media (hover:hover) {
-  .copy-address:hover { background:var(--white); border-color:var(--white); color:var(--navy) }
-  .direct-mail a:hover { color:var(--white) }
-}
+.letter-sheet select { text-overflow:ellipsis }
+.letter-sheet textarea { min-height:112px; padding-block:13px; line-height:1.6 }
+.letter-sheet textarea::placeholder { color:var(--muted); opacity:1 }
+.letter-sheet :is(input,select,textarea):focus-visible { outline:2px solid var(--deep-blue); outline-offset:1px }
+.letter-sheet [aria-invalid=true] { border-color:var(--navy) }
+.field-error { font-size:13px; color:var(--navy); font-weight:600; line-height:1.55; padding:5px 0 0 14px; position:relative }
+.field-error::before { content:"!"; font-weight:800; position:absolute; left:2px }
+.message-tools { display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:44px; color:var(--deep-blue) }
+.use-example { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:650; min-height:44px; text-align:left }
+.use-example .icon { width:17px; height:17px; transition:rotate .27s var(--settle) }
+.use-example:is(:hover,:focus-visible) { color:var(--navy); text-decoration:underline; text-underline-offset:4px }
+.use-example:is(:hover,:focus-visible) .icon { rotate:90deg }
+.message-count { margin-left:auto; white-space:nowrap; font:500 12px/1.4 var(--latin); font-variant-numeric:tabular-nums }
+.letter-sheet .form-end { margin-top:-9px; gap:14px 20px }
+.letter-sheet small { flex:1 1 160px; max-width:290px; font-size:13px }
+
+/* The review replaces the editor so the final action is always explicit. */
+.letter-sheet .draft { border-top:0; padding:0; min-width:0 }
+.draft-to { display:flex; flex-wrap:wrap; gap:0 14px; align-items:center; justify-content:space-between; margin-top:-12px; font-size:14px }
+.draft-to b { font-size:16px; margin-left:6px }
+.draft-to .text-link { font-size:14px; gap:8px; min-height:44px; color:var(--deep-blue) }
+.edit-draft .icon { rotate:180deg }
+.preview-paper { background:#f7fcff; padding:22px 24px; border-radius:4px; margin:13px 0 18px; overflow-wrap:anywhere }
+.preview-paper h3 { font-size:clamp(17px,1.28vw,21px); font-weight:650; line-height:1.5; text-wrap:pretty }
+.letter-sheet .message-preview { font-size:16px; line-height:1.72; border-top:1px solid var(--line); padding-top:15px; margin-top:15px; white-space:pre-wrap }
+.letter-sheet .draft > p { color:var(--deep-blue); text-wrap:pretty }
+.letter-sheet .draft-actions { gap:10px 24px; margin-top:19px }
+.letter-sheet .draft-actions .text-link { min-height:44px; gap:9px }
+.letter-sheet .copy-status:empty { display:none }
+.contact-desk:has(form[hidden]) { display:block }
+.letter-sheet noscript a { font-weight:650; text-decoration:underline; text-underline-offset:3px }
+
 @media (max-width:1120px) {
-  .contact-desk { gap:5%; grid-template-columns:40fr 55fr }
-  .letter-sheet { padding:30px }
-  .letter-sheet .mail-form { column-gap:20px }
-  .letter-sheet .btn { gap:16px; padding-inline:16px }
+  .contact-desk { gap:5%; grid-template-columns:39fr 56fr }
+  .letter-sheet { padding:28px }
+  .letter-sheet .btn { gap:15px; padding-inline:16px }
+  #contact-fields { column-gap:14px }
+}
+@media (min-width:741px) and (max-width:1020px) {
+  .contact-lead h1 { font-size:4.45vw }
+  .contact-lead h1:lang(en) { font-size:5.2vw }
+  .contact-lead .scenery { object-position:41% 50% }
 }
 @media (max-width:900px) {
-  .page-lead h1 { font-size:4.6vw }
-  .page-lead h1:lang(en) { font-size:5.45vw }
-  .page-lead .scenery { object-position:51% 14% }
   .contact-desk { display:block; max-width:680px }
   .contact-desk .section-intro { display:none }
   .letter-sheet { padding:clamp(28px,5vw,44px) }
   .letter-sheet .subject-field { display:block }
 }
 @media (max-width:740px) {
-  .page-lead .hero-copy { padding-block:38px clamp(198px,54vw,278px) }
-  .page-lead h1 { font-size:clamp(25px,8vw,43px) }
-  .page-lead h1:lang(en) { font-size:clamp(29px,9vw,48px) }
-  .page-lead .scene { height:clamp(200px,55vw,282px); mask-image:none }
-  .page-lead .scene::before { background:linear-gradient(180deg,var(--navy),#070d2399 13%,#070d231a 36%,transparent 70%,#070d2326) }
-  .page-lead .scenery { object-position:50% 14% }
-  .direct-mail { margin-top:14px; gap:13px }
+  .contact-lead .hero-copy { padding-block:36px clamp(184px,53vw,288px) }
+  .contact-lead h1 { font-size:clamp(25px,7.8vw,44px) }
+  .contact-lead h1:lang(en) { font-size:clamp(30px,9vw,49px) }
+  .contact-lead .scene { height:clamp(183px,53vw,287px); mask-image:none }
+  .contact-lead .scene::before { background:linear-gradient(180deg,var(--navy) 1%,#070d2385 19%,transparent 48%) }
+  .contact-lead .scenery { object-position:50% 50% }
+  .direct-mail { margin-top:12px; gap:13px }
   .direct-mail a { font-size:20px; gap:9px }
-  .address-status:not(:empty) { margin-top:4px; padding:4px 10px; font-size:13px; background:var(--navy); border-radius:4px }
+  .address-status:not(:empty) { margin-top:3px; padding:4px 10px; font-size:13px; background:var(--navy); border-radius:4px }
   .contact-desk { max-width:none; width:100%; padding:0 }
-  .letter-sheet { border-radius:0; padding:42px calc((100% - var(--width)) / 2) 48px }
-  .letter-sheet .rhythm { width:36px; height:19px; --bar:4px }
-  .letter-sheet .mail-form { display:grid; grid-template-columns:100%; gap:19px }
-  .letter-sheet small { flex:none; max-width:none }
-  .letter-sheet .form-end { margin-top:0 }
-  .letter-sheet .message-preview { padding:14px }
+  .letter-sheet { border-radius:0; padding:36px calc((100% - var(--width)) / 2) 42px; scroll-margin-top:0 }
+  .letter-sheet .section-head { padding-right:82px; margin-bottom:24px }
+  .postmark { width:82px; right:0 }
+  .letter-sheet .form-end { margin-top:0; gap:12px }
+  .letter-sheet small { flex:none; max-width:100% }
+  .preview-paper { padding:17px }
 }
-@media (max-width:370px) {
-  .letter-sheet select { font-size:15px }
+@media (max-width:570px) {
+  #contact-fields { grid-template-columns:100%; gap:15px }
+  .letter-sheet .btn { width:100%; justify-content:space-between; padding-inline:18px }
+  .letter-sheet .draft-actions { flex-direction:column; align-items:stretch; gap:5px }
+  .letter-sheet .draft-actions .copy { justify-content:center }
+  .letter-sheet .copy-status { text-align:center }
+  .draft-to { align-items:flex-start; flex-direction:column; margin-top:0 }
+  .letter-sheet .form-end { margin-top:-6px }
+  .letter-sheet :is(input,select,textarea) { padding-inline:10px; margin-top:5px }
+}
+@media (max-width:365px) {
+  .contact-desk h2 { font-size:24px }
+  .letter-sheet select[name=program] { font-size:15px; padding-inline:6px }
+  .letter-sheet .section-head { padding-right:75px }
+  .postmark { width:70px }
+  .use-example { font-size:12px }
+  .contact-lead h1 { font-size:7.45vw }
 }
