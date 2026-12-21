@@ -444,9 +444,14 @@ function writeContactState(url) {
 function updateContactLinks(detail, value) {
   if (!contactTarget) return;
   const url = new URL(contactTarget);
-  if (detail) url.searchParams.set(detail,value);
+  if (detail && value) url.searchParams.set(detail,value);
   else writeContactState(url);
   contactLinks.forEach(link => { link.href = url.href; });
+  const projectLink = $('[data-project-link]');
+  if (projectLink) {
+    url.hash = 'contact';
+    projectLink.href = url.href;
+  }
 }
 topics?.addEventListener('change', () => showContactTopic(topics.value, programPicker?.value, projectPicker?.value, eventPicker?.value));
 for (const picker of [programPicker,projectPicker]) {
@@ -623,6 +628,8 @@ if (exerciseSwitch) {
 // Use the same choices for the desktop list, mobile picker and language switch.
 const topicPicker = $('.topic-select select');
 const topicKey = topicPicker?.dataset.key || 'goal';
+const topicSection = {goal:'plan',area:'areas'}[topicKey];
+let areaSelected = false;
 if (topicPicker) {
   const choices = $$('.topic-list button');
   const status = $('.plan-status');
@@ -633,16 +640,19 @@ if (topicPicker) {
       byId(button.getAttribute('aria-controls')).setAttribute('aria-hidden', String(!active));
     }
     topicPicker.value = choice.value;
-    if (explicit && topicKey === 'area') updateContactLinks('project',choice.value);
+    if (topicKey === 'area') {
+      areaSelected = explicit;
+      updateContactLinks('project',explicit ? choice.value : '');
+    }
     if (explicit && topicKey === 'workshop') updateContactLinks('event',choice.value);
     status?.replaceChildren();
   }
   function pickTopic(choice) {
     chooseTopic(choice);
-    if (topicKey !== 'goal' || location.protocol === 'file:') return;
+    if (!topicSection || location.protocol === 'file:') return;
     const url = new URL(location.href);
-    url.searchParams.set('goal',choice.value);
-    url.hash = 'plan';
+    url.searchParams.set(topicKey,choice.value);
+    url.hash = topicSection;
     history.replaceState(null, '', url);
   }
   for (const button of choices) {
@@ -651,13 +661,14 @@ if (topicPicker) {
     button.addEventListener('click', () => pickTopic(button));
   }
   topicPicker.addEventListener('change', () => pickTopic(choices[topicPicker.selectedIndex]));
-  const startChoice = choices.find(choice => choice.value === initial.get(topicKey));
-  chooseTopic(startChoice || choices[0], Boolean(startChoice));
-  if (topicKey === 'goal' && location.protocol !== 'file:') {
-    window.addEventListener('popstate', () => {
-      const goal = new URLSearchParams(location.search).get('goal');
-      chooseTopic(choices.find(button => button.value === goal) || choices[0], false);
-    });
+  function restoreTopic() {
+    const value = new URLSearchParams(location.search).get(topicKey);
+    const selected = choices.find(button => button.value === value);
+    chooseTopic(selected || choices[0], Boolean(selected));
+  }
+  restoreTopic();
+  if (topicSection && location.protocol !== 'file:') {
+    window.addEventListener('popstate',restoreTopic);
   }
   topicPicker.closest('.plan-controls, .area-controls, .workshop-controls').hidden = false;
 }
@@ -714,6 +725,8 @@ const discount = byId('discount');
 if (discount) {
   const levels = $$('.approval-levels li');
   const steps = $$('.discount-stepper button');
+  const presets = $$('.example-instruction button');
+  const result = $('.approval-result');
   const amount = $('.discount-stepper output');
   const min = Number(discount.min), max = Number(discount.max);
   function showApproval() {
@@ -723,21 +736,46 @@ if (discount) {
       if (level === active) level.setAttribute('aria-current', 'true');
       else level.removeAttribute('aria-current');
     }
+    const approver = $('strong',active).textContent;
     amount.value = rate + '%';
-    discount.setAttribute('aria-valuetext', amount.value + ' — ' + $('strong',active).textContent);
+    discount.setAttribute('aria-valuetext', amount.value + ' — ' + approver);
     discount.style.setProperty('--fill', (rate - min) / (max - min) * 100 + '%');
+    for (const button of presets) button.setAttribute('aria-pressed', String(Number(button.value) === rate));
     for (const button of steps) button.disabled = Number(button.dataset.adjust) < 0 ? rate === min : rate === max;
+    if (result) {
+      result.hidden = false;
+      const director = active === levels.at(-1);
+      const message = local(
+        amount.value + '-იან ფასდაკლებას ' + (director ? 'ისევ ' : '') + approver + ' ამტკიცებს.',
+        'The ' + approver.toLowerCase() + (director ? ' still needs to approve ' : ' can approve ') + amount.value + '.'
+      );
+      if (result.textContent !== message) result.textContent = message;
+    }
   }
-  for (const button of steps) {
+  function saveRate() {
+    if (location.protocol === 'file:') return;
+    const url = new URL(location.href);
+    url.searchParams.set('discount',discount.value);
+    url.hash = 'example';
+    history.replaceState(null, '', url);
+  }
+  for (const button of [...steps,...presets]) {
     button.addEventListener('click', () => {
-      discount.stepUp(Number(button.dataset.adjust));
+      if (button.dataset.adjust) discount.stepUp(Number(button.dataset.adjust));
+      else discount.value = button.value;
       showApproval();
+      saveRate();
     });
   }
-  const start = Number(initial.get('discount'));
-  if (Number.isInteger(start) && start >= min && start <= max) discount.value = start;
+  function restoreRate() {
+    const start = Number(new URLSearchParams(location.search).get('discount'));
+    discount.value = Number.isInteger(start) && start >= min && start <= max ? start : discount.defaultValue;
+    showApproval();
+  }
   discount.addEventListener('input',showApproval);
-  showApproval();
+  discount.addEventListener('change',saveRate);
+  if (location.protocol !== 'file:') window.addEventListener('popstate',restoreRate);
+  restoreRate();
   $('.discount-control').hidden = false;
   $('.example-instruction').hidden = false;
 }
@@ -882,7 +920,9 @@ function pageLink(link) {
     const choice = $('[aria-pressed=true]',needOptions);
     if (choice !== needOptions.firstElementChild) url.searchParams.set('expanded',choice.getAttribute('aria-controls'));
   }
-  if (topicPicker && topicPicker.selectedIndex > 0) url.searchParams.set(topicKey, topicPicker.value);
+  if (topicPicker && (topicPicker.selectedIndex > 0 || areaSelected)) {
+    url.searchParams.set(topicKey, topicPicker.value);
+  }
   if (discount && discount.value !== discount.defaultValue) url.searchParams.set('discount', discount.value);
   if (channelSwitch) url.searchParams.set('channel', $('[aria-pressed="true"]',channelSwitch).value);
   if (exerciseSwitch) {

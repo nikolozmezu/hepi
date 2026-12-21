@@ -24,7 +24,7 @@ The team training link inside a program selects that program in the contact form
 
 ## Consulting and implementation
 
-The [Georgian](ka/consulting/index.html) and [English](en/consulting/index.html) pages show six consulting areas. Each project link selects the relevant area in the contact form. The discount example uses fictional approval limits. Switching languages preserves the area and discount, and the example rate stays out of the email.
+The [Georgian](ka/consulting/index.html) and [English](en/consulting/index.html) pages illustrate six projects before and after a change, with a way to assess each result. In the fictional approval example, try 5%, 8% or 12% or use the slider to select any whole percentage from 1 to 15. The hosted page keeps the area and rate in a shareable link. Only the area carries over to the enquiry form.
 
 ## Diagnostics and improvement
 
@@ -58,7 +58,7 @@ Only the homepage and Contact page include an enquiry form above the footer. Ser
 - [src/programs.html](src/programs.html) and the [personal development page](src/personal-development.html) share the [AI workshop](src/ai-work.html) and [next group form](src/training-request.html).
 - Edit the event formats in [src/community-info.html](src/community-info.html), workshop exercises and enquiry links in [src/community.html](src/community.html), and layout in [community.css](community.css).
 - Edit the catalogue in [src/programs-page.html](src/programs-page.html) and [programs.css](programs.css). The homepage and catalogue both use [src/program-items.html](src/program-items.html) for program names, summaries and filter values. The catalogue and the Professionals page use the same [program artwork](src/professional-art.html).
-- Edit the consulting examples and approval limits in [src/consulting.html](src/consulting.html), and their layout in [consulting.css](consulting.css).
+- Edit the consulting examples and approval limits in [src/consulting.html](src/consulting.html), the paired illustrations in [src/consulting-art.html](src/consulting-art.html) and their layout in [consulting.css](consulting.css).
 - Edit the sales figures and their explanations together in [src/diagnostics.html](src/diagnostics.html). The chart uses the values in the two tables. Its styles are in [diagnostics.css](diagnostics.css).
 - Add a bilingual article in [src/articles/](src/articles/) and its metadata in [src/blog.mjs](src/blog.mjs). The first entry is featured. Use one line per `<h2>` heading to generate the contents. Edit the [index](src/blog.html), [article](src/article.html) and [styles](blog.css) together as needed.
 - Run `node src/build.mjs` from the project root to regenerate the site, including the Georgian root copy and the article pages. The build uses only Node.js built-in modules.
@@ -75,5 +75,5 @@ Use of the original code, design and copy requires prior written permission from
 The license preserves [GitHub's public repository viewing and forking rights](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository#choosing-the-right-license).
 
 - [Manrope](assets/fonts/Manrope-OFL.txt) and [Noto Sans Georgian](assets/fonts/NotoSansGeorgian-OFL.txt) are bundled under the SIL Open Font License 1.1.
-- The homepage slides, order packing scene on the Business Owners page, studio meeting on the Professionals page study scene on the Personal Development page and group exercise on the Training Programs page use AI-generated images for the demo. They do not depict HEPI staff or clients.
+- The homepage slides, order packing scene on the Business Owners page, studio meeting on the Professionals page, study scene on the Personal Development page, group exercise on the Training Programs page and roastery scene on the Consulting page use AI-generated images for the demo. They do not depict HEPI staff or clients.
 - The [photos credited to Pexels](README-ka.md#ფოტოები) are covered by the [Pexels License](https://www.pexels.com/license/).

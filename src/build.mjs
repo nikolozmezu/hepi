@@ -5,6 +5,9 @@ const root = new URL('../', import.meta.url);
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const rhythm = '<i class="rhythm" aria-hidden="true">' + '<i></i>'.repeat(4) + '</i>';
 const icons = {
+  target: '<circle cx="11" cy="13" r="9"/><circle cx="11" cy="13" r="5"/><path d="m11 13 7-7m0 0V3l3-2v3h2l-2 2z"/>',
+  org: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4m-7 4v-4h14v4"/>',
+  flow: '<path d="M4 10a8 8 0 0 1 14-3l2 3m0-6v6h-6m6 4a8 8 0 0 1-14 3l-2-3m0 6v-6h6"/>',
   book: '<path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
   arrow: '<path d="M3 12h17m-7-7 7 7-7 7"/>',
@@ -78,7 +81,7 @@ function contactPage() {
   return render('contact-page')
     .replace('%%subjectButtons%%', buttons)
     .replace('%%programOptions%%', options('programs', /<template id="([\w-]+)" data-program>[\s\S]*?<h2>([^<]+)<\/h2>/g))
-    .replace('%%areaOptions%%', options('consulting', /aria-controls="case-([\w-]+)">([^<]+?)\[icon:arrow\]<\/button>/g));
+    .replace('%%areaOptions%%', options('consulting', /aria-controls="case-([\w-]+)">\[icon:\w+\]([^<]+?)\[icon:arrow\]<\/button>/g));
 }
 
 const pages = {
@@ -123,7 +126,8 @@ const pages = {
     meta: `  <title>{{კონსალტინგი და დანერგვა|Consulting &amp; Implementation}} — HEPI</title>
   <meta name="description" content="{{გაეცანით HEPI-ის საკონსულტაციო მიმართულებებს, ნახეთ პროცესის დანერგვის მაგალითი და განიხილეთ თქვენი პროექტი ჩვენს გუნდთან.|Explore HEPI consulting in sales, strategy, management, people, finance and operations. See how a new approval process works and discuss your project.}}">`,
     main: render('consulting'),
-    css: 'consulting.css'
+    css: 'consulting.css?rev=cases',
+    scriptRev: 'cases'
   },
   diagnostics: {
     path: 'diagnostics/',
