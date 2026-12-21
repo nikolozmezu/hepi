@@ -1,0 +1,112 @@
+@font-face {
+  font-family: Manrope;
+  src: url("../v2/assets/fonts/Manrope-Variable.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans Georgian";
+  src: url("../v2/assets/fonts/NotoSansGeorgian-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #070d23;
+  color: #fcfbf7;
+  font: 600 14px/1.45 Manrope, "Noto Sans Georgian", sans-serif;
+}
+
+header, h1, nav, a, .actions { display: flex; align-items: center; }
+
+header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  padding: 7px clamp(12px, 2vw, 38px);
+  border-bottom: 1px solid #fcfbf726;
+}
+
+h1 { margin: 0; font: inherit; white-space: nowrap; }
+h1 img { width: 78px; height: auto; }
+h1 span { border-left: 1px solid #fcfbf755; margin-left: 17px; padding-left: 17px; }
+
+a {
+  color: inherit;
+  justify-content: center;
+  text-decoration: none;
+  min-height: 42px;
+  gap: 7px;
+  transition: background-color 160ms, color 160ms;
+}
+
+a:hover { color: #abe2fc; }
+a:focus-visible { outline: 2px solid #abe2fc; outline-offset: 2px; }
+
+nav {
+  border: 1px solid #fcfbf74a;
+  border-radius: 9px;
+  padding: 3px;
+  gap: 3px;
+}
+
+nav a {
+  min-width: 72px;
+  min-height: 36px;
+  font-size: 15px;
+  font-weight: 800;
+  border-radius: 6px;
+}
+
+nav a:hover { background: #fcfbf718; }
+nav a[aria-current] { color: #070d23; background: #fdd4a2; }
+
+.actions { justify-self: end; gap: clamp(12px, 2vw, 34px); }
+.actions a { min-width: 40px; font-size: 13px; }
+
+svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+strong { display: none; }
+main { min-width: 0; overflow: auto; }
+iframe { display: block; width: 100%; height: 100%; border: 0; background: #fcfbf7; }
+
+#fallback { max-width: 440px; padding: 8vh 18px; margin: auto; }
+#fallback p { margin-bottom: 24px; font-size: 17px; }
+#fallback div { border-top: 1px solid #fcfbf746; display: flex; justify-content: space-between; padding: 8px 0; }
+#fallback [download] { color: #fdd4a2; }
+
+@media (max-width: 800px) {
+  .actions span, h1 span { display: none; }
+  .actions { gap: 8px; }
+  strong { display: inline; font-weight: 800; }
+}
+
+@media (max-width: 460px) {
+  header { padding: 5px 8px; gap: 4px; }
+  h1 img { width: 62px; }
+  nav a { min-width: 46px; min-height: 38px; }
+  .actions { gap: 3px; }
+  .actions a { font-size: 12px; gap: 3px; }
+}
+
+@media (max-width: 306px) {
+  strong { display: none; }
+  h1 img { width: 46px; }
+}

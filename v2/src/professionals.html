@@ -1,0 +1,155 @@
+<section class="wrap studio-opening" aria-labelledby="professionals-title">
+  <div class="studio-copy">
+    <p>{{პროფესიონალებისა და მენეჯერებისთვის|For professionals and managers}}</p>
+    <h1 id="professionals-title">{{ერთი პროექტი, სამი ამოცანა|One project, three tasks}}</h1>
+    <p class="intro">{{წარმოიდგინეთ, რომ დიზაინის სტუდიას მართავთ. ნინოს უნდა სთხოვოთ ორი ესკიზის მომზადება, გადაამოწმოთ შეხვედრის ანგარიში და ახსნათ, რატომ გადააჭარბეთ ბიუჯეტს.|Imagine you run a design studio. You need to brief Nino on two sketches, check the meeting report and explain why the project went over budget.}}</p>
+    <div class="page-actions">
+      <a class="btn btn-navy" href="#practice">{{სავარჯიშოები|Try an exercise}} [icon:south]</a>
+      <a class="text-link" href="#programs">{{პროგრამები|Programs}}</a>
+    </div>
+  </div>
+  <div class="studio-photo">
+    <img src="%%root%%assets/photos/studio.webp" width="1440" height="810" fetchpriority="high" alt="">
+  </div>
+</section>
+
+<section id="practice" class="practice" aria-labelledby="practice-title">
+  <div class="wrap">
+    <div class="practice-head">
+      <h2 id="practice-title">{{აირჩიეთ სავარჯიშო|Choose an exercise}}</h2>
+      <div class="exercise-switch" role="group" aria-labelledby="practice-title" hidden>
+        <button type="button" value="leadership" aria-controls="brief-task">{{დელეგირება|Delegation}}</button>
+        <button type="button" value="ai-work" aria-controls="report-task" aria-label="{{AI-ის ანგარიში|AI report}}">AI<span>{{-ის ანგარიში| report}}</span></button>
+        <button type="button" value="finance" aria-controls="budget-task">{{ფინანსები|Finance}}</button>
+      </div>
+    </div>
+
+    @@professional-art
+    <article class="exercise" id="brief-task" data-key="brief" aria-labelledby="brief-title">
+      <div class="prompt">
+        <h3 id="brief-title">{{რას მისწერთ ნინოს?|How would you brief Nino?}}</h3>
+        <p>{{პარასკევს კლიენტს მაღაზიის ვიტრინის ორი ესკიზი უნდა აჩვენოთ. ხუთშაბათ საღამოს ორივეს გადახედვას აპირებთ.|On Friday you’ll show the client two ideas for a shopfront. You want to review both sketches on Thursday evening.}}</p>
+        <svg class="studio-drafts" viewBox="0 0 482 156" aria-hidden="true"><use href="#work-planner"/></svg>
+      </div>
+      <div class="answers" role="group" aria-labelledby="brief-title">
+        <p class="instruction">{{აირჩიეთ ყველაზე ზუსტი დავალება.|Choose the clearest request.}}</p>
+        <button type="button" value="meeting" aria-pressed="false">{{პარასკევის შეხვედრისთვის ორი ესკიზი მოამზადე.|Please prepare two sketches for Friday’s meeting.}}</button>
+        <button type="button" value="deadline" aria-pressed="false" data-correct>{{ხუთშაბათს 16:00-მდე გამომიგზავნე ორივე ესკიზი.|Please send me both sketches by 4 pm on Thursday.}}</button>
+        <button type="button" value="update" aria-pressed="false">{{ხუთშაბათს მითხარი, როგორ მიდის საქმე.|Please give me an update on Thursday.}}</button>
+      </div>
+      <div class="review">
+        <div role="status" aria-atomic="true">
+          <p id="answer-meeting" hidden><strong>{{როდის გჭირდებათ ესკიზები?|When do you need the sketches?}}</strong> {{ნინომ შეიძლება ისინი პარასკევს, პირდაპირ შეხვედრაზე მოიტანოს. გადახედვისთვის დრო აღარ დაგრჩებათ.|Nino could bring them straight to Friday’s meeting. You would have no time to review them.}}</p>
+          <p id="answer-deadline" hidden><strong>{{ზუსტად ასე.|That works.}}</strong> {{ნინომ იცის, რა გამოგიგზავნოთ და როდის. საღამოს ორივე ესკიზის სანახავად დრო დაგრჩებათ.|Nino knows what to send and by when. You’ll have the evening to review both ideas.}}</p>
+          <p id="answer-update" hidden><strong>{{დაზუსტება სჭირდება.|Make the request more specific.}}</strong> {{ნინომ შეიძლება გიპასუხოთ, რომ მუშაობს. სთხოვეთ თავად ესკიზები.|Nino could simply tell you that work is under way. Ask for the sketches themselves.}}</p>
+        </div>
+        <div class="review-actions">
+          <button class="text-link" type="button" data-open="leadership" aria-haspopup="dialog">{{ტრენინგი დელეგირებაზე|Delegation training}} [icon:diagonal]</button>
+          <button class="retry" type="button" hidden>[icon:reset]{{თავიდან|Reset}}</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="exercise" id="report-task" data-key="report" aria-labelledby="report-title">
+      <div class="prompt">
+        <h3 id="report-title">{{სად შეცდა AI?|What did AI get wrong?}}</h3>
+        <p>{{ჩანაწერი პარასკევის შეხვედრიდან|Your notes from Friday’s meeting}}</p>
+        <blockquote>{{„ნინომ ორი ესკიზი გვაჩვენა. კლიენტს მეორე მოეწონა. საბოლოო პასუხს ორშაბათს მოგვცემს.“|“Nino showed us two sketches. The client liked the second one and will give us a final answer on Monday.”}}</blockquote>
+        <svg class="studio-drafts" viewBox="0 0 482 156" aria-hidden="true"><use href="#work-notes"/></svg>
+      </div>
+      <div class="answers" role="group" aria-labelledby="report-title">
+        <p class="instruction">{{ანგარიშში რომელი წინადადებაა მცდარი?|Which sentence in the AI report is inaccurate?}}</p>
+        <button type="button" value="sketches" aria-pressed="false">{{ნინომ კლიენტს ორი ესკიზი აჩვენა.|Nino showed the client two sketches.}}</button>
+        <button type="button" value="monday" aria-pressed="false">{{კლიენტის პასუხს ორშაბათს ველით.|We expect a decision on Monday.}}</button>
+        <button type="button" value="approval" aria-pressed="false" data-correct>{{კლიენტმა მეორე ესკიზი დაამტკიცა.|The client approved the second sketch.}}</button>
+      </div>
+      <div class="review">
+        <div role="status" aria-atomic="true">
+          <p id="answer-sketches" hidden><strong>{{ეს ჩანაწერს ემთხვევა.|That matches the notes.}}</strong> {{ნინომ მართლაც ორი ესკიზი აჩვენა კლიენტს. კიდევ ერთხელ წაიკითხეთ, რა თქვა კლიენტმა.|Nino did present two options. Read the client’s reaction again.}}</p>
+          <p id="answer-monday" hidden><strong>{{დღე სწორია.|The day is correct.}}</strong> {{საბოლოო პასუხს ორშაბათს ველით. რას წერს AI კლიენტის გადაწყვეტილებაზე?|The final decision is due on Monday. What does AI claim the client has already decided?}}</p>
+          <p id="answer-approval" hidden><strong>{{შეცდომა იპოვეთ.|You found it.}}</strong> {{კლიენტს მეორე ესკიზი მოეწონა. დაამტკიცებს თუ არა მას, ორშაბათს გავიგებთ.|The client liked the second sketch. You’ll know on Monday whether they approve it.}}</p>
+        </div>
+        <div class="review-actions">
+          <button class="text-link" type="button" data-open="ai-work" aria-haspopup="dialog">{{ვორქშოფი AI-ზე|AI workshop}} [icon:diagonal]</button>
+          <button class="retry" type="button" hidden>[icon:reset]{{თავიდან|Reset}}</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="exercise" id="budget-task" data-key="expense" aria-labelledby="budget-title">
+      <div class="prompt">
+        <h3 id="budget-title">{{რამ გაზარდა ხარჯები?|What drove the overspend?}}</h3>
+        <p>{{პროექტი სტუდიას დაგეგმილზე 600 ლარით მეტი დაუჯდა. რომელმა ხარჯმა გადააჭარბა გეგმას ყველაზე მეტად?|The studio spent ₾600 more than planned on the project. Which expense exceeded its budget by the most?}}</p>
+        <dl class="project-costs">
+          <div><dt>{{ბიუჯეტი|Budget}}</dt><dd>{{7 000 ₾|₾7,000}}</dd></div>
+          <div><dt>{{სულ დაიხარჯა|Total spent}}</dt><dd>{{7 600 ₾|₾7,600}}</dd></div>
+        </dl>
+      </div>
+      <div class="answers budget-chart" id="work-budget" role="group" aria-labelledby="budget-title">
+        <div class="chart-key">
+          <p class="instruction">{{აირჩიეთ ხარჯი (₾)|Pick an expense (₾)}}</p>
+          <span id="planned">{{გეგმა|Planned}}</span><span id="actual">{{ფაქტი|Actual}}</span>
+        </div>
+        <button class="expense" type="button" value="ads" aria-pressed="false" aria-labelledby="ads-label planned ads-plan actual ads-cost">
+          <span id="ads-label">{{რეკლამა|Advertising}}</span>
+          <span class="bars">
+            <span id="ads-plan" style="--amount:4000">{{4 000|4,000}}</span>
+            <span id="ads-cost" style="--amount:4100">{{4 100|4,100}}</span>
+          </span>
+        </button>
+        <button class="expense" type="button" value="delivery" aria-pressed="false" data-correct aria-labelledby="delivery-label planned delivery-plan actual delivery-cost">
+          <span id="delivery-label">{{მიწოდება|Delivery}}</span>
+          <span class="bars">
+            <span id="delivery-plan" style="--amount:2000">{{2 000|2,000}}</span>
+            <span id="delivery-cost" style="--amount:2800">{{2 800|2,800}}</span>
+          </span>
+        </button>
+        <button class="expense" type="button" value="licences" aria-pressed="false" aria-labelledby="licences-label planned licences-plan actual licences-cost">
+          <span id="licences-label">{{ლიცენზიები|Licences}}</span>
+          <span class="bars">
+            <span id="licences-plan" style="--amount:1000">{{1 000|1,000}}</span>
+            <span id="licences-cost" style="--amount:700">700</span>
+          </span>
+        </button>
+      </div>
+      <div class="review">
+        <div role="status" aria-atomic="true">
+          <p id="answer-ads" hidden><strong>{{რეკლამის ხარჯი დაგეგმილზე 100 ლარით მეტი იყო.|Advertising ran ₾100 over budget.}}</strong> {{რეკლამაზე ყველაზე მეტი დაიხარჯა. ახლა დაგეგმილ და რეალურ ხარჯებს შორის სხვაობა შეადარეთ.|Advertising cost the most overall. Compare the gap between the two bars for each expense.}}</p>
+          <p id="answer-delivery" hidden><strong>{{სწორია. მიწოდების ხარჯი დაგეგმილზე 800 ლარით მეტი იყო.|Correct. Delivery cost an extra ₾800.}}</strong> {{რეკლამაზე 100 ლარით მეტი დაიხარჯა, ლიცენზიებზე კი 300 ლარი დავზოგეთ. ჯამში ბიუჯეტს 600 ლარით გადავაჭარბეთ.|Advertising added ₾100 and licences saved ₾300. Together that puts the project ₾600 over budget.}}</p>
+          <p id="answer-licences" hidden><strong>{{აქ 300 ლარი დავზოგეთ.|We saved ₾300 here.}}</strong> {{რომელ შემთხვევაშია რეალური ხარჯი გეგმაზე მეტი?|Which expenses ended up costing more than planned?}}</p>
+        </div>
+        <div class="review-actions">
+          <button class="text-link" type="button" data-open="finance" aria-haspopup="dialog">{{ფინანსების მასტერკლასი|Finance masterclass}} [icon:diagonal]</button>
+          <button class="retry" type="button" hidden>[icon:reset]{{თავიდან|Reset}}</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="programs" class="wrap section studio-courses" aria-labelledby="programs-title">
+  <div class="section-head">
+    <h2 id="programs-title">{{სასწავლო პროგრამები|Training programs}}</h2>
+    <a class="text-link" href="%%programs%%?for=managers#programs">{{კატალოგის ნახვა|Browse catalogue}} [icon:diagonal]</a>
+  </div>
+  <div class="courses">
+    <article class="course">
+      <span class="course-format">{{ტრენინგი|Training}}</span>
+      <h3><button type="button" data-open="leadership" aria-haspopup="dialog">{{გუნდის მართვა და დელეგირება|Team leadership and delegation}} [icon:diagonal]</button></h3>
+      <a class="try-task text-link" href="?exercise=leadership#practice" data-exercise="leadership">{{დავალება ნინოსთვის|Brief Nino}} [icon:south]</a>
+    </article>
+    <article class="course">
+      <span class="course-format">{{ვორქშოფი|Workshop}}</span>
+      <h3><button type="button" data-open="ai-work" aria-haspopup="dialog">{{AI ყოველდღიურ სამუშაოში|AI in everyday work}} [icon:diagonal]</button></h3>
+      <a class="try-task text-link" href="?exercise=ai-work#practice" data-exercise="ai-work">{{ანგარიშის შემოწმება|Check the report}} [icon:south]</a>
+    </article>
+    <article class="course">
+      <span class="course-format">{{მასტერკლასი|Masterclass}}</span>
+      <h3><button type="button" data-open="finance" aria-haspopup="dialog">{{ფინანსები მენეჯერებისთვის|Finance for managers}} [icon:diagonal]</button></h3>
+      <a class="try-task text-link" href="?exercise=finance#practice" data-exercise="finance">{{ხარჯების შედარება|Compare costs}} [icon:south]</a>
+    </article>
+  </div>
+  <a class="text-link studio-enquiry" href="%%contact%%?topic=team#contact">{{დავგეგმოთ ტრენინგი თქვენი გუნდისთვის|Plan training for your team}} [icon:arrow]</a>
+</section>
+
+@@programs

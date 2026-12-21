@@ -1,0 +1,64 @@
+/* The name is the illustration. Give the wordmark its full clear space. */
+.about-opening,.meaning-heading,.name-stories>div,.team-layout{
+  display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1fr);gap:2.4rem 8%
+}
+.about-opening{align-items:center;padding-block:clamp(2.6rem,5vw,6rem) var(--section)}
+.about-note p{margin:1.45em 0 1.25em;max-width:32em}
+.signature{display:grid;place-content:center;min-height:100%;padding:clamp(3rem,8.4vw,11rem) 10%;background:var(--navy);color:var(--white)}
+.signature img{width:100%;max-width:25rem;justify-self:center}
+.signature p{font-size:clamp(.85rem,1.48vw,1.52rem);line-height:1.35;letter-spacing:-.015em;text-align:center;margin-top:1.35em;max-width:17em;text-wrap:balance}
+.meaning{border-block-start:1px solid var(--navy);padding-block:clamp(2rem,4vw,4.5rem) var(--section)}
+.meaning-heading{align-items:baseline;margin-bottom:clamp(1.85rem,4.5vw,5rem)}
+.meaning-heading>p,.name-stories p,.team-work{max-width:36em;font-size:clamp(1rem,1.26vw,1.28rem);line-height:1.64;color:var(--text)}
+.name-letters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--navy)}
+.name-letters button{display:flex;align-items:center;justify-content:space-between;gap:.5em;min-height:66px;text-align:left;padding:1em .9em;font-size:clamp(1.1rem,1.7vw,1.8rem);font-weight:550;letter-spacing:-.035em;line-height:1.35;transition:background .2s}
+.name-letters button+button{border-left:1px solid var(--line)}
+.name-letters button .icon{opacity:0;transition:opacity .2s}
+.name-letters [aria-selected=true]{background:var(--navy);color:var(--white)}
+.name-letters [aria-selected=true] .icon{color:var(--peach);opacity:1}
+.name-letters button:focus-visible{outline-offset:-5px;outline-color:currentColor}
+.name-stories>div{border-bottom:1px solid var(--line);padding-block:clamp(2.2rem,4.2vw,4.8rem);align-items:baseline}
+.name-stories>[aria-hidden=true]{display:none}
+.name-stories h3{font-size:clamp(1.65rem,2.85vw,3rem);font-weight:550;letter-spacing:-.035em;max-width:17em}
+.name-stories .text-link{margin-block-start:1em}
+.name-letters:not([role]){display:none}
+.name-stories>div:not([role]) h3::before{display:block;content:var(--term);font-size:.65em;color:var(--deep-blue);margin-bottom:.55em}
+#human-ai{--term:"Human–AI"}
+#empowerment{--term:"Empowerment"}
+#productivity{--term:"Productivity"}
+#innovation{--term:"Innovation"}
+.about-team figure img{width:100%;height:clamp(16rem,30vw,36rem);object-position:50% 52%}
+.team-layout{align-items:baseline}
+.team-layout .intro{margin-block:1.3em 1.55em;max-width:28em}
+.team-work p+p{margin-block-start:1.2em}
+.team-work nav{margin-top:1.9em;border-bottom:1px solid var(--line)}
+.team-work a{display:flex;align-items:center;gap:.7em;justify-content:space-between;font-weight:600;padding:.86em 0;border-top:1px solid var(--line);color:var(--navy)}
+@media(hover:hover){
+ .name-letters button:not([aria-selected=true]):hover{background:var(--sky)}
+ .team-work a:hover{text-decoration:underline;text-underline-offset:.3em}
+}
+@media(max-width:1000px){
+ .about-opening,.meaning-heading,.name-stories>div,.team-layout{column-gap:5%}
+ .name-letters button{font-size:1rem;padding:.95em .7em}
+ .signature{padding-inline:8%}
+}
+@media(max-width:800px){
+ .about-opening,.meaning-heading,.name-stories>div,.team-layout{grid-template-columns:minmax(0,1fr);row-gap:1.3rem}
+ .about-opening{row-gap:2.35rem}
+ .about-note p,.team-layout .intro{max-width:36em;margin-block:1.15em}
+ .signature{padding:clamp(3.2rem,12vw,6rem) 9%}
+ .signature img{width:clamp(10rem,62vw,20rem)}
+ .signature p{font-size:clamp(.92rem,3.65vw,1.23rem);justify-self:center}
+ .name-letters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .name-letters button{min-height:54px;font-size:clamp(.93rem,3.6vw,1.07rem);padding:.92em .75em}
+ .name-letters button:nth-child(n+3){border-top:1px solid var(--line)}
+ .name-letters button:nth-child(odd){border-left:0}
+ .name-letters button:not([aria-selected=true]) .icon{display:none}
+ .name-stories h3{max-width:21em}
+ .name-stories .text-link{margin-block-start:.85em}
+ .team-layout{row-gap:2.25rem}
+ .about-team figure img{height:clamp(13rem,60vw,22rem)}
+}
+@media(max-width:380px){
+ .name-letters button .icon{display:none}
+}

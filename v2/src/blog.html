@@ -1,0 +1,43 @@
+<section class="blog-lead wrap" aria-labelledby="blog-title">
+  <div class="blog-masthead">
+    <h1 id="blog-title">{{ბლოგი|Blog}}</h1>
+    <a class="text-link" href="#articles">{{ძიება|Find an article}} [icon:south]</a>
+  </div>
+  <article>
+    <a class="feature-link" %%featureLink%% aria-labelledby="feature-title">
+      <figure>%%cover%%</figure>
+      <div class="feature-copy">
+        <div class="post-meta"><span>%%featureTopic%%</span>%%featureDate%%</div>
+        <h2 id="feature-title">%%featureTitle%%</h2>
+        <p class="intro">%%featureIntro%%</p>
+        <span class="text-link">{{სტატიის წაკითხვა|Read article}} [icon:arrow]</span>
+      </div>
+    </a>
+  </article>
+</section>
+
+<section id="articles" class="wrap section" aria-labelledby="articles-title">
+  <div class="blog-tools">
+    <h2 id="articles-title">{{სხვა სტატიები|More articles}}</h2>
+    <div class="blog-filters" role="search" aria-label="{{სტატიების ძიება|Find articles}}" hidden>
+      <label class="article-search">
+        [icon:search]
+        <input type="search" placeholder="{{მოძებნეთ სიტყვა|Search by keyword}}" aria-label="{{ძიება სტატიებში|Search articles}}" maxlength="100">
+      </label>
+      <label class="article-category">
+        <select aria-label="{{თემის არჩევა|Choose a topic}}">
+          <option value="all">{{ყველა თემა|All topics}}</option>
+          %%categories%%
+        </select>
+        [icon:down]
+      </label>
+    </div>
+  </div>
+  <div class="blog-results" hidden>
+    <p role="status" aria-live="polite"></p>
+    <button class="text-link" type="button">[icon:reset] {{ფილტრების გასუფთავება|Clear filters}}</button>
+  </div>
+  <div class="post-list">
+    %%cards%%
+  </div>
+</section>

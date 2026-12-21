@@ -1,0 +1,28 @@
+<section id="contact" class="contact section" aria-labelledby="contact-title">
+  <div class="wrap correspondence">
+    <div class="contact-address">
+      <h2 id="contact-title">{{მოგვწერეთ|Write to us}}</h2>
+      <p class="intro">{{რა გინდათ შეცვალოთ თქვენს საქმეში? მოგვიყევით ერთი შემთხვევა ან პირდაპირ დაგვისვით შეკითხვა.|What would you like to change at work? Tell us about a recent experience or send us a question.}}</p>
+      <a class="text-link" href="mailto:contact@hepi.ge">contact@hepi.ge [icon:diagonal]</a>
+    </div>
+    <form class="mail-form" method="post" id="contact-form" hidden>
+      <label>{{სახელი და გვარი|Full name}}<input name="name" autocomplete="name" maxlength="90" required></label>
+      <label>{{ელფოსტა|Email}}<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
+      <label class="wide">{{თემა|Subject}}
+        <select name="topic">
+@@contact-options
+        </select>
+      </label>
+      <label class="wide" hidden>{{პროგრამა|Program}}
+        <select name="program" disabled>
+          <option value="">{{ჯერ არ ამირჩევია|I haven’t chosen yet}}</option>
+        </select>
+      </label>
+      <label class="wide">{{შეტყობინება|Message}}<textarea name="message" rows="3" maxlength="1200" required></textarea></label>
+      <div class="wide form-end">
+        <button class="btn btn-navy" type="submit">{{წერილის გადახედვა|Review draft}} [icon:arrow]</button>
+        <small>{{წერილს თქვენი ელფოსტიდან გაგზავნით.|You’ll send the message from your email app.}}</small>
+      </div>
+    </form>
+  </div>
+</section>

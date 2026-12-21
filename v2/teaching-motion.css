@@ -1,0 +1,84 @@
+/* The pencil is drawn relative to its tip in the coordinate system of the sheet.
+   The writing and both strokes share one clock. At rest the original SVG is shown. */
+@media screen {
+  html[data-motion="on"] .service-visual.in-view .brief-study.selected {
+    --writing: 1.86s linear .12s backwards;
+    --pen-pace: cubic-bezier(.3,.22,.67,.58);
+  }
+  html[data-motion="on"] .service-visual.in-view .brief-study.selected .brief-pencil {
+    transform-box: view-box;
+    transform-origin: 0 0;
+    animation: brief-write var(--writing);
+  }
+  html[data-motion="on"] .service-visual.in-view .brief-study.selected .brief-strike {
+    animation: brief-strike var(--writing);
+  }
+  html[data-motion="on"] .service-visual.in-view .brief-study.selected .brief-underline {
+    animation: brief-underline var(--writing);
+  }
+  html[data-motion="on"] .service-visual.in-view .brief-study.selected .brief-highlight {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: brief-highlight var(--writing);
+  }
+  @keyframes brief-write {
+    0%,100% { transform: translate(428.675px,397.418px) rotate(20deg); animation-timing-function: ease-in }
+    10% { transform: translate(276px,271px) rotate(15deg); animation-timing-function: ease-out }
+    20% { transform: translate(77px,295px) rotate(32deg); animation-timing-function: ease-in }
+    25% { transform: translate(126.92px,292.04px) rotate(30deg); animation-timing-function: var(--pen-pace) }
+    30% { transform: translate(235.43px,288.74px) rotate(27deg); animation-timing-function: ease-out }
+    40% { transform: translate(394px,287px) rotate(22deg); animation-timing-function: ease-in }
+    50% { transform: translate(267px,261px) rotate(18deg); animation-timing-function: ease-out }
+    63% { transform: translate(79px,380px) rotate(33deg); animation-timing-function: ease-in }
+    66.5% { transform: translate(calc(79px + (var(--pencil-end) - 79px) * .15768),378.83px) rotate(32deg); animation-timing-function: var(--pen-pace) }
+    70% { transform: translate(calc((79px + var(--pencil-end)) / 2),378.2px) rotate(30deg); animation-timing-function: ease-out }
+    77% { transform: translate(var(--pencil-end),379px) rotate(26deg); animation-timing-function: ease-in }
+    88% { transform: translate(330px,341px) rotate(29deg); animation-timing-function: ease-out }
+  }
+  @keyframes brief-strike {
+    0%,20% { stroke-dasharray: 1; stroke-dashoffset: 1; animation-timing-function: ease-in }
+    25% { stroke-dashoffset: .84232; animation-timing-function: var(--pen-pace) }
+    30% { stroke-dashoffset: .5; animation-timing-function: ease-out }
+    40%,100% { stroke-dasharray: 1; stroke-dashoffset: 0 }
+  }
+  @keyframes brief-highlight {
+    0%,44% { transform: scaleX(0); animation-timing-function: cubic-bezier(.24,.1,.17,1) }
+    62%,100% { transform: scaleX(1) }
+  }
+  @keyframes brief-underline {
+    0%,63% { stroke-dasharray: 1; stroke-dashoffset: 1; animation-timing-function: ease-in }
+    66.5% { stroke-dashoffset: .84232; animation-timing-function: var(--pen-pace) }
+    70% { stroke-dashoffset: .5; animation-timing-function: ease-out }
+    77%,100% { stroke-dasharray: 1; stroke-dashoffset: 0 }
+  }
+
+  /* Reveal each dashed route through its own curved mask. The hour hand
+     advances thirty degrees while the minute hand turns once. */
+  html[data-motion="on"] .unanswered.in-view .enquiry-letter {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: letter-arrive .42s var(--settle) .12s backwards;
+  }
+  html[data-motion="on"] .unanswered.in-view :is(.route-left,.route-right) {
+    animation: letter-route .4s ease-in-out .45s backwards;
+  }
+  html[data-motion="on"] .unanswered.in-view .route-right { animation-delay: .59s }
+  html[data-motion="on"] .unanswered.in-view :is(.arrival-left,.arrival-right) {
+    animation: arrow-arrive .18s ease-out .76s backwards;
+  }
+  html[data-motion="on"] .unanswered.in-view .arrival-right { animation-delay: .9s }
+  html[data-motion="on"] .unanswered.in-view :is(.clock-minute,.clock-hour) {
+    transform-box: view-box;
+    transform-origin: 270px 132px;
+    animation: enquiry-time 1.16s cubic-bezier(.38,.05,.32,1) .86s backwards;
+  }
+  html[data-motion="on"] .unanswered.in-view .clock-minute { --elapsed: -360deg }
+  html[data-motion="on"] .unanswered.in-view .clock-hour { --elapsed: -30deg }
+  @keyframes letter-arrive {
+    from { transform: translateY(28px) rotate(-9deg) scale(.87); opacity: 0 }
+    to { transform: translateY(0) rotate(0deg) scale(1); opacity: 1 }
+  }
+  @keyframes letter-route { from { stroke-dasharray: 1; stroke-dashoffset: 1 } to { stroke-dasharray: 1; stroke-dashoffset: 0 } }
+  @keyframes arrow-arrive { from { transform: translateY(-7px); opacity: 0 } }
+  @keyframes enquiry-time { from { transform: rotate(var(--elapsed)) } to { transform: rotate(0deg) } }
+}

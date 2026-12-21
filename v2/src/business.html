@@ -1,0 +1,107 @@
+<section class="wrap owner-opening" aria-labelledby="business-title">
+  <h1 id="business-title">{{სერვისები ბიზნესისთვის|Services for business owners}}</h1>
+  <div>
+    <p class="intro">{{კლიენტი პასუხს ელის, მენეჯერი კი თქვენს თანხმობას. ერთად ვნახოთ, სად ფერხდება საქმე და რა შეუძლია გუნდს თავად გადაწყვიტოს.|A customer is waiting for a reply. Your manager is waiting for you. Let’s find the hold-up and decide what the team can handle on its own.}}</p>
+    <div class="page-actions">
+      <a class="text-link" href="#needs">{{სერვისის შერჩევა|Find a service}} [icon:south]</a>
+      <a class="text-link" href="%%contact%%#contact">{{მოგვწერეთ|Get in touch}}</a>
+    </div>
+  </div>
+</section>
+
+<section id="needs" class="wrap business-needs" aria-labelledby="needs-title">
+  <div class="decision">
+    <h2 id="needs-title">{{რომელი სიტუაციაა თქვენთვის ნაცნობი?|Which sounds familiar?}}</h2>
+    <div class="need-options" role="group" aria-labelledby="needs-title" hidden>
+      <button type="button" aria-controls="assess" aria-pressed="true">{{შეკვეთები იკლებს|Orders are down}} [icon:south]</button>
+      <button type="button" aria-controls="implement" aria-pressed="false">{{ყველა ჩემს თანხმობას ელის|Everything needs my approval}} [icon:south]</button>
+      <button type="button" aria-controls="train" aria-pressed="false">{{გუნდს ტრენინგი სჭირდება|My team needs training}} [icon:south]</button>
+    </div>
+    <div class="owner-spread">
+      <div class="recommendations" aria-live="polite" aria-atomic="true">
+        <article id="assess">
+          <h3>{{ბიზნესის დიაგნოსტიკა|Business diagnostics}}</h3>
+          <p>{{რამდენმა ადამიანმა იკითხა ფასი? რამდენმა მიიღო პასუხი და რამდენმა შეუკვეთა პროდუქტი? ამ სამ რიცხვს გაყიდვების თითოეული არხისთვის შევადარებთ. ასე გავიგებთ, სად ვკარგავთ კლიენტებს.|How many people asked for a price? How many got a reply? How many ordered? We compare the figures for each channel to see where you lose customers.}}</p>
+          <div class="page-actions">
+            <a class="btn btn-navy" href="%%contact%%?topic=diagnostics#contact">{{მოითხოვეთ შეფასება|Request an assessment}}</a>
+            <a class="text-link" href="%%diagnostics%%#example">{{ანალიზის მაგალითი|See the analysis}} [icon:diagonal]</a>
+          </div>
+        </article>
+        <article id="implement">
+          <h3>{{კონსალტინგი და დანერგვა|Consulting &amp; implementation}}</h3>
+          <p>{{რა ოდენობის ფასდაკლებას შესთავაზებს მენეჯერი კლიენტს თქვენთან შეთანხმების გარეშე? ერთად დავადგენთ ზღვარს, რამდენიმე შეკვეთაზე გამოვცდით ახალ წესს და ვნახავთ, როდის გახდა საჭირო თქვენი ჩართვა.|How much of a discount can a manager offer without checking with you? We’ll agree on a limit, try it on a few orders and see when you still need to step in.}}</p>
+          <div class="page-actions">
+            <a class="btn btn-navy" href="%%contact%%?topic=consulting#contact">{{განვიხილოთ პროექტი|Discuss a project}}</a>
+            <a class="text-link" href="%%consulting%%#example">{{სცადეთ ფასდაკლების წესი|Try the discount rule}} [icon:diagonal]</a>
+          </div>
+        </article>
+        <article id="train">
+          <h3>{{ტრენინგი გუნდისთვის|Team training}}</h3>
+          <p>{{ტრენინგზე განვიხილავთ დავალებას, რომლის ახსნაც რამდენჯერმე მოგიწიათ. მენეჯერებთან ერთად დავწერთ, რა უნდა გააკეთოს კოლეგამ, რა ვადაში და რისი გადაწყვეტა შეუძლია თავად.|Choose a task you’ve had to explain more than once. Your managers will practise writing a brief that sets out the result they need, the deadline and what their colleague can decide.}}</p>
+          <div class="page-actions">
+            <a class="btn btn-navy" href="%%contact%%?topic=team#contact">{{დავგეგმოთ ტრენინგი|Plan team training}}</a>
+            <a class="text-link" href="%%programs%%?for=owners#programs">{{პროგრამების ნახვა|Browse programs}} [icon:diagonal]</a>
+          </div>
+        </article>
+      </div>
+      <div class="order-photo">
+        <img src="%%root%%assets/photos/fulfilment.webp" width="1440" height="960" fetchpriority="high" alt="">
+      </div>
+    </div>
+  </div>
+  <a class="platform-note" [nav:platform]>
+    <span>{{ბიზნესის მართვის პლატფორმა|Business management platform}}</span>
+    <small>{{მზადდება|In development}}</small> [icon:diagonal]
+  </a>
+</section>
+
+<section class="business-example section" id="example" aria-labelledby="example-title">
+  <div class="wrap order-log">
+    <div class="order-intro">
+      <p>{{ერთი შეკვეთის გზა (პირობითი მაგალითი)|A sample order from start to finish}}</p>
+      <h2 id="example-title">{{ვინ გამოიძახებს კურიერს?|Who will book the courier?}}</h2>
+      <div class="flow-switch" role="group" aria-label="{{შეკვეთის დამუშავება|Order processing}}" hidden>
+        <button type="button" aria-pressed="true" aria-controls="before">{{ცვლილებამდე|Before}}</button>
+        <button type="button" aria-pressed="false" aria-controls="after">{{შემდეგ|After}}</button>
+      </div>
+    </div>
+    @@order-art
+    <div class="flow-compare" aria-live="polite" aria-atomic="true">
+      <div id="before" class="flow">
+        <h3>{{ცვლილებამდე|Before}}</h3>
+        <ol>
+          <li>
+            <time>10:00</time>
+            <div><strong>{{გაყიდვები|Sales}}</strong><p>{{მენეჯერი შეკვეთას გუნდის საერთო ჩატში აგზავნის.|A sales manager posts an order in the team chat.}}</p></div>
+          </li>
+          <li>
+            <time>10:05</time>
+            <div><strong>{{საწყობი|Warehouse}}</strong><p>{{საწყობის თანამშრომელი ადასტურებს, რომ პროდუქტი ადგილზეა.|A warehouse colleague confirms the item is in stock.}}</p></div>
+          </li>
+          <li>
+            <time>11:00</time>
+            <div><strong>{{შეკვეთა ისევ საწყობშია|The parcel is still waiting}}</strong><p>{{თითოეულს ეგონა, რომ კურიერს მეორე გამოიძახებდა.|Each thought the other would book the courier.}}</p></div>
+          </li>
+        </ol>
+      </div>
+      <div id="after" class="flow">
+        <h3>{{ცვლილების შემდეგ|After}}</h3>
+        <ol>
+          <li>
+            <time>10:00</time>
+            <div><strong>{{გაყიდვები|Sales}}</strong><p>{{მენეჯერი შეკვეთას საწყობის კონკრეტულ თანამშრომელს აბარებს.|The manager assigns the order to one person in the warehouse.}}</p></div>
+          </li>
+          <li>
+            <time>10:05</time>
+            <div><strong>{{საწყობი|Warehouse}}</strong><p>{{ეს თანამშრომელი ამოწმებს მარაგს და შეკვეთას ფუთავს.|That person checks stock and packs the parcel.}}</p></div>
+          </li>
+          <li>
+            <time>10:10</time>
+            <div><strong>{{კურიერი გამოძახებულია|Courier booked}}</strong><p>{{ვინც შეკვეთა შეფუთა, კურიერსაც თავად იძახებს.|The person who packed the parcel also books the courier.}}</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <a class="text-link" href="%%contact%%?topic=consulting#contact">{{განვიხილოთ თქვენი მაგალითი|Talk through your own example}} [icon:arrow]</a>
+  </div>
+</section>

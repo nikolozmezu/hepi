@@ -1,0 +1,78 @@
+<section id="contact" class="contact-desk" aria-labelledby="contact-title">
+  <div class="wrap correspondence">
+    <div class="contact-address">
+      <div class="address-book">
+        <h1 id="contact-title">{{მოგვწერეთ|Write to us}}</h1>
+        <p class="intro">{{გამოგვიგზავნეთ შეკითხვა პირდაპირ ელფოსტით ან აქვე მოამზადეთ წერილი.|Email us directly or draft your message here.}}</p>
+        <div class="direct-mail">
+          <a href="mailto:contact@hepi.ge">contact@hepi.ge</a>
+          <button type="button" class="copy-address" hidden aria-label="{{ელფოსტის მისამართის კოპირება|Copy email address}}" title="{{ელფოსტის მისამართის კოპირება|Copy email address}}">[icon:copy][icon:check]</button>
+        </div>
+        <div class="address-status" role="status"></div>
+      </div>
+      <svg class="envelope" viewBox="0 0 540 270" fill="none" aria-hidden="true">
+        <path d="M0 120 218 14q23-11 45 1l277 155v100H0Z" fill="var(--navy)"/>
+        <path d="m62 65 390-50 29 223-390 51Z" fill="var(--white)"/>
+        <g transform="rotate(-7.3 105 100)" fill="var(--navy)">
+          <path d="M105 91h8v36h-8zm20 0h8v36h-8zm20 0h8v36h-8zm20 0h8v36h-8Z"/>
+          <path d="M232 99h170m-170 18h110" stroke="currentColor" stroke-width="3"/>
+        </g>
+        <path d="M0 120 540 270H0Z" fill="var(--peach)"/>
+        <path d="M540 110 22 270h518Z" fill="var(--peach)"/>
+        <path d="m22 270 518-160M0 120l271 75" stroke="var(--navy)" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="letter-sheet">
+      <h2 id="write-title">{{წერილის მონახაზი|Email draft}}</h2>
+      <noscript><p>{{მონახაზის შესაქმნელად ჩართეთ JavaScript ან მოგვწერეთ მისამართზე|Enable JavaScript to prepare a draft, or email}} <a href="mailto:contact@hepi.ge">contact@hepi.ge</a>.</p></noscript>
+      <form class="mail-form" method="post" id="contact-form" aria-labelledby="write-title" hidden>
+        <div class="section-intro wide" hidden>
+          <h3 id="subject-title">{{თემა|Topic}}</h3>
+          <div class="topic-list" role="group" aria-labelledby="subject-title">
+            %%subjectButtons%%
+          </div>
+        </div>
+        <label class="wide subject-field">{{თემა|Topic}}
+          <select name="topic">
+@@contact-options
+          </select>
+        </label>
+        <label class="wide" hidden>{{პროგრამა|Program}}
+          <select name="program" disabled>
+            <option value="">{{ჯერ არ ამირჩევია|I haven’t chosen yet}}</option>
+            %%programOptions%%
+          </select>
+        </label>
+        <label class="wide" hidden>{{საკონსულტაციო მიმართულება|Consulting area}}
+          <select name="area" disabled>
+            <option value="">{{ჯერ არ ამირჩევია|I haven’t chosen yet}}</option>
+            %%areaOptions%%
+          </select>
+        </label>
+        <label class="wide" hidden>{{შეხვედრა ან ვორქშოფი|Event or workshop}}
+          <select name="event" disabled>
+@@event-options
+          </select>
+        </label>
+        <label>{{სახელი და გვარი|Full name}}<input name="name" autocomplete="name" maxlength="90" required></label>
+        <label>{{ელფოსტა|Email}}<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
+        <label class="wide message-field">
+          <span id="message-label">{{შეტყობინება|Message}}</span>
+          <span class="message-count" aria-hidden="true">0 / 1200</span>
+          <span id="message-hint" aria-live="polite">
+            <span data-for="training">{{რომელი პროგრამა გაინტერესებთ და როდის გსურთ დაწყება?|Which program interests you and when would you like to start?}}</span>
+            <span data-for="team">{{რამდენი ადამიანი მიიღებს მონაწილეობას და რისი სწავლა სურს გუნდს?|How many people will join and what would your team like to learn?}}</span>
+            <span data-for="consulting">{{რა გსურთ შეცვალოთ და რა სცადეთ აქამდე?|What would you like to change? What have you tried so far?}}</span>
+            <span data-for="diagnostics">{{რა შეიცვალა თქვენს ბიზნესში და როდის შენიშნეთ ეს?|What changed in your business and when did you first notice it?}}</span>
+            <span data-for="community">{{რომელი შეხვედრა გაინტერესებთ და რა გსურთ გაიგოთ?|Which event interests you and what would you like to know?}}</span>
+          </span>
+          <textarea name="message" rows="4" maxlength="1200" required aria-labelledby="message-label" aria-describedby="message-hint"></textarea>
+        </label>
+        <div class="wide form-end">
+          <button class="btn btn-navy" type="submit">{{წერილის გადახედვა|Review draft}} [icon:arrow]</button>
+          <small>{{გადახედვის შემდეგ წერილს თქვენი ელფოსტიდან გაგზავნით.|After reviewing the draft, send it from your email app.}}</small>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

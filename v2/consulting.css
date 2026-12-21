@@ -1,0 +1,266 @@
+/* A brief introduction leads straight into the six examples. */
+.consulting-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 5%;
+  padding-block: clamp(48px, 5.4vw, 94px);
+}
+.consulting-lead h1 { font-size: clamp(2.8rem, 5.1vw, 5.45rem); line-height: 1.12; text-wrap: balance }
+.consulting-lead .intro { max-width: 32em }
+.consulting-lead .page-actions { margin-top: 26px }
+.project-index {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--navy);
+}
+#areas-title { font-size: clamp(1.125rem, 1.55vw, 1.7rem); margin-block: 20px }
+.area-controls .topic-select { display: none }
+.area-controls .topic-list {
+  display: flex;
+  gap: clamp(16px, 1.8vw, 34px);
+}
+.area-controls button {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  padding-block: 22px;
+  text-align: start;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: clamp(.9375rem, 1.1vw, 1.125rem);
+  transition: color .18s;
+}
+.area-controls .i-arrow { display: none }
+.area-controls [aria-pressed="true"] { color: var(--navy); box-shadow: inset 0 -3px 0 currentColor }
+.area-controls button:is(:hover, :focus-visible) { color: var(--navy); text-decoration: underline; text-underline-offset: .25em }
+
+.case-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 47.5fr) minmax(0, 52.5fr);
+  background: var(--peach);
+}
+.case-spread figure { position: relative }
+.case-spread img { position: absolute; width: 100%; height: 100%; object-fit: cover }
+.case-spread .cases {
+  padding: clamp(32px, 4.1vw, 72px);
+  display: grid;
+  row-gap: 32px;
+}
+.cases article { align-self: center }
+.cases article[aria-hidden] { grid-area: 1 / 1 }
+.cases article[aria-hidden="true"] { visibility: hidden }
+.cases h3 { font-size: clamp(1.65rem, 2.45vw, 2.7rem); line-height: 1.26; text-wrap: pretty }
+.cases p { margin-top: 1em; max-width: 36em; font-size: clamp(1rem, 1.14vw, 1.2rem); text-wrap: pretty }
+.cases .text-link { margin-top: 22px }
+.diagnosis {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  padding-block: clamp(20px, 2.4vw, 44px) clamp(44px, 5.6vw, 88px);
+}
+.diagnosis p { color: var(--muted) }
+@media screen {
+  html[data-motion="on"] .project-book.in-view .cases article[aria-hidden="false"] { animation: show-case .3s var(--settle) }
+  @keyframes show-case { from { transform: translateX(8px); opacity: .5 } }
+}
+
+/* Each of the three equal bands below the slider covers five possible rates. */
+.discount-case { color: var(--white); background: var(--navy) }
+.discount-case :focus-visible { outline-color: var(--sky) }
+.discount-case .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 53fr) minmax(0, 41fr);
+  column-gap: 6%;
+  grid-template-areas: "intro amount" "intro label" "bar bar" "roles roles" "end end";
+}
+.discount-copy { grid-area: intro; align-self: center }
+.discount-copy h2 { max-width: 14em }
+.discount-copy p { margin-top: 18px; max-width: 35em; font-size: clamp(1rem, 1.25vw, 1.3rem); text-wrap: pretty }
+.approval, .discount-control { display: contents }
+.discount-stepper {
+  grid-area: amount;
+  align-self: end;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+.discount-stepper output {
+  min-width: min(2.5em, 50%);
+  text-align: center;
+  color: var(--sky);
+  font: 500 min(19vw, clamp(4rem, 8.5vw, 9.25rem))/1.1 var(--latin);
+  letter-spacing: -.07em;
+  font-variant-numeric: tabular-nums;
+}
+.discount-stepper button {
+  display: grid;
+  place-items: center;
+  width: clamp(48px, 4.2vw, 68px);
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: color .2s, background-color .2s;
+}
+.discount-stepper button:disabled { opacity: .4; cursor: default }
+.discount-stepper :enabled:is(:hover, :focus-visible, :active) { color: var(--navy); background: var(--sky) }
+#discount-label { grid-area: label; text-align: center; margin-top: 8px }
+#discount {
+  grid-area: bar;
+  appearance: none;
+  width: 100%;
+  height: 48px;
+  margin: clamp(28px, 3vw, 48px) 0 12px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: linear-gradient(to right, var(--sky) var(--fill), #737888 var(--fill)) center / 100% 4px no-repeat;
+}
+#discount::-webkit-slider-thumb {
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--navy);
+  background: var(--sky);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--sky);
+}
+#discount::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--navy);
+  background: var(--sky);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--sky);
+}
+.approval-levels {
+  grid-area: roles;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+}
+.approval-levels li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 12px;
+  justify-items: start;
+  padding: 16px clamp(16px, 2.2vw, 38px);
+  line-height: 1.45;
+}
+.approval-levels li + li { border-left: 1px solid #ffffff4d }
+.approval-levels span { font: 500 clamp(1.5rem, 2.25vw, 2.35rem)/1.2 var(--latin); letter-spacing: -.03em }
+.approval-levels strong { grid-area: 2 / 1 / 3 / -1; font-size: clamp(1rem, 1.35vw, 1.35rem); font-weight: 500 }
+.approval-levels .icon { visibility: hidden; align-self: center; width: 1.5em; height: 1.5em }
+.approval-levels [aria-current] { color: var(--sky) }
+.approval-levels [aria-current] .icon { visibility: visible; stroke-width: 2.25 }
+.discount-end {
+  grid-area: end;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 36px;
+  flex-wrap: wrap;
+  padding-top: 24px;
+  margin-top: 36px;
+  border-top: 1px solid #ffffff4d;
+}
+.discount-end .text-link { color: var(--peach) }
+.example-instruction{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.example-instruction span{margin-inline-end:.7rem}
+.example-instruction button{min-width:46px;min-height:44px;font-weight:600;padding:.4em;line-height:1}
+.example-instruction button:is([aria-pressed=true],:hover){color:var(--navy);background:var(--sky)}
+.example-instruction button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.25em}
+@media (max-width:500px){.example-instruction span{width:100%;margin-bottom:.3em}}
+.discount-end .text-link:is(:hover, :focus-visible) { color: var(--white) }
+.discount-case:has(.discount-control[hidden]) .approval-levels { margin-top: 30px }
+#areas:has(.area-controls[hidden]) figure { align-self: start; aspect-ratio: 1.3 }
+@media screen {
+  html[data-motion="on"] .discount-stepper output {
+    transition: scale .25s var(--settle);
+  }
+  html[data-motion="on"] .discount-case:has(#discount:active, button:enabled:active) output {
+    scale: .95;
+    transition-duration: .08s;
+  }
+  /* The thumb tracks input immediately. Only the grip changes size. */
+  html[data-motion="on"] #discount::-webkit-slider-thumb { transition: transform .2s var(--ease) }
+  html[data-motion="on"] #discount::-moz-range-thumb { transition: transform .2s var(--ease) }
+  html[data-motion="on"] #discount:active::-webkit-slider-thumb { transform: scale(1.2) }
+  html[data-motion="on"] #discount:active::-moz-range-thumb { transform: scale(1.2) }
+  html[data-motion="on"] .example-instruction button { transition: background-color .18s, color .18s }
+  html[data-motion="on"] .approval-levels li { transition: color .18s }
+  html[data-motion="on"] .discount-case.in-view .approval-levels [aria-current] .i-check path {
+    stroke-dasharray: 24;
+    animation: approve-discount .32s var(--ease);
+  }
+  @keyframes approve-discount { from { stroke-dashoffset: 24 } }
+}
+@media (max-width: 1150px) {
+  .area-controls .topic-list { gap: 14px }
+  .area-controls button { font-size: .875rem }
+}
+@media (max-width: 1040px) {
+  .area-controls .topic-list { display: none }
+  .area-controls .topic-select { display: flex; position: relative; align-items: center }
+  .area-controls select {
+    appearance: none;
+    display: block;
+    width: 100%;
+    margin: 0;
+    border: 1px solid var(--navy);
+    color: var(--navy);
+    background: var(--white);
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 10px 44px 10px 14px;
+    line-height: 1.5;
+  }
+  .area-controls .i-down { position: absolute; right: 14px; pointer-events: none }
+  .project-index { padding-block: 14px }
+  #areas-title { margin: 0 }
+  .case-spread { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr) }
+}
+@media (max-width: 860px) {
+  .consulting-lead { grid-template-columns: 100%; gap: 22px }
+  .consulting-lead h1 { max-width: 16em; font-size: clamp(2.1rem, 6.3vw, 3.6rem) }
+  .consulting-lead .intro { max-width: 36em }
+  .consulting-lead .page-actions { margin-top: 20px }
+  .case-spread { grid-template-columns: 100% }
+  .case-spread .cases { order: -1 }
+  .case-spread figure, #areas:has(.area-controls[hidden]) figure { aspect-ratio: 2.4 }
+  .cases article[aria-hidden="true"] { display: none }
+  .discount-case .wrap { grid-template-columns: 100%; grid-template-areas: "intro" "amount" "label" "bar" "roles" "end" }
+  .discount-stepper { margin-top: 28px }
+  #discount { margin-top: 14px }
+  .approval-levels li { padding: 10px 14px }
+}
+@media (max-width: 640px) {
+  .consulting-lead { padding-block: 36px }
+  .consulting-lead h1 { font-size: clamp(2rem, 9.4vw, 3rem) }
+  .project-index { display: block; padding: 22px 0 16px }
+  #areas-title { margin-bottom: 14px }
+  .case-spread figure, #areas:has(.area-controls[hidden]) figure { aspect-ratio: 1.7 }
+  .case-spread .cases { padding: clamp(20px, 5.6vw, 32px) }
+  .cases h3 { font-size: clamp(1.4rem, 5.6vw, 1.8rem) }
+  .cases .text-link { margin-top: 15px }
+  .approval-levels { grid-template-columns: 100% }
+  .approval-levels li { grid-template-columns: 4.8em minmax(0, 1fr) 20px; align-items: center; padding: 14px 0; column-gap: 10px }
+  .approval-levels li + li { border: 0; border-top: 1px solid #ffffff4d }
+  .approval-levels span { font-size: 1.25rem }
+  .approval-levels strong { grid-area: auto }
+  .approval-levels .icon { width: 20px; height: 20px }
+  .discount-end { margin-top: 0; padding-top: 18px }
+}
+@media (forced-colors: active) {
+  #discount { appearance: auto }
+}
+@media (max-width: 290px) {
+  .discount-stepper button { width: 38px }
+  .approval-levels li { grid-template-columns: auto 20px; gap: 4px }
+  .approval-levels strong { grid-row: 2; grid-column: 1/-1 }
+}

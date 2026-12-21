@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    // Local files load fonts through CSS. A crossorigin preload needs HTTP.
+    if (location.protocol !== 'file:') {
+      const fonts = ['Manrope'];
+      if (document.documentElement.lang === 'ka') fonts.push('NotoSansGeorgian');
+      for (const name of fonts) {
+        const preload = document.createElement('link');
+        preload.rel = 'preload';
+        preload.as = 'font';
+        preload.type = 'font/woff2';
+        preload.crossOrigin = 'anonymous';
+        preload.href = '../assets/fonts/' + name + '-Variable.woff2';
+        document.head.append(preload);
+      }
+    }
+    // The visitor can change this site-specific choice from the footer.
+    let effects = 'on';
+    try { if (localStorage.getItem('hepi:motion') === 'off') effects = 'off'; } catch {}
+    document.documentElement.dataset.motion = effects;
+    // A comparison frame swaps two independent sites. Only a standalone
+    // document has a matching masthead on both sides of the transition.
+    if (window === window.top && location.protocol !== 'file:') {
+      const navigation = document.createElement('style');
+      navigation.textContent = '@view-transition { navigation: auto }';
+      navigation.media = effects === 'on' ? 'screen' : 'not all';
+      document.head.append(navigation);
+      addEventListener('hepi:motion', () => {
+        navigation.media = document.documentElement.dataset.motion === 'on' ? 'screen' : 'not all';
+      });
+      for (const name of ['pageswap', 'pagereveal']) {
+        addEventListener(name, event => {
+          if (event.viewTransition) event.viewTransition.ready.catch(() => {});
+        });
+      }
+    }
+  </script>
+  <title>HEPI — Business training and consulting</title>
+  <meta name="description" content="Explore HEPI training and consulting for business owners and managers. Learn to delegate, improve day-to-day operations and bring AI into your team’s work.">
+  <meta name="theme-color" content="#fcfbf7">
+  <link rel="icon" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/favicon-180.png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../homepage.css">
+  <link rel="stylesheet" href="../courses.css">
+  <link rel="stylesheet" href="../about-letters.css">
+  <link rel="stylesheet" href="../teaching-motion.css">
+  <link rel="stylesheet" href="../motion.css">
+  <noscript><link rel="stylesheet" href="../static.css"></noscript>
+  <script src="../script.js" defer></script>
+  <script src="../motion.js" defer></script>
+  <link rel="canonical" href="https://nikolozmezu.github.io/hepi/v2/en/">
+  <link rel="alternate" hreflang="ka" href="https://nikolozmezu.github.io/hepi/v2/">
+  <link rel="alternate" hreflang="en" href="https://nikolozmezu.github.io/hepi/v2/en/">
+  <link rel="alternate" hreflang="x-default" href="https://nikolozmezu.github.io/hepi/v2/">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HEPI">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="ka_GE">
+  <meta property="og:url" content="https://nikolozmezu.github.io/hepi/v2/en/">
+  <meta property="og:title" content="HEPI — Business training and consulting">
+  <meta property="og:description" content="Explore HEPI training and consulting for business owners and managers. Learn to delegate, improve day-to-day operations and bring AI into your team’s work.">
+  <meta property="og:image" content="https://nikolozmezu.github.io/hepi/v2/assets/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HEPI logo beside two people working together at a table">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HEPI — Business training and consulting">
+  <meta name="twitter:description" content="Explore HEPI training and consulting for business owners and managers. Learn to delegate, improve day-to-day operations and bring AI into your team’s work.">
+  <meta name="twitter:image" content="https://nikolozmezu.github.io/hepi/v2/assets/share.jpg">
+  <meta name="twitter:image:alt" content="HEPI logo beside two people working together at a table">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://nikolozmezu.github.io/hepi/v2/#organization","name":"HEPI","url":"https://nikolozmezu.github.io/hepi/v2/","logo":"https://nikolozmezu.github.io/hepi/v2/assets/favicon-180.png"},{"@type":"WebSite","@id":"https://nikolozmezu.github.io/hepi/v2/#website","name":"HEPI","url":"https://nikolozmezu.github.io/hepi/v2/","inLanguage":["ka","en"],"publisher":{"@id":"https://nikolozmezu.github.io/hepi/v2/#organization"}}]}</script>
+</head>
+<body id="top" class="route-home">
+<a class="skip" href="#main">Skip to content</a>
+<button class="skip motion-toggle" type="button" hidden>Turn off animations</button>
+<header class="header" id="header">
+  <div class="wrap header-inner">
+    <div class="brand-slot">
+      <a class="brand" href="#top" aria-label="HEPI, Home" aria-describedby="brand-meaning">
+        <img src="../assets/hepi-navy.png" width="346" height="104" alt="HEPI">
+        <span class="brand-meaning" id="brand-meaning" lang="en">
+          <span><b>H</b>uman–AI <b>E</b>mpowerment,</span>
+          <span><b>P</b>roductivity &amp; <b>I</b>nnovation</span>
+        </span>
+      </a>
+    </div>
+    <nav id="nav" aria-label="Main navigation">
+      <a class="mobile-link" href="#top">Home</a>
+      <details class="dropdown">
+        <summary>Who we serve <svg class="icon i-down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="drop-list">
+          <a href="../en/business/index.html">Business owners</a>
+          <a href="../en/professionals/index.html">Professionals &amp; managers</a>
+          <a href="../en/personal-development/index.html">Personal development</a>
+        </div>
+      </details>
+      <details class="dropdown">
+        <summary>Services <svg class="icon i-down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="drop-list">
+          <a href="../en/programs/index.html">Training programs</a>
+          <a href="../en/consulting/index.html">Consulting &amp; implementation</a>
+          <a href="#platform">Business management platform <small>In development</small></a>
+          <a href="../en/diagnostics/index.html">Diagnostics &amp; improvement</a>
+        </div>
+      </details>
+      <a href="../en/community/index.html" data-community-link>HEPI Community</a>
+      <a href="../en/blog/index.html">Blog</a>
+      <a href="../en/about/index.html">About us</a>
+      <a class="mobile-link" href="../en/contact/index.html" data-contact-link>Contact <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+    <div class="header-end">
+      <div class="language" role="group" aria-label="Language">
+        <a href="../ka/index.html" data-locale="ka" hreflang="ka" lang="ka" aria-label="ქართული">KA</a>
+        <span aria-hidden="true">/</span>
+        <a href="../en/index.html" data-locale="en" aria-current="page" hreflang="en" lang="en" aria-label="English">EN</a>
+      </div>
+      <a class="header-contact" href="../en/contact/index.html" data-contact-link>Contact <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button type="button" class="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg class="icon i-menu" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20M2 16h20"/></svg><svg class="icon i-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      <noscript><a class="static-menu" href="#footer-nav" aria-label="Menu"><svg class="icon i-menu" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20M2 16h20"/></svg></a></noscript>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap opening" aria-labelledby="headline">
+  <div class="opening-copy">
+    <h1 id="headline">Business growth starts with people.</h1>
+    <p>In workshops and consulting sessions, we work with your team to spot delays and see where AI could help.</p>
+    <div class="page-actions">
+      <a class="btn btn-navy" href="#services">Our services <svg class="icon i-south" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+      <a class="text-link" href="#programs">Training programs <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </div>
+  <div class="hero" aria-label="Explore HEPI" aria-roledescription="carousel" role="group">
+    <div class="slides" aria-live="off">
+      <figure class="slide is-active" data-key="growth">
+        <div class="scene"><img width="1440" height="2160" srcset="../assets/photos/cover-640.webp 640w, ../assets/photos/cover.webp 1440w" sizes="(max-width: 740px) 94vw, (max-width: 1600px) 52vw, 780px" src="../assets/photos/cover.webp" alt="Two people at a worktable discussing their sketches." fetchpriority="high"></div>
+        <figcaption><a href="../en/programs/index.html">Learning and development <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></figcaption>
+      </figure>
+      <figure class="slide" data-key="management" inert aria-hidden="true">
+        <div class="scene"><img width="1440" height="958" srcset="../assets/photos/shelves-640.webp 640w, ../assets/photos/shelves.webp 1440w" sizes="(max-width: 740px) 94vw, (max-width: 1600px) 52vw, 780px" src="../assets/photos/shelves.webp" alt="Packed boxes on high warehouse shelves." fetchpriority="low"></div>
+        <figcaption><a href="../en/diagnostics/index.html">Business diagnostics <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></figcaption>
+      </figure>
+      <figure class="slide" data-key="learning" inert aria-hidden="true">
+        <div class="scene"><img width="1440" height="2076" srcset="../assets/photos/practice-640.webp 640w, ../assets/photos/practice.webp 1440w" sizes="(max-width: 740px) 94vw, (max-width: 1600px) 52vw, 780px" src="../assets/photos/practice.webp" alt="Colleagues reviewing a plan spread across the table." fetchpriority="low"></div>
+        <figcaption><a href="../en/consulting/index.html">Consulting and implementation <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></figcaption>
+      </figure>
+    </div>
+    <div class="pager" hidden>
+      <button type="button" aria-label="Previous slide" data-step="-1"><svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      <span class="counter" aria-hidden="true">01</span>
+      <div class="rail" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+      <button type="button" aria-label="Next slide" data-step="1"><svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      <button type="button" class="playback" aria-label="Pause slides"><svg class="icon i-pause" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14m8-14v14" stroke-width="3" stroke-linecap="butt"/></svg><svg class="icon i-play" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l14 8L6 20z" stroke="none" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section id="audiences" class="audience" aria-labelledby="audience-heading">
+  <div class="wrap audience-index">
+    <h2 id="audience-heading">Who we serve</h2>
+    <a class="audience-link" id="business" href="../en/business/index.html">Business owners <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <a class="audience-link" id="professionals" href="../en/professionals/index.html">Professionals &amp; managers <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <a class="audience-link" id="personal" href="../en/personal-development/index.html">Personal development <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+</section>
+
+<section class="wrap section services" id="services" aria-labelledby="services-heading">
+  <h2 id="services-heading">How we can help</h2>
+  <div class="service-layout">
+    <div class="service-visual" aria-hidden="true">
+      <div class="brief-study" data-for="education">
+  <svg class="studio-plans" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <g id="shop-sketch" stroke="currentColor" stroke-width="1.6" fill="none">
+      <path opacity=".45" stroke-width="1" d="M18 4v143M217 2v149M6 135h222M0 16h231M30 10v136m175-138v139M9 127h220M2 48h230"/>
+      <path d="M18 134V15h199v119m-202 0 207 1M12 130h202M27 40h180"/>
+      <path stroke-width="1.1" d="m24 139-8 11m25-11-8 11m24-11-8 11m24-11-8 11m24-11-8 11m24-11-8 11m24-11-8 11m24-11-8 11m24-11-8 11m24-11-8 11m24-11-8 11m24-11-8 11m24-11-8 11"/>
+    </g>
+    <g id="awning" stroke="currentColor" stroke-width="1.75" fill="none">
+      <use href="#shop-sketch"/>
+      <path fill="var(--white)" d="M31 50h122v73H31Zm131 0h42v80h-42Z"/>
+      <path d="m31 111 122 1M91 56v55m71-3h42m-35-16v10M31 55h172"/>
+      <path stroke-width="1.1" d="m37 93 18-18m-13 22 22-22m55 19 19-19m-13 20 11-11m41-3 6-6m-1 8 8-8"/>
+      <path fill="var(--white)" d="M26 33h182l6 20H20zm-6 20q9 19 18 0 9 19 18 0 9 19 18 0 9 19 18 0 9 19 18 0 9 19 18 0 9 19 18 0 9 19 18 0 9 19 18 0 9 19 22 0Z"/>
+      <path fill="var(--sky)" d="M26 33h17l-5 20q-9 19-18 0Zm33 0h17l-2 20q-9 19-18 0Zm35 0h16v20q-9 19-18 0Zm33 0h18l1 20q-9 19-18 0Zm36 0h17l2 20q-9 19-18 0Z"/>
+    </g>
+    <g id="arcade" stroke="currentColor" stroke-width="1.75" fill="none">
+      <use href="#shop-sketch"/>
+      <path fill="var(--white)" d="M31 123V60a25 25 0 0 1 50 0v63Zm65 7V57a22 22 0 0 1 44 0v73Zm59-7V60a25 25 0 0 1 50 0v63Z"/>
+      <path fill="var(--sky)" d="M31 60a25 25 0 0 1 50 0Zm65-3a22 22 0 0 1 44 0Zm59 3a25 25 0 0 1 50 0Z"/>
+      <path d="M31 111h50m15-3h44m15 3h50M56 35v25m62-25v95m62-95v25m-68 20v14m12-14v14"/>
+      <path stroke-width="1.1" d="m44 88 16-16m-13 22 12-12m42-8 7-7m18 6 6-6m35 20 15-15m-11 19 10-10M30 27h176M25 31V20h186v11"/>
+    </g>
+    <g id="work-planner">
+      <use href="#awning"/><use href="#arcade" x="247"/>
+    </g>
+    <g id="work-notes">
+      <use href="#awning" opacity=".35"/><use href="#arcade" x="247"/>
+    </g>
+  </defs>
+</svg>
+  <svg viewBox="0 0 520 458" aria-hidden="true">
+    <g transform="rotate(4.5 260 229)">
+      <path d="M55 40H473V422H55Z" fill="var(--sky)" stroke="var(--navy)" stroke-width="1.6"/>
+      <path d="M70 57H458V403H70Z" fill="none" stroke="var(--navy)" stroke-width=".8"/>
+    </g>
+    <g transform="rotate(-3 260 229)">
+      <path d="M50 34H465V419H50Z" fill="var(--white)" stroke="var(--navy)" stroke-width="1.8"/>
+      <path d="M79 97H437M79 259H437" stroke="var(--navy)" stroke-width="1.3"/>
+      <g fill="var(--navy)" letter-spacing="-.55" font-weight="600">
+        <text x="79" y="78" font-size="20">A brief for Nino</text>
+        <path d="M396 60h6v19h-6zm12 0h6v19h-6zm12 0h6v19h-6zm12 0h6v19h-6z"/>
+        <use href="#work-planner" transform="translate(79 121) scale(.747)"/>
+        <text x="79" y="299" font-size="17.5" font-weight="450">Have the sketches ready for Friday.</text>
+        <path class="brief-strike" pathLength="1" d="M77 295q90 -7 317 -8" stroke="var(--navy)" stroke-width="2.3" fill="none"/>
+        <path class="brief-highlight" d="M73 328l212 -3 3 23 -214 3z" fill="var(--peach)"/>
+        <text x="79" y="344" font-size="20">
+          <tspan>By 4 pm on Thursday,</tspan>
+          <tspan x="79" dy="30">send me both sketches.</tspan>
+        </text>
+        <path class="brief-underline" pathLength="1" d="M79 380q34 -3 125 -1" stroke="var(--deep-blue)" stroke-width="2.6" fill="none"/>
+      </g>
+      <g stroke="var(--navy)" fill="none" stroke-linecap="round">
+        <path d="M92 53v-21a9 9 0 0 1 18 0v15a6 6 0 0 1-12 0V34" stroke-width="2.6"/>
+      </g>
+      <g class="brief-pencil" transform="translate(428.675 397.418) rotate(20)" style="--pencil-end:204px">
+        <g transform="translate(-10 -196)" stroke="var(--navy)" stroke-width="1.55" stroke-linejoin="round">
+          <path fill="var(--peach)" d="M0 0H20V166L10 196 0 166Z"/>
+          <path fill="var(--white)" d="M0 166L5 159 10 166 15 159 20 166 10 196Z"/>
+          <path fill="var(--sky)" d="M0 0V-8A4 4 0 0 1 4 -12H16A4 4 0 0 1 20 -8V0Z"/>
+          <path fill="var(--navy)" d="M0 0H20V9H0ZM7 187H13L10 196Z"/>
+          <path d="M5 9V159M15 9V159" fill="none"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+</div>
+      <img width="1440" height="810" srcset="../assets/photos/consulting-640.webp 640w, ../assets/photos/consulting.webp 1440w" sizes="(max-width: 740px) 94vw, (max-width: 1600px) 52vw, 780px" src="../assets/photos/consulting.webp" alt="" data-for="consulting" loading="lazy">
+      <img width="1440" height="810" srcset="../assets/photos/workplace-640.webp 640w, ../assets/photos/workplace.webp 1440w" sizes="(max-width: 740px) 94vw, (max-width: 1600px) 52vw, 780px" src="../assets/photos/workplace.webp" alt="" data-for="platform" loading="lazy">
+      <img width="1440" height="2160" srcset="../assets/photos/diagnostics-640.webp 640w, ../assets/photos/diagnostics.webp 1440w" sizes="(max-width: 740px) 94vw, (max-width: 1600px) 52vw, 780px" src="../assets/photos/diagnostics.webp" alt="" data-for="diagnostics" loading="lazy">
+    </div>
+    <div class="service-list">
+      <details id="education" class="service" open>
+        <summary><h3>Learning and development</h3><svg class="icon i-plus" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <div>
+          <p>Bring a task you find difficult to hand over. Write a short brief with us and see if a colleague can tell what you need and when.</p>
+          <a class="text-link" href="../en/programs/index.html">Explore training programs <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </details>
+      <details id="consulting" class="service">
+        <summary><h3>Consulting and implementation</h3><svg class="icon i-plus" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <div>
+          <p>Does every discount need a manager’s approval? We help you set a discount limit for sales staff and test it in one branch.</p>
+          <a class="text-link" href="../en/consulting/index.html">Explore consulting services <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </details>
+      <details id="platform" class="service">
+        <summary><h3>Business management platform <small>In development</small></h3><svg class="icon i-plus" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <div>
+          <p>We’re developing a platform where teams can follow the progress of their work alongside business data. It isn’t available yet.</p>
+        </div>
+      </details>
+      <details id="diagnostics" class="service">
+        <summary><h3>Diagnostics and improvement</h3><svg class="icon i-plus" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+        <div>
+          <p>A customer asks for a price and never places an order. We compare your sales records with what happens on calls and in email exchanges.</p>
+          <a class="text-link" href="../en/diagnostics/index.html">Compare two sales channels <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="approach" class="approach" aria-labelledby="approach-title">
+  <div class="wrap case-note">
+    <div>
+      <p><i class="rhythm" aria-hidden="true"><i></i><i></i><i></i><i></i></i>A sales example</p>
+      <h2 id="approach-title">Who gets back to the customer?</h2>
+      <svg class="unanswered" viewBox="0 0 540 182" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M2 173h536M22 180h118m280 0h101" stroke-width="2"/>
+  <defs>
+    <mask id="enquiry-routes" maskUnits="userSpaceOnUse" x="133" y="26" width="274" height="56">
+      <g stroke="white" stroke-width="9" stroke-linecap="butt" fill="none">
+        <path class="route-left" pathLength="1" d="M222 35h-63q-18 0-18 19v23"/>
+        <path class="route-right" pathLength="1" d="M318 35h63q18 0 18 19v23"/>
+      </g>
+    </mask>
+  </defs>
+  <g>
+    <path mask="url(#enquiry-routes)" d="M220 35h-61q-18 0-18 19v21m179-40h61q18 0 18 19v21" stroke-dasharray="4 7"/>
+    <path class="arrival-left" d="m133 66 8 10 9-10"/>
+    <path class="arrival-right" d="m390 66 9 10 8-10"/>
+    <g class="enquiry-letter">
+      <path fill="var(--sky)" d="M223 6h94v62h-94z"/>
+      <path fill="var(--white)" d="m223 6 47 38 47-38Z"/>
+      <path d="m223 68 37-32m20 0 37 32"/>
+    </g>
+  </g>
+  <g>
+    <circle cx="270" cy="132" r="31" fill="var(--white)"/>
+    <path d="M270 108v3m0 43v3m-25-25h3m44 0h3"/>
+    <path class="clock-minute" d="M270 132v-19"/>
+    <path class="clock-hour" d="M270 132l13 7.5"/>
+    <path d="M254 159l-9 13m40-13 9 13"/>
+    <circle cx="270" cy="132" r="2" fill="currentColor"/>
+  </g>
+  <g>
+    <path d="M33 172v-47q0-14 14-14h17q13 0 13 14v47Z" fill="var(--white)"/>
+    <path d="m79 76-4 23-17 7-9 70 85-4-5-42q-3-23-33-31l2-19" fill="var(--sky)"/>
+    <path d="M78 76q-23-21-5-40 27-16 38 1l3 17 6 11-7 2q2 24-17 16v17l-22-3Z" fill="var(--white)"/>
+    <path d="M58 50q-7-12 3-18-1-11 15-10 5-10 16-4 9-8 18 0 13-2 12 12 4 14-17 14h-9l-6 14-6-5q-8-2-7 6t10 10l-6 14q-11-1-17-10t-6-23Z" fill="currentColor"/>
+    <path d="M108 55h-1m5 20-7-1m-6 9-6-3M76 97l11 11 9-10 9 12-4-9m-14 7-9 11-10-17m19 6 7 65"/>
+    <path d="M70 123v29l20 3m12-24v41m-42-68q-14 7-14 26v43h75v-17l-54-8v-12" fill="var(--sky)"/>
+    <path d="M105 155q12-10 36 4l6 13h-42Z" fill="var(--white)"/>
+    <path d="M105 159v10m-7-11v10"/>
+    <path fill="var(--white)" d="M115 165h38l12-51h56l-13 58h-93Z"/>
+    <path d="M153 165h56" stroke-width="1.5"/>
+    <circle cx="187" cy="140" r="4" fill="var(--sky)"/>
+  </g>
+  <g>
+    <path d="M472 172v-50q0-13 13-13h10q12 0 12 13v50Z" fill="var(--white)"/>
+    <path d="M446 24q36-5 37 23 1 24 21 45l-55 5-1-31" fill="currentColor"/>
+    <path d="M436 39h-6l-3 15-7 12 8 1q-1 21 20 16v17l18-5V62l-15-36Z" fill="var(--white)"/>
+    <path d="M432 55h1m-3 20 7-2m11 10 5-4"/>
+    <path d="M430 38q-7-3-1-13 5-11 25-8 25 4 22 37l-11 22-10-10q11-8 5-13-5-4-8 1-11-20-22-16Z" fill="currentColor"/>
+    <path d="M448 90q-28 11-33 34l-11 48h90l-3-35q0-29-26-47l-7 12Z" fill="var(--white)"/>
+    <path d="M447 92q-20 5-24 15l5 22-28 43h42m-3-76 7 21 9-12m-7-14 10 11 8-12 12 11-6 26-19 45" fill="var(--sky)"/>
+    <path d="M478 123v29l-37 5-5 16h60l-1-41q0-18-12-25" fill="var(--sky)"/>
+    <path d="M441 156q-20-12-36 7l-6 9h42Z" fill="var(--white)"/>
+    <path fill="var(--white)" d="M425 165h-38l-12-51h-56l13 58h93Z"/>
+    <path d="M387 165h-56" stroke-width="1.5"/>
+    <circle cx="353" cy="140" r="4" fill="var(--sky)"/>
+  </g>
+</svg>
+    </div>
+    <div class="case-body">
+      <p>“How much would it cost to make these shelves?”</p>
+      <p>Two colleagues read the email that morning. Each thought the other would reply. The customer was still waiting that evening.</p>
+      <p>We try a rule with the team. Whoever opens the email first replies or hands it to a named colleague. At the end of the week, we check whether customers waited less.</p>
+      <a class="text-link" href="../en/consulting/index.html?area=sales#areas">What if we don’t have a price yet? <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+<section id="programs" class="wrap section programs">
+  <div class="section-head">
+    <h2>Training programs</h2>
+    <a class="text-link catalogue-link" href="../en/programs/index.html">View catalogue <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+  <div class="filters" role="group" aria-label="Programs by audience">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="owners" aria-pressed="false">Business owners</button>
+    <button type="button" data-filter="managers" aria-pressed="false">Professionals</button>
+    <button type="button" data-filter="individuals" aria-pressed="false">Personal development</button>
+  </div>
+  <div class="audience-picker" hidden>
+    <svg class="icon i-sliders" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg><select aria-label="Programs by audience"></select><svg class="icon i-down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+  </div>
+  <div class="program-list" aria-live="polite">
+<!-- Each workbook opens its outline. The exercise has its own URL. -->
+    <article class="course-edition">
+      <button type="button" class="program" data-open="leadership" data-groups="owners managers" data-subject="leadership" data-format="training" aria-haspopup="dialog">
+        <span class="book-jacket">
+          <span class="book-label"><span class="program-format">Training</span><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+          <svg class="cover-print" viewBox="0 0 400 210" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+            <g transform="translate(46,0)">
+              <path d="M0 210V105a105 105 0 0 1 210 0v105Z" fill="var(--peach)"/>
+              <path d="M98 210V105a105 105 0 0 1 210 0v105Z" fill="var(--sky)"/>
+              <path d="M98 210V105a105 105 0 0 1 56-93 105 105 0 0 1 56 93v105Z" fill="var(--white)"/>
+              <g fill="var(--navy)">
+                <path d="M90 210v-41c21 0 31-11 31-26v-13h11l-15-31a48 48 0 1 0-80 49v62Z"/>
+                <path d="M218 210v-41c-21 0-31-11-31-26v-13h-11l15-31a48 48 0 1 1 80 49v62Z"/>
+              </g>
+            </g>
+          </svg>
+        </span>
+        <span class="program-title">Team leadership and delegation</span>
+        <span class="program-summary">How would you brief a colleague so you have time to review both sketches before the meeting?</span>
+      </button><noscript><details class="syllabus" id="outline-leadership">
+          <summary>Team leadership and delegation <svg class="icon i-plus" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+  <p>For business owners and managers who want to share responsibility and decisions with their teams.</p>
+  <h3>What you’ll practise</h3>
+  <ul>
+    <li>Choosing what to delegate and to whom</li>
+    <li>Agreeing on the outcome and deadline</li>
+    <li>Giving feedback on a specific piece of work</li>
+  </ul>
+
+          <a class="text-link" href="mailto:contact@hepi.ge">contact@hepi.ge <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </details></noscript>
+      <a class="text-link sample" href="../en/professionals/index.html?exercise=leadership#practice">Practise delegating <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </article>
+    <article class="course-edition">
+      <button type="button" class="program" data-open="ai-work" data-groups="managers individuals" data-subject="ai" data-format="workshop" aria-haspopup="dialog">
+        <span class="book-jacket">
+          <span class="book-label"><span class="program-format">Workshop</span><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+          <svg class="cover-print" viewBox="0 0 400 210" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+            <circle cx="200" cy="106" r="97" fill="var(--peach)"/>
+            <g fill="none" stroke="var(--navy)" stroke-width="2.45">
+              <ellipse cx="200" cy="106" rx="154" ry="12" transform="rotate(-27.900000000000002 200 106)"/>
+              <ellipse cx="200" cy="106" rx="154" ry="15.65" transform="rotate(-24.8 200 106)"/>
+              <ellipse cx="200" cy="106" rx="154" ry="19.3" transform="rotate(-21.7 200 106)"/>
+              <ellipse cx="200" cy="106" rx="154" ry="22.95" transform="rotate(-18.6 200 106)"/>
+              <ellipse cx="200" cy="106" rx="154" ry="26.6" transform="rotate(-15.5 200 106)"/>
+              <ellipse cx="200" cy="106" rx="154" ry="30.25" transform="rotate(-12.4 200 106)"/>
+              <ellipse cx="200" cy="106" rx="154" ry="33.9" transform="rotate(-9.3 200 106)"/>
+              <ellipse cx="200" cy="106" rx="154" ry="37.55" transform="rotate(-6.2 200 106)"/>
+              <ellipse cx="200" cy="106" rx="154" ry="41.2" transform="rotate(-3.1 200 106)"/>
+              <ellipse cx="200" cy="106" rx="154" ry="44.85" transform="rotate(0 200 106)"/>
+              <ellipse cx="200" cy="106" rx="154" ry="48.5" transform="rotate(3.1 200 106)"/>
+              <ellipse cx="200" cy="106" rx="154" ry="52.15" transform="rotate(6.2 200 106)"/>
+              <ellipse cx="200" cy="106" rx="154" ry="55.8" transform="rotate(9.3 200 106)"/>
+              <ellipse cx="200" cy="106" rx="154" ry="59.449999999999996" transform="rotate(12.4 200 106)"/>
+              <ellipse cx="200" cy="106" rx="154" ry="63.1" transform="rotate(15.5 200 106)"/>
+              <ellipse cx="200" cy="106" rx="154" ry="66.75" transform="rotate(18.6 200 106)"/>
+              <ellipse cx="200" cy="106" rx="154" ry="70.4" transform="rotate(21.7 200 106)"/>
+              <ellipse cx="200" cy="106" rx="154" ry="74.05" transform="rotate(24.8 200 106)"/>
+              <ellipse cx="200" cy="106" rx="154" ry="77.7" transform="rotate(27.900000000000002 200 106)"/>
+            </g>
+          </svg>
+        </span>
+        <span class="program-title">AI in everyday work</span>
+        <span class="program-summary">Check the AI summary against your notes. What did everyone agree to?</span>
+      </button><noscript><details class="syllabus" id="outline-ai-work">
+          <summary>AI in everyday work <svg class="icon i-plus" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+  <p>Use AI to draft a report from meeting notes. Check each name, deadline and decision against the original notes.</p>
+  <h3>What you’ll practise</h3>
+  <ul>
+    <li>Writing clear instructions for the task at hand</li>
+    <li>Drafting a report from notes with fictional names</li>
+    <li>Checking statements against source material</li>
+  </ul>
+
+          <a class="text-link" href="mailto:contact@hepi.ge">contact@hepi.ge <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </details></noscript>
+      <a class="text-link sample" href="../en/professionals/index.html?exercise=ai-work#practice">Check a draft <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </article>
+    <article class="course-edition">
+      <button type="button" class="program" data-open="finance" data-groups="owners managers" data-subject="finance" data-format="masterclass" aria-haspopup="dialog">
+        <span class="book-jacket">
+          <span class="book-label"><span class="program-format">Masterclass</span><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+          <svg class="cover-print" viewBox="0 0 400 210" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+            <g transform="translate(37 18)">
+              <circle cx="245" cy="53" r="60" fill="var(--white)"/>
+              <g transform="translate(8 132)">
+                <path d="m0 24 48-24v60H0Z" fill="var(--navy)"/>
+                <path d="m48 0 14 12v48H48Z" fill="var(--sky)"/>
+              </g>
+              <g transform="translate(70 99)">
+                <path d="m0 24 48-24v93H0Z" fill="var(--navy)"/>
+                <path d="m48 0 14 12v81H48Z" fill="var(--sky)"/>
+              </g>
+              <g transform="translate(132 66)">
+                <path d="m0 24 48-24v126H0Z" fill="var(--navy)"/>
+                <path d="m48 0 14 12v114H48Z" fill="var(--sky)"/>
+              </g>
+              <g transform="translate(194 33)">
+                <path d="m0 24 48-24v159H0Z" fill="var(--navy)"/>
+                <path d="m48 0 14 12v147H48Z" fill="var(--sky)"/>
+              </g>
+              <g transform="translate(256 0)">
+                <path d="m0 24 48-24v192H0Z" fill="var(--navy)"/>
+                <path d="m48 0 14 12v180H48Z" fill="var(--sky)"/>
+              </g>
+            </g>
+          </svg>
+        </span>
+        <span class="program-title">Finance for managers</span>
+        <span class="program-summary">Compare planned and actual costs. Which expense went furthest over budget?</span>
+      </button><noscript><details class="syllabus" id="outline-finance">
+          <summary>Finance for managers <svg class="icon i-plus" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+  <p>For people managing a team budget who want to understand their financial reports.</p>
+  <h3>What you’ll practise</h3>
+  <ul>
+    <li>Comparing revenue and costs across periods</li>
+    <li>Explaining differences between a plan and actual results</li>
+    <li>Preparing a financial summary for your team</li>
+  </ul>
+
+          <a class="text-link" href="mailto:contact@hepi.ge">contact@hepi.ge <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </details></noscript>
+      <a class="text-link sample" href="../en/professionals/index.html?exercise=finance#practice">Compare costs <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </article>
+  </div>
+  <a class="text-link all-programs" href="#contact" data-topic="team">Training for your team <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</section>
+<template id="leadership" data-program>
+  <p class="eyebrow">Training</p>
+  <h2>Team leadership and delegation</h2>
+  <p>For business owners and managers who want to share responsibility and decisions with their teams.</p>
+  <h3>What you’ll practise</h3>
+  <ul>
+    <li>Choosing what to delegate and to whom</li>
+    <li>Agreeing on the outcome and deadline</li>
+    <li>Giving feedback on a specific piece of work</li>
+  </ul>
+</template>
+<template id="ai-work" data-program>
+  <p class="eyebrow">Workshop</p>
+  <h2>AI in everyday work</h2>
+  <p>Use AI to draft a report from meeting notes. Check each name, deadline and decision against the original notes.</p>
+  <h3>What you’ll practise</h3>
+  <ul>
+    <li>Writing clear instructions for the task at hand</li>
+    <li>Drafting a report from notes with fictional names</li>
+    <li>Checking statements against source material</li>
+  </ul>
+</template>
+<template id="finance" data-program>
+  <p class="eyebrow">Masterclass</p>
+  <h2>Finance for managers</h2>
+  <p>For people managing a team budget who want to understand their financial reports.</p>
+  <h3>What you’ll practise</h3>
+  <ul>
+    <li>Comparing revenue and costs across periods</li>
+    <li>Explaining differences between a plan and actual results</li>
+    <li>Preparing a financial summary for your team</li>
+  </ul>
+</template>
+
+<template id="training-request">
+  <div class="request" id="register">
+    <h3>Next group</h3>
+    <p>We haven’t announced a start date yet. For a date update, just enter your name and email.</p>
+    <form class="mail-form compact" method="post">
+      <label>Full name<input name="name" required autocomplete="name" maxlength="90"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email" maxlength="160"></label>
+      <label class="wide">Question (optional)<textarea name="message" rows="2" maxlength="1200"></textarea></label>
+      <button class="btn btn-navy" type="submit">Review draft <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      <small>Send the request from your email app. This does not reserve a seat.</small>
+    </form>
+    <a class="text-link" href="#contact" data-topic="team">Request team training <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+</template>
+<div class="wrap stories">
+  <section class="story" id="community" aria-labelledby="community-title">
+    <h2 id="community-title" lang="en">HEPI Community</h2>
+    <img width="1440" height="960" srcset="../assets/photos/meetup-640.webp 640w, ../assets/photos/meetup.webp 1440w" sizes="(max-width: 740px) 94vw, (max-width: 1600px) 52vw, 780px" src="../assets/photos/meetup.webp" alt="" loading="lazy">
+    <p>What would you ask a manager who has already faced the same problem? At our meetups, people share how they handled it.</p>
+    <a class="text-link" href="../en/community/index.html">Meetups and free workshops <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </section>
+  <section class="story" id="blog" aria-labelledby="blog-title">
+    <h2 id="blog-title">Blog</h2>
+    <div class="reading-list">
+      <a href="../en/blog/before-automation/index.html" data-article-link>
+            <span>Processes &amp; productivity</span>
+            <h3>Who needs the Friday report?</h3><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+          <a href="../en/blog/ai-meeting-notes/index.html">
+            <span>AI &amp; digital skills</span>
+            <h3>The missing “if” in an AI summary</h3><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+          <a href="../en/blog/focus-time/index.html">
+            <span>Personal development</span>
+            <h3>Half an hour for the first slide</h3><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+          </a>
+    </div>
+    <a class="text-link" href="../en/blog/index.html">All articles <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </section>
+</div>
+
+<section id="about" class="about-letters section" aria-labelledby="letters-heading">
+  <div id="about-letters" class="wrap letters-layout">
+    <div class="letters-copy">
+      <h2 id="letters-heading">What does HEPI stand for?</h2>
+      <p>Who checks the report that AI drafts? What can a team member do without their manager’s approval? Each part of our name comes with an example from work.</p>
+      <a class="text-link" href="../en/about/index.html">About us <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div>
+    <div class="letters-row" role="group" aria-labelledby="letters-heading" lang="en">
+      <button type="button" data-open="human-ai" aria-haspopup="dialog"><span>Human–AI</span><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button><noscript><a href="../en/about/index.html#human-ai" class="static-link"><span>Human–AI</span><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></noscript>
+      <button type="button" data-open="empowerment" aria-haspopup="dialog"><span>Empowerment</span><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button><noscript><a href="../en/about/index.html#empowerment" class="static-link"><span>Empowerment</span><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></noscript>
+      <button type="button" data-open="productivity" aria-haspopup="dialog"><span>Productivity</span><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button><noscript><a href="../en/about/index.html#productivity" class="static-link"><span>Productivity</span><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></noscript>
+      <button type="button" data-open="innovation" aria-haspopup="dialog"><span>Innovation</span><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button><noscript><a href="../en/about/index.html#innovation" class="static-link"><span>Innovation</span><svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></noscript>
+    </div>
+  </div>
+</section>
+
+<template id="human-ai">
+  <div class="panel-image"><img width="1440" height="960" srcset="../assets/photos/ai-meeting-notes-640.webp 640w, ../assets/photos/ai-meeting-notes.webp 1440w" sizes="(max-width: 680px) 100vw, 672px" src="../assets/photos/ai-meeting-notes.webp" alt=""></div>
+  <p class="eyebrow" lang="en">Human–AI</p>
+  <h2>People and AI</h2>
+  <p>AI can turn meeting notes into a draft report. A team member checks that it captures the decisions, deadlines and who agreed to do what.</p>
+  <div class="panel-links">
+    <button type="button" class="text-link" data-open="ai-work">AI in everyday work workshop <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><noscript><a href="../en/programs/index.html#outline-ai-work" class="static-link">AI in everyday work workshop <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></noscript>
+  </div>
+</template>
+<template id="empowerment">
+  <div class="panel-image"><img width="1440" height="810" srcset="../assets/photos/people-640.webp 640w, ../assets/photos/people.webp 1440w" sizes="(max-width: 680px) 100vw, 672px" src="../assets/photos/people.webp" alt=""></div>
+  <p class="eyebrow" lang="en">Empowerment</p>
+  <h2>Making decisions independently</h2>
+  <p>Nino is arranging the shop window. She can choose which products to display and how to group them. A price change needs her manager’s approval.</p>
+  <div class="panel-links">
+    <button type="button" class="text-link" data-open="leadership">Team leadership and delegation training <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><noscript><a href="../en/programs/index.html#outline-leadership" class="static-link">Team leadership and delegation training <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></noscript>
+  </div>
+</template>
+<template id="productivity">
+  <div class="panel-image"><img width="1440" height="960" srcset="../assets/photos/fulfilment-640.webp 640w, ../assets/photos/fulfilment.webp 1440w" sizes="(max-width: 680px) 100vw, 672px" src="../assets/photos/fulfilment.webp" alt=""></div>
+  <p class="eyebrow" lang="en">Productivity</p>
+  <h2>Where does your team lose time?</h2>
+  <p>If two colleagues enter the same figures into separate spreadsheets each week, we find out who needs the data and whether one shared sheet would work.</p>
+  <div class="panel-links">
+    <a href="../en/diagnostics/index.html">Business diagnostics <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+</template>
+<template id="innovation">
+  <div class="panel-image"><img width="1440" height="810" srcset="../assets/photos/sales-enquiries-640.webp 640w, ../assets/photos/sales-enquiries.webp 1440w" sizes="(max-width: 680px) 100vw, 672px" src="../assets/photos/sales-enquiries.webp" alt=""></div>
+  <p class="eyebrow" lang="en">Innovation</p>
+  <h2>Testing a new idea</h2>
+  <p>Several cafés order the same pastries from a bakery every week. We invite five of them to reorder by changing just the quantities on their last order. After two weeks we ask which way they prefer.</p>
+  <div class="panel-links">
+    <a href="../en/consulting/index.html">Consulting and implementation <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+</template>
+<section id="contact" class="contact section" aria-labelledby="contact-title">
+  <div class="wrap correspondence">
+    <div class="contact-address">
+      <h2 id="contact-title">Write to us</h2>
+      <p class="intro">What would you like to change at work? Tell us about a recent experience or send us a question.</p>
+      <a class="text-link" href="mailto:contact@hepi.ge">contact@hepi.ge <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <form class="mail-form" method="post" id="contact-form" hidden>
+      <label>Full name<input name="name" autocomplete="name" maxlength="90" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
+      <label class="wide">Subject
+        <select name="topic">
+          <option value="general">General enquiry</option>
+          <option value="training">Training programs</option>
+          <option value="team">Team training</option>
+          <option value="consulting">Consulting &amp; implementation</option>
+          <option value="diagnostics">Business diagnostics</option>
+          <option value="community">HEPI Community</option>
+        </select>
+      </label>
+      <label class="wide" hidden>Program
+        <select name="program" disabled>
+          <option value="">I haven’t chosen yet</option>
+        </select>
+      </label>
+      <label class="wide">Message<textarea name="message" rows="3" maxlength="1200" required></textarea></label>
+      <div class="wide form-end">
+        <button class="btn btn-navy" type="submit">Review draft <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        <small>You’ll send the message from your email app.</small>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+<template id="draft">
+  <div class="draft wide" role="region" aria-label="Email draft">
+    <h3 tabindex="-1">Your draft is ready to review</h3>
+    <p>Open your email app or copy the draft. Send your message to <b>contact@hepi.ge</b>.</p>
+    <div class="draft-actions">
+      <a class="btn btn-navy open-draft" href="mailto:contact@hepi.ge">Open email app <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button class="text-link copy" type="button">Copy message</button>
+    </div>
+    <p role="status" class="copy-status"></p>
+  </div>
+</template>
+
+<template id="privacy">
+  <p class="eyebrow">HEPI</p>
+  <h2>Privacy</h2>
+  <p>This form prepares an email draft in your browser. Your details are not stored on the site. HEPI only receives a message if you send it from your email account.</p>
+  <p>When you tick off tasks in a weekly plan, the check marks stay in this browser. Untick the tasks to clear them.</p>
+  <p>Your browser remembers your animation preference. You can change it at the bottom of any page.</p>
+  <p>For questions about your information, contact us by email.</p>
+  <a class="text-link" href="mailto:contact@hepi.ge">contact@hepi.ge <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</template>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid" id="footer-nav">
+      <div class="foot-brand">
+        <a class="brand" href="#top"><img src="../assets/hepi.png" width="346" height="104" alt="HEPI"></a>
+        <p lang="en">Human–AI Empowerment,<br>Productivity &amp; Innovation</p>
+        <a class="foot-email" href="mailto:contact@hepi.ge">contact@hepi.ge <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <div>
+        <h3>Who we serve</h3>
+        <a href="../en/business/index.html">Business owners</a>
+        <a href="../en/professionals/index.html">Professionals &amp; managers</a>
+        <a href="../en/personal-development/index.html">Personal development</a>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <a href="../en/programs/index.html">Training programs</a>
+        <a href="../en/consulting/index.html">Consulting &amp; implementation</a>
+        <a href="#platform">Management platform</a>
+        <a href="../en/diagnostics/index.html">Business diagnostics</a>
+      </div>
+      <div>
+        <h3>HEPI</h3>
+        <a href="../en/community/index.html">HEPI Community</a>
+        <a href="../en/blog/index.html">Blog</a>
+        <a href="../en/about/index.html">About us</a>
+        <a href="../en/contact/index.html" data-contact-link>Contact</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 HEPI</span>
+      <button data-open="privacy" aria-haspopup="dialog">Privacy</button>
+      <button type="button" class="motion-toggle" hidden>Turn off animations</button>
+      <noscript><details class="plain-privacy"><summary>Privacy</summary>
+  <p>This form prepares an email draft in your browser. Your details are not stored on the site. HEPI only receives a message if you send it from your email account.</p>
+  <p>When you tick off tasks in a weekly plan, the check marks stay in this browser. Untick the tasks to clear them.</p>
+  <p>Your browser remembers your animation preference. You can change it at the bottom of any page.</p>
+  <p>For questions about your information, contact us by email.</p>
+  <a class="text-link" href="mailto:contact@hepi.ge">contact@hepi.ge <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</details></noscript>
+      <a href="#top">Back to top <svg class="icon i-south" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+    </div>
+  </div>
+</footer>
+<dialog id="panel" aria-labelledby="panel-title">
+  <div class="panel-top">
+    <a href="../ka/index.html" data-locale="ka" class="panel-language">KA</a>
+    <button class="circle panel-close" type="button" aria-label="Close"><svg class="icon i-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="panel-body"></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<section class="wrap training-lead" aria-labelledby="training-title">
+  <h1 id="training-title">{{სასწავლო პროგრამები|Training programs}}</h1>
+  <div>
+    <p class="intro">{{თითოეულ პროგრამას სავარჯიშო ახლავს. სცადეთ და ნახეთ, რაზე იმუშავებთ შეხვედრაზე.|Try the exercise that comes with each program to see what you’ll work on in the session.}}</p>
+    <div class="page-actions">
+      <a class="text-link" href="%%contact%%?topic=team#contact">{{ტრენინგი გუნდისთვის|Team training}} [icon:diagonal]</a>
+    </div>
+  </div>
+</section>
+
+<section id="programs" class="wrap directory" aria-labelledby="catalogue-title">
+  <div class="catalogue-sidebar">
+    <div class="section-head">
+      <div class="catalogue-heading">
+        <h2 id="catalogue-title">{{კატალოგი|Catalogue}}</h2>
+        <strong role="status" aria-atomic="true" id="result-count" tabindex="-1"></strong>
+      </div>
+      <button type="button" id="toggle-filters" aria-expanded="false" aria-controls="catalogue-filters" hidden>[icon:sliders]{{ფილტრები|Filters}}<span></span></button>
+    </div>
+    <fieldset id="catalogue-filters" aria-labelledby="catalogue-title" hidden>
+      <label>{{აუდიტორია|Audience}}
+        <select name="for" aria-controls="catalogue-list">
+          <option value="all">{{ყველა|Everyone}}</option>
+          <option value="owners">{{ბიზნესისთვის|Business owners}}</option>
+          <option value="managers">{{პროფესიონალებისთვის|Professionals &amp; managers}}</option>
+          <option value="individuals">{{პიროვნული განვითარებისთვის|Personal development}}</option>
+        </select>[icon:down]
+      </label>
+      <label>{{თემა|Subject}}
+        <select name="subject" aria-controls="catalogue-list">
+          <option value="all">{{ყველა თემა|All subjects}}</option>
+          <option value="leadership">{{გუნდის მართვა|Team leadership}}</option>
+          <option value="ai">{{AI და ციფრული უნარები|AI and digital skills}}</option>
+          <option value="finance">{{ფინანსები|Finance}}</option>
+        </select>[icon:down]
+      </label>
+      <label>{{ფორმატი|Format}}
+        <select name="format" aria-controls="catalogue-list">
+          <option value="all">{{ყველა ფორმატი|All formats}}</option>
+          <option value="training">{{ტრენინგი|Training}}</option>
+          <option value="workshop">{{ვორქშოფი|Workshop}}</option>
+          <option value="masterclass">{{მასტერკლასი|Masterclass}}</option>
+        </select>[icon:down]
+      </label>
+      <button type="button" class="text-link" data-clear-filters>[icon:reset]{{ფილტრების გასუფთავება|Clear filters}}</button>
+    </fieldset>
+  </div>
+  <div class="catalogue-results">
+    <template id="applied-filter"><button type="button"><span></span>[icon:close]</button></template>
+    <div class="active-filters" hidden></div>
+    <div class="program-list" id="catalogue-list">
+@@program-items
+    </div>
+    <p class="catalogue-status">{{სწავლის დაწყების თარიღები ჯერ არ გამოგვიცხადებია.|We haven’t announced start dates yet.}}</p>
+    <div class="no-programs" hidden>
+      <h3>{{ამ პირობებით პროგრამა ვერ მოიძებნა|No programs match these filters}}</h3>
+      <p>{{შეგიძლიათ დატოვოთ ერთი პირობა და ნახოთ შესაბამისი პროგრამები.|Keep one filter to see matching programs.}}</p>
+      <template id="filter-option">
+        <button type="button"><span></span><strong></strong>[icon:arrow]</button>
+      </template>
+      <div class="filter-options"></div>
+      <button type="button" class="text-link" data-clear-filters>{{ყველა პროგრამის ნახვა|Show all programs}} [icon:arrow]</button>
+    </div>
+  </div>
+</section>
+
+<section id="questions" class="section training-questions" aria-labelledby="questions-title">
+  <div class="wrap split">
+    <div class="section-intro">
+      <h2 id="questions-title">{{ხშირი კითხვები|Frequently asked questions}}</h2>
+    </div>
+    <div>
+      <details class="service" id="next-group" open>
+        <summary><h3>{{როდის იწყება შემდეგი ჯგუფი?|When does the next group start?}}</h3>[icon:plus]</summary>
+        <div>
+          <p>{{თარიღი ჯერ არ გამოგვიცხადებია. გახსენით პროგრამა, შეავსეთ ფორმა „შემდეგი ჯგუფი“ და წერილი თქვენი ელფოსტიდან გამოგვიგზავნეთ. ეს ადგილის დაჯავშნას არ ნიშნავს.|We haven’t announced a start date yet. Open a program, fill in the “Next group” form and send the draft from your email app. This won’t reserve a place.}}</p>
+          <a class="text-link" href="#programs">{{პროგრამების ნახვა|Browse programs}} [icon:arrow]</a>
+        </div>
+      </details>
+      <details class="service" id="team-training">
+        <summary><h3>{{როგორ მოვითხოვო ტრენინგი გუნდისთვის?|How can I request team training?}}</h3>[icon:plus]</summary>
+        <div>
+          <p>{{მოგვწერეთ, რამდენი ადამიანი მიიღებს მონაწილეობას და რაზე გსურთ მუშაობა. თუ პროგრამა ჯერ არ შეგირჩევიათ, მოკლედ აღწერეთ გუნდის საჭიროება.|Tell us how many people will attend and what you want to work on. If you’re still choosing a program, describe what your team needs help with.}}</p>
+          <a class="text-link" href="%%contact%%?topic=team#contact">{{ტრენინგის მოთხოვნა|Request team training}} [icon:arrow]</a>
+        </div>
+      </details>
+      <details class="service" id="free-workshops">
+        <summary><h3>{{რომელი ვორქშოფებია უფასო?|Which workshops are free?}}</h3>[icon:plus]</summary>
+        <div>
+          <p>{{HEPI Community-ის უფასო ვორქშოფების თემებია ბიზნესის მართვა, ფინანსები, ადამიანური რესურსები და AI.|HEPI Community runs free workshops where participants work together on challenges in management, finance, HR and AI.}}</p>
+          <a class="text-link" href="%%community%%#workshops">HEPI Community [icon:diagonal]</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<template id="share-program">
+  <div class="program-share">
+    <button type="button" class="text-link">[icon:copy]<span>{{ბმულის კოპირება|Copy link}}</span></button>
+    <div role="status"></div>
+  </div>
+</template>
+
+@@programs

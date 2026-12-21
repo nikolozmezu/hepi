@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nikolozmezu.github.io/hepi/v2/sitemap.xml

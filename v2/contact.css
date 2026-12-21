@@ -1,0 +1,174 @@
+/* The address stays in view beside the draft. The form is the page's starting point. */
+.correspondence {
+  --space: clamp(40px, 5vw, 84px);
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+}
+
+.contact-address {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  padding: var(--space) var(--space) 0 0;
+}
+.contact-address::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 -50vw;
+  z-index: -1;
+  background: var(--sky);
+}
+.contact-address h1 {
+  font-size: clamp(2.75rem, 4.8vw, 5.15rem);
+  line-height: 1.16;
+  letter-spacing: -.055em;
+}
+.contact-address .intro { margin: 22px 0; max-width: 21em; color: var(--navy) }
+.direct-mail { display: flex; align-items: center; gap: 14px }
+.direct-mail a {
+  font: 600 clamp(1.4rem, 2.25vw, 2.35rem)/1.4 var(--latin);
+  letter-spacing: -.035em;
+  text-decoration: underline;
+  text-underline-offset: .19em;
+  text-decoration-thickness: .055em;
+}
+.copy-address {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  transition: color .2s, background-color .2s;
+}
+.copy-address .icon { width: 21px; height: 21px }
+.copy-address .i-check, .copy-address.copied .i-copy { display: none }
+.copy-address.copied .i-check { display: block }
+.copy-address.copied, .copy-address:is(:active, :focus-visible) { color: var(--white); background: var(--navy) }
+.address-status { min-height: 2em; font-size: .9375rem; margin: 6px 0 0 }
+.address-status textarea {
+  width: 100%;
+  background: var(--white);
+  border: 1px solid var(--navy);
+  padding: 8px;
+  height: 46px;
+  resize: none;
+}
+.contact-address .envelope {
+  display: block;
+  width: 100%;
+  padding-top: 32px;
+  margin-top: auto;
+}
+@media (min-width: 841px) and (min-height: 560px) {
+  .address-book { position: sticky; top: calc(var(--head) + 32px); background: var(--sky) }
+}
+
+.letter-sheet {
+  padding: var(--space) 0 var(--space) var(--space);
+  min-width: 0;
+  align-self: start;
+}
+.letter-sheet h2 { margin-bottom: 28px; font-size: clamp(1.65rem, 2.6vw, 2.8rem) }
+.letter-sheet noscript a { text-decoration: underline }
+.letter-sheet .subject-field { display: none }
+.letter-sheet #subject-title { font-size: .9375rem; letter-spacing: 0; font-weight: 600 }
+.letter-sheet .topic-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  margin-top: 8px;
+}
+.letter-sheet .topic-list button {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 7px 0;
+  line-height: 1.45;
+  color: var(--text);
+  border-bottom: 1px solid var(--line);
+}
+.letter-sheet .topic-list .icon { display: none }
+.letter-sheet .topic-list button::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+}
+.letter-sheet .topic-list [aria-pressed="true"] { color: var(--navy); font-weight: 650; border-color: currentColor }
+.letter-sheet .topic-list [aria-pressed="true"]::before {
+  border-color: currentColor;
+  background: currentColor;
+  box-shadow: inset 0 0 0 3px var(--white);
+}
+.letter-sheet .mail-form > label { min-width: 0 }
+.letter-sheet .message-field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 12px;
+}
+.message-count { color: var(--muted); font: 500 .8125rem/1.6 var(--latin); font-variant-numeric: tabular-nums }
+.letter-sheet #message-hint, .letter-sheet textarea { grid-column: 1 / -1 }
+#message-hint { font-size: .9375rem; color: var(--muted); line-height: 1.45; font-weight: 400 }
+.letter-sheet [data-for] { display: none; padding-top: 4px }
+.letter-sheet:has([name="topic"] [value="training"]:checked) [data-for="training"],
+.letter-sheet:has([name="topic"] [value="team"]:checked) [data-for="team"],
+.letter-sheet:has([name="topic"] [value="consulting"]:checked) [data-for="consulting"],
+.letter-sheet:has([name="topic"] [value="diagnostics"]:checked) [data-for="diagnostics"],
+.letter-sheet:has([name="topic"] [value="community"]:checked) [data-for="community"] { display: block }
+.letter-sheet .form-end small { flex: 1 1 14rem; max-width: 24em }
+.letter-sheet .draft { min-width: 0 }
+.letter-sheet .message-preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 18px 20px;
+  margin: 16px 0;
+  background: var(--white);
+  color: var(--navy);
+  line-height: 1.6;
+}
+@media (hover: hover) {
+  .letter-sheet .topic-list button:is(:hover,:focus-visible) { color: var(--navy); border-color: currentColor }
+  .direct-mail a:is(:hover,:focus-visible) { text-decoration-thickness: .1em }
+  .copy-address:is(:hover,:focus-visible) { color: var(--white); background: var(--navy) }
+}
+
+@media (max-width: 1120px) {
+  .letter-sheet .section-intro { display: none }
+  .letter-sheet .subject-field { display: block }
+}
+@media (max-width: 840px) {
+  .correspondence { width: 100%; display: block; --space: 32px }
+  .contact-address {
+    background: var(--sky);
+    padding: var(--space) calc((100% - var(--width)) / 2);
+  }
+  .contact-address::before { display: none }
+  .contact-address h1 { font-size: clamp(2rem, 7.8vw, 3.4rem) }
+  .contact-address .intro { margin: 12px 0 14px; max-width: 18em; font-size: 1.0625rem }
+  .contact-address .envelope { position: absolute; right: 5%; bottom: 0; padding-top: 0; width: 28% }
+  .address-status:empty { min-height: 0; margin: 0 }
+  .address-status textarea { max-width: 19rem }
+  .letter-sheet { margin: 0 auto; width: var(--width); padding: var(--space) 0 48px }
+  .letter-sheet h2 { margin-bottom: 20px }
+}
+@media (max-width: 520px) {
+  .contact-address .envelope { width: min(25vw, max(0px, 89vw - 15rem)) }
+  .contact-address:has(.address-status textarea) .envelope { display: none }
+  .direct-mail { gap: 10px }
+  .letter-sheet .message-preview { padding-inline: 12px }
+}
+@media (max-width: 640px) {
+  .letter-sheet .form-end small { flex: none }
+}
+@media (max-width: 350px) {
+  .contact-address .envelope { display: none }
+}
+@media (forced-colors: active) {
+  .letter-sheet .topic-list [aria-pressed="true"]::before { border-width: 6px }
+  .contact-address .envelope { display: none }
+}

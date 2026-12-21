@@ -1,0 +1,165 @@
+/* The sales comparison is the first example on the page. */
+.diagnostics-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(16px, 2vw, 32px) 6%;
+  padding-block: clamp(48px, 5.3vw, 92px);
+}
+.diagnostics-lead h1 { font-size: clamp(2.8rem, 5.15vw, 5.4rem); line-height: 1.14; text-wrap: balance }
+.diagnostics-lead .intro { max-width: 38em }
+.diagnostics-lead .page-actions {
+  grid-area: 1 / 2 / 3 / 3;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+}
+
+.sales-review { background: var(--sky); padding-block: clamp(46px, 5vw, 84px) }
+.sales-study {
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 50fr);
+  grid-template-areas: "question chart" "result chart";
+  gap: 30px 8%;
+}
+.sales-question { grid-area: question }
+.sales-question h2 { max-width: 14em }
+.sales-question p, .sales-result p { max-width: 35em; text-wrap: pretty; color: var(--text) }
+.sales-question p { margin-top: 18px; font-size: clamp(1.0625rem, 1.36vw, 1.375rem) }
+.channel-switch {
+  margin-top: 24px;
+  display: inline-flex;
+  border: 1px solid var(--navy);
+  max-width: 100%;
+}
+.channel-switch button {
+  min-height: 46px;
+  padding: 8px clamp(16px, 2vw, 36px);
+  font-weight: 600;
+  color: var(--navy);
+  transition: background-color .18s, color .18s;
+}
+.channel-switch button:is(:hover,:focus-visible) { background: var(--white) }
+.channel-switch button[aria-pressed="true"] { background: var(--navy); color: var(--white) }
+.channel-switch button:focus-visible { z-index: 1 }
+.sales-result { grid-area: result; align-self: start }
+.sales-result h3 { font-size: clamp(1.15rem, 1.65vw, 1.6rem); margin-bottom: 10px }
+.sales-result .page-actions { margin-top: 20px; gap: .4rem 1.5rem }
+
+/* Unenhanced tables and interactive horizontal bars use the same labelled cells. */
+.sales-chart { grid-area: chart; align-self: center; min-width: 0 }
+.sales-chart table { width: 100%; border-collapse: collapse; text-align: left }
+.sales-chart table + table, #web-note:not([hidden]) + #phone-note { margin-top: 28px }
+.sales-chart caption { text-align: start; font-size: 1.25rem; font-weight: 600; padding-bottom: 10px }
+.sales-chart th { font-weight: 600 }
+.sales-chart:not(.interactive) :is(th,td) { padding: 8px 4px; border-top: 1px solid var(--navy) }
+.sales-chart:not(.interactive) :is(th,td):not(:first-child) { text-align: end }
+.sales-chart.interactive caption { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+.sales-chart.interactive table { margin: 0 }
+.sales-chart.interactive :is(table,thead,tbody) { display: block }
+.sales-chart.interactive thead tr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--navy);
+  font-size: clamp(.875rem, 1.04vw, 1.125rem);
+}
+.sales-chart.interactive thead th { display: flex; align-items: center; gap: 8px; font-weight: 500; padding: 0 }
+.sales-chart.interactive thead th:first-child { margin-right: auto }
+.sales-chart.interactive thead th + th::before {
+  content: "";
+  width: 1.4em;
+  height: .8em;
+  background: var(--month);
+  border: 1px solid var(--navy);
+}
+.sales-chart tr > :nth-child(2) { --month: var(--navy); --value: var(--white) }
+.sales-chart tr > :nth-child(3) { --month: var(--peach); --value: var(--navy) }
+.sales-chart.interactive tbody tr {
+  display: grid;
+  grid-template-columns: minmax(6.5em, 23%) minmax(0, 1fr);
+  align-items: center;
+  gap: 5px 10px;
+  border-bottom: 1px solid #070d2366;
+  padding: clamp(18px, 1.9vw, 36px) 0;
+  font-size: clamp(1rem, 1.25vw, 1.3rem);
+}
+.sales-chart.interactive tbody th { grid-row: 1 / 3; font-weight: 550; padding: 0 }
+.sales-chart.interactive td {
+  width: var(--height);
+  min-width: 3em;
+  padding: .25em .6em;
+  font: 600 clamp(1.125rem, 1.55vw, 1.7rem)/1.25 var(--latin);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  background: var(--month);
+  color: var(--value);
+  border: 1px solid var(--navy);
+}
+@media screen {
+  /* Read down the funnel, revealing both months of each measure together. */
+  html[data-motion="on"] .sales-review.in-view .sales-chart.interactive table:not([hidden]) td {
+    animation: reveal-bar .48s var(--settle) var(--row-delay, 0s) backwards;
+  }
+  html[data-motion="on"] .sales-chart tbody tr:nth-child(2) { --row-delay: .06s }
+  html[data-motion="on"] .sales-chart tbody tr:nth-child(3) { --row-delay: .12s }
+  html[data-motion="on"] .sales-review.in-view .sales-result [role="status"] > div:not([hidden]) {
+    animation: explain-change .36s .12s var(--ease) backwards;
+  }
+  @keyframes reveal-bar { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
+  @keyframes explain-change { from { opacity: .35; transform: translateY(6px) } }
+}
+
+.assessment {
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 50fr);
+  gap: 8%;
+  align-items: start;
+}
+.assessment figure { aspect-ratio: 1 / 1.1 }
+.assessment img { width: 100%; height: 100%; object-fit: cover }
+.review-process h2 { max-width: 15em }
+.review-process ol { margin-top: 26px; padding: 0; list-style: none; max-width: 43rem }
+.review-process li { border-top: 1px solid var(--line); padding-block: 18px }
+.review-process h3 { font-size: clamp(1.125rem, 1.56vw, 1.65rem) }
+.review-process p { margin-top: 7px; color: var(--text); text-wrap: pretty }
+.review-process .page-actions { margin-top: 16px }
+
+@media (max-width: 1100px) {
+  .sales-study, .assessment { column-gap: 5%; grid-template-columns: minmax(0, 42fr) minmax(0, 53fr) }
+  .assessment figure { aspect-ratio: 3 / 4 }
+}
+@media (max-width: 900px) {
+  .diagnostics-lead { grid-template-columns: 100% }
+  .diagnostics-lead .page-actions { grid-area: auto; flex-direction: row; justify-content: flex-start; gap: 12px 24px }
+  .sales-study { grid-template-columns: 100%; grid-template-areas: "question" "chart" "result"; gap: 30px }
+  .sales-question h2 { max-width: none }
+  .sales-question p, .sales-result p { max-width: 40em }
+  .assessment { grid-template-columns: 100%; gap: 32px }
+  .assessment figure { aspect-ratio: 2.3 }
+  .review-process h2 { max-width: none }
+}
+@media (max-width: 620px) {
+  .diagnostics-lead { padding-block: 36px }
+  .diagnostics-lead h1 { font-size: clamp(2rem, 9vw, 3rem) }
+  .sales-review { padding-block: 38px }
+  .sales-study { gap: 22px }
+  .sales-chart.interactive thead tr { gap: 6px 14px; padding-bottom: 12px }
+  .sales-chart.interactive tbody tr { grid-template-columns: 100%; padding-block: 12px }
+  .sales-chart.interactive tbody th { grid-row: auto; margin-bottom: 3px }
+  .sales-chart.interactive td { font-size: 1rem }
+  .channel-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .channel-switch button { padding-inline: 8px }
+  .assessment figure { aspect-ratio: 1.6 }
+  .sales-result .page-actions, .review-process .page-actions { margin-top: 12px }
+}
+@media (max-width: 440px) {
+  .sales-chart.interactive thead th:first-child { width: 100% }
+}
+@media (forced-colors: active) {
+  .channel-switch [aria-pressed="true"] { outline: 3px solid Highlight; outline-offset: -4px }
+}

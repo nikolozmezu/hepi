@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="%%lang%%">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    // Local files load fonts through CSS. A crossorigin preload needs HTTP.
+    if (location.protocol !== 'file:') {
+      const fonts = ['Manrope'];
+      if (document.documentElement.lang === 'ka') fonts.push('NotoSansGeorgian');
+      for (const name of fonts) {
+        const preload = document.createElement('link');
+        preload.rel = 'preload';
+        preload.as = 'font';
+        preload.type = 'font/woff2';
+        preload.crossOrigin = 'anonymous';
+        preload.href = '%%root%%assets/fonts/' + name + '-Variable.woff2';
+        document.head.append(preload);
+      }
+    }
+    // The visitor can change this site-specific choice from the footer.
+    let effects = 'on';
+    try { if (localStorage.getItem('hepi:motion') === 'off') effects = 'off'; } catch {}
+    document.documentElement.dataset.motion = effects;
+    // A comparison frame swaps two independent sites. Only a standalone
+    // document has a matching masthead on both sides of the transition.
+    if (window === window.top && location.protocol !== 'file:') {
+      const navigation = document.createElement('style');
+      navigation.textContent = '@view-transition { navigation: auto }';
+      navigation.media = effects === 'on' ? 'screen' : 'not all';
+      document.head.append(navigation);
+      addEventListener('hepi:motion', () => {
+        navigation.media = document.documentElement.dataset.motion === 'on' ? 'screen' : 'not all';
+      });
+      for (const name of ['pageswap', 'pagereveal']) {
+        addEventListener(name, event => {
+          if (event.viewTransition) event.viewTransition.ready.catch(() => {});
+        });
+      }
+    }
+  </script>
+%%meta%%
+  <meta name="theme-color" content="#fcfbf7">
+  <link rel="icon" href="%%root%%assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="%%root%%assets/favicon-180.png">
+  <link rel="stylesheet" href="%%root%%styles.css">%%extraStyles%%
+  <link rel="stylesheet" href="%%root%%motion.css">
+  <noscript><link rel="stylesheet" href="%%root%%static.css"></noscript>
+  <script src="%%root%%script.js" defer></script>
+  <script src="%%root%%motion.js" defer></script>
+</head>
+<body id="top" class="route-%%page%%">
+<a class="skip" href="#main">{{შინაარსზე გადასვლა|Skip to content}}</a>
+<button class="skip motion-toggle" type="button" hidden>{{ანიმაციების გამორთვა|Turn off animations}}</button>
+<header class="header" id="header">
+  <div class="wrap header-inner">
+    <div class="brand-slot">
+      <a class="brand" [nav:home] aria-label="{{HEPI, მთავარი|HEPI, Home}}" aria-describedby="brand-meaning">
+        <img src="%%root%%assets/hepi-navy.png" width="346" height="104" alt="HEPI">
+        <span class="brand-meaning" id="brand-meaning" lang="en">
+          <span><b>H</b>uman–AI <b>E</b>mpowerment,</span>
+          <span><b>P</b>roductivity &amp; <b>I</b>nnovation</span>
+        </span>
+      </a>
+    </div>
+    <nav id="nav" aria-label="{{მთავარი მენიუ|Main navigation}}">
+      <a class="mobile-link" [nav:home]>{{მთავარი|Home}}</a>
+      <details class="dropdown">
+        <summary>{{ვისთვისაა HEPI|Who we serve}} [icon:down]</summary>
+        <div class="drop-list">
+          <a [nav:business]>{{ბიზნესისთვის|Business owners}}</a>
+          <a [nav:professionals]>{{პროფესიონალებისთვის|Professionals &amp; managers}}</a>
+          <a [nav:personal-development]>{{პიროვნული განვითარებისთვის|Personal development}}</a>
+        </div>
+      </details>
+      <details class="dropdown">
+        <summary>{{სერვისები|Services}} [icon:down]</summary>
+        <div class="drop-list">
+          <a [nav:programs]>{{სასწავლო პროგრამები|Training programs}}</a>
+          <a [nav:consulting]>{{კონსალტინგი და დანერგვა|Consulting &amp; implementation}}</a>
+          <a [nav:platform]>{{ბიზნესის მართვის პლატფორმა|Business management platform}} <small>{{მზადდება|In development}}</small></a>
+          <a [nav:diagnostics]>{{დიაგნოსტიკა და გაუმჯობესება|Diagnostics &amp; improvement}}</a>
+        </div>
+      </details>
+      <a [nav:community] data-community-link>HEPI Community</a>
+      <a [nav:blog]>{{ბლოგი|Blog}}</a>
+      <a [nav:about]>{{ჩვენ შესახებ|About us}}</a>
+      <a class="mobile-link" [nav:contact]>{{კონტაქტი|Contact}} [icon:diagonal]</a>
+    </nav>
+    <div class="header-end">
+      <div class="language" role="group" aria-label="{{ენა|Language}}">
+        <a href="%%kaPage%%" data-locale="ka" hreflang="ka" lang="ka" aria-label="ქართული">KA</a>
+        <span aria-hidden="true">/</span>
+        <a href="%%enPage%%" data-locale="en" hreflang="en" lang="en" aria-label="English">EN</a>
+      </div>
+      <a class="header-contact" [nav:contact]>{{კონტაქტი|Contact}} [icon:diagonal]</a>
+      <button type="button" class="burger" aria-controls="nav" aria-expanded="false" aria-label="{{მენიუ|Menu}}">[icon:menu][icon:close]</button>
+      <noscript><a class="static-menu" href="#footer-nav" aria-label="{{მენიუ|Menu}}">[icon:menu]</a></noscript>
+    </div>
+  </div>
+</header>
+<main id="main">
+%%main%%
+</main>
+@@form-templates
+@@footer

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    // Local files load fonts through CSS. A crossorigin preload needs HTTP.
+    if (location.protocol !== 'file:') {
+      const fonts = ['Manrope'];
+      if (document.documentElement.lang === 'ka') fonts.push('NotoSansGeorgian');
+      for (const name of fonts) {
+        const preload = document.createElement('link');
+        preload.rel = 'preload';
+        preload.as = 'font';
+        preload.type = 'font/woff2';
+        preload.crossOrigin = 'anonymous';
+        preload.href = '../../../assets/fonts/' + name + '-Variable.woff2';
+        document.head.append(preload);
+      }
+    }
+    // The visitor can change this site-specific choice from the footer.
+    let effects = 'on';
+    try { if (localStorage.getItem('hepi:motion') === 'off') effects = 'off'; } catch {}
+    document.documentElement.dataset.motion = effects;
+    // A comparison frame swaps two independent sites. Only a standalone
+    // document has a matching masthead on both sides of the transition.
+    if (window === window.top && location.protocol !== 'file:') {
+      const navigation = document.createElement('style');
+      navigation.textContent = '@view-transition { navigation: auto }';
+      navigation.media = effects === 'on' ? 'screen' : 'not all';
+      document.head.append(navigation);
+      addEventListener('hepi:motion', () => {
+        navigation.media = document.documentElement.dataset.motion === 'on' ? 'screen' : 'not all';
+      });
+      for (const name of ['pageswap', 'pagereveal']) {
+        addEventListener(name, event => {
+          if (event.viewTransition) event.viewTransition.ready.catch(() => {});
+        });
+      }
+    }
+  </script>
+  <title>Delegating a customer request to a colleague — HEPI</title>
+  <meta name="description" content="You handed a customer request to a colleague before a meeting. An hour later, three questions are waiting. What was missing from your message?">
+  <meta name="author" content="HEPI">
+  <meta name="theme-color" content="#fcfbf7">
+  <link rel="icon" href="../../../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../../assets/favicon-180.png">
+  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../../blog.css">
+  <link rel="stylesheet" href="../../../motion.css">
+  <noscript><link rel="stylesheet" href="../../../static.css"></noscript>
+  <script src="../../../script.js" defer></script>
+  <script src="../../../motion.js" defer></script>
+  <link rel="canonical" href="https://nikolozmezu.github.io/hepi/v2/en/blog/delegation/">
+  <link rel="alternate" hreflang="ka" href="https://nikolozmezu.github.io/hepi/v2/ka/blog/delegation/">
+  <link rel="alternate" hreflang="en" href="https://nikolozmezu.github.io/hepi/v2/en/blog/delegation/">
+  <link rel="alternate" hreflang="x-default" href="https://nikolozmezu.github.io/hepi/v2/ka/blog/delegation/">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HEPI">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="ka_GE">
+  <meta property="og:url" content="https://nikolozmezu.github.io/hepi/v2/en/blog/delegation/">
+  <meta property="og:title" content="Delegating a customer request to a colleague — HEPI">
+  <meta property="og:description" content="You handed a customer request to a colleague before a meeting. An hour later, three questions are waiting. What was missing from your message?">
+  <meta property="og:image" content="https://nikolozmezu.github.io/hepi/v2/assets/photos/delegation.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="961">
+  <meta property="og:image:alt" content="Two women talking by a window">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Delegating a customer request to a colleague — HEPI">
+  <meta name="twitter:description" content="You handed a customer request to a colleague before a meeting. An hour later, three questions are waiting. What was missing from your message?">
+  <meta name="twitter:image" content="https://nikolozmezu.github.io/hepi/v2/assets/photos/delegation.webp">
+  <meta name="twitter:image:alt" content="Two women talking by a window">
+  <meta property="article:published_time" content="2026-12-18">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"“Could you take care of this customer?”","description":"You handed a customer request to a colleague before a meeting. An hour later, three questions are waiting. What was missing from your message?","url":"https://nikolozmezu.github.io/hepi/v2/en/blog/delegation/","inLanguage":"en","mainEntityOfPage":"https://nikolozmezu.github.io/hepi/v2/en/blog/delegation/","image":"https://nikolozmezu.github.io/hepi/v2/assets/photos/delegation.webp","datePublished":"2026-12-18","author":{"@type":"Organization","@id":"https://nikolozmezu.github.io/hepi/v2/#organization","name":"HEPI","url":"https://nikolozmezu.github.io/hepi/v2/","logo":"https://nikolozmezu.github.io/hepi/v2/assets/favicon-180.png"},"publisher":{"@id":"https://nikolozmezu.github.io/hepi/v2/#organization"}}</script>
+</head>
+<body id="top" class="route-blog">
+<a class="skip" href="#main">Skip to content</a>
+<button class="skip motion-toggle" type="button" hidden>Turn off animations</button>
+<header class="header" id="header">
+  <div class="wrap header-inner">
+    <div class="brand-slot">
+      <a class="brand" href="../../../en/index.html" aria-label="HEPI, Home" aria-describedby="brand-meaning">
+        <img src="../../../assets/hepi-navy.png" width="346" height="104" alt="HEPI">
+        <span class="brand-meaning" id="brand-meaning" lang="en">
+          <span><b>H</b>uman–AI <b>E</b>mpowerment,</span>
+          <span><b>P</b>roductivity &amp; <b>I</b>nnovation</span>
+        </span>
+      </a>
+    </div>
+    <nav id="nav" aria-label="Main navigation">
+      <a class="mobile-link" href="../../../en/index.html">Home</a>
+      <details class="dropdown">
+        <summary>Who we serve <svg class="icon i-down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="drop-list">
+          <a href="../../../en/business/index.html">Business owners</a>
+          <a href="../../../en/professionals/index.html">Professionals &amp; managers</a>
+          <a href="../../../en/personal-development/index.html">Personal development</a>
+        </div>
+      </details>
+      <details class="dropdown">
+        <summary>Services <svg class="icon i-down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="drop-list">
+          <a href="../../../en/programs/index.html">Training programs</a>
+          <a href="../../../en/consulting/index.html">Consulting &amp; implementation</a>
+          <a href="../../../en/index.html#platform">Business management platform <small>In development</small></a>
+          <a href="../../../en/diagnostics/index.html">Diagnostics &amp; improvement</a>
+        </div>
+      </details>
+      <a href="../../../en/community/index.html" data-community-link>HEPI Community</a>
+      <a href="../../../en/blog/index.html" aria-current="page">Blog</a>
+      <a href="../../../en/about/index.html">About us</a>
+      <a class="mobile-link" href="../../../en/contact/index.html" data-contact-link>Contact <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+    <div class="header-end">
+      <div class="language" role="group" aria-label="Language">
+        <a href="../../../ka/blog/delegation/index.html" data-locale="ka" hreflang="ka" lang="ka" aria-label="ქართული">KA</a>
+        <span aria-hidden="true">/</span>
+        <a href="../../../en/blog/delegation/index.html" data-locale="en" aria-current="page" hreflang="en" lang="en" aria-label="English">EN</a>
+      </div>
+      <a class="header-contact" href="../../../en/contact/index.html" data-contact-link>Contact <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button type="button" class="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg class="icon i-menu" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20M2 16h20"/></svg><svg class="icon i-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      <noscript><a class="static-menu" href="#footer-nav" aria-label="Menu"><svg class="icon i-menu" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20M2 16h20"/></svg></a></noscript>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post wrap">
+  <header class="post-lead">
+    <div class="post-rubric">
+      <nav aria-label="Article topic">
+        <a class="text-link return-link" href="../../../en/blog/index.html#articles"><svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> Blog</a>
+        <a href="../../../en/blog/index.html?category=leadership#articles">Teams &amp; leadership</a>
+      </nav>
+      <div class="post-byline"><span>HEPI</span><time datetime="2026-12-18">18 December 2026</time></div>
+    </div>
+    <h1>“Could you take care of this customer?”</h1>
+  </header>
+  <div class="reading-layout">
+    <div class="post-margin">
+      <p class="post-intro">You handed a customer request to a colleague before a meeting. An hour later, three questions are waiting. What was missing from your message?</p>
+      <div class="post-tools">
+        <nav aria-labelledby="contents-title">
+          <details class="contents" open>
+            <summary id="contents-title">In this article <svg class="icon i-down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ol><li><a href="#part-1">What needs your approval?</a></li>
+<li><a href="#part-2">A message to send before the meeting</a></li></ol>
+          </details>
+        </nav>
+        <button class="text-link copy-post" data-published="https://nikolozmezu.github.io/hepi/v2/en/blog/delegation/" type="button" hidden><svg class="icon i-copy" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg> Copy link</button>
+        <div class="share-status" role="status"></div>
+      </div>
+    </div>
+    <figure class="post-cover"><img width="1440" height="961" srcset="../../../assets/photos/delegation-640.webp 640w, ../../../assets/photos/delegation.webp 1440w" sizes="(max-width: 740px) 94vw, (max-width: 1600px) 52vw, 780px" src="../../../assets/photos/delegation.webp" alt="" fetchpriority="high"></figure>
+    <div class="post-body">
+      <p>It’s 2 pm. A member of your dance studio is going out of town for ten days and wants to pause her membership. You pass the request to a colleague. By the time you come out of a meeting, your phone looks like this.</p>
+<dl>
+  <dt>14:05</dt><dd>“Can we pause it for ten days?”</dd>
+  <dt>14:20</dt><dd>“Should I hold her place in the class?”</dd>
+  <dt>14:42</dt><dd>“She’s called again. When can I give her an answer?”</dd>
+</dl>
+
+<h2 id="part-1">What needs your approval?</h2>
+<p>Suppose the studio lets its receptionist approve a pause of up to a week. That leaves just three extra days for you to decide on. Your colleague can explain the rest to the customer right away.</p>
+
+<h2 id="part-2">A message to send before the meeting</h2>
+<blockquote>“Call her and confirm we can pause the membership for seven days and hold her place in class. Send me her return date by 3 pm. I’ll get back to you about the extra three days at 3:10 pm. Give her a final answer by 4 pm.”</blockquote>
+<p id="part-3">At the end of the day, ask your colleague where else they needed your help. If requests like this keep coming up, look at the last few together. When could the receptionist approve all ten days independently?</p>
+
+<div class="post-links">
+  <a class="text-link" href="../../../en/programs/index.html?view=leadership">Team leadership and delegation training <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  <a class="text-link" href="../../../en/consulting/index.html#example">Who can approve a discount? <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</div>
+    </div>
+  </div>
+</article>
+
+<section id="next" class="read-next" aria-labelledby="read-next-title">
+  <a class="wrap" href="../../../en/blog/weekly-meeting/index.html">
+    <span id="read-next-title">Read next</span>
+    <h2>Two deliveries, one van</h2>
+    <figure><img width="1440" height="2160" srcset="../../../assets/photos/weekly-meeting-640.webp 640w, ../../../assets/photos/weekly-meeting.webp 1440w" sizes="(max-width: 740px) 94vw, (max-width: 1600px) 52vw, 780px" src="../../../assets/photos/weekly-meeting.webp" alt="" loading="lazy"></figure>
+    <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+  </a>
+</section>
+</main>
+<template id="draft">
+  <div class="draft wide" role="region" aria-label="Email draft">
+    <h3 tabindex="-1">Your draft is ready to review</h3>
+    <p>Open your email app or copy the draft. Send your message to <b>contact@hepi.ge</b>.</p>
+    <div class="draft-actions">
+      <a class="btn btn-navy open-draft" href="mailto:contact@hepi.ge">Open email app <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button class="text-link copy" type="button">Copy message</button>
+    </div>
+    <p role="status" class="copy-status"></p>
+  </div>
+</template>
+
+<template id="privacy">
+  <p class="eyebrow">HEPI</p>
+  <h2>Privacy</h2>
+  <p>This form prepares an email draft in your browser. Your details are not stored on the site. HEPI only receives a message if you send it from your email account.</p>
+  <p>When you tick off tasks in a weekly plan, the check marks stay in this browser. Untick the tasks to clear them.</p>
+  <p>Your browser remembers your animation preference. You can change it at the bottom of any page.</p>
+  <p>For questions about your information, contact us by email.</p>
+  <a class="text-link" href="mailto:contact@hepi.ge">contact@hepi.ge <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</template>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid" id="footer-nav">
+      <div class="foot-brand">
+        <a class="brand" href="../../../en/index.html"><img src="../../../assets/hepi.png" width="346" height="104" alt="HEPI"></a>
+        <p lang="en">Human–AI Empowerment,<br>Productivity &amp; Innovation</p>
+        <a class="foot-email" href="mailto:contact@hepi.ge">contact@hepi.ge <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <div>
+        <h3>Who we serve</h3>
+        <a href="../../../en/business/index.html">Business owners</a>
+        <a href="../../../en/professionals/index.html">Professionals &amp; managers</a>
+        <a href="../../../en/personal-development/index.html">Personal development</a>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <a href="../../../en/programs/index.html">Training programs</a>
+        <a href="../../../en/consulting/index.html">Consulting &amp; implementation</a>
+        <a href="../../../en/index.html#platform">Management platform</a>
+        <a href="../../../en/diagnostics/index.html">Business diagnostics</a>
+      </div>
+      <div>
+        <h3>HEPI</h3>
+        <a href="../../../en/community/index.html">HEPI Community</a>
+        <a href="../../../en/blog/index.html" aria-current="page">Blog</a>
+        <a href="../../../en/about/index.html">About us</a>
+        <a href="../../../en/contact/index.html" data-contact-link>Contact</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 HEPI</span>
+      <button data-open="privacy" aria-haspopup="dialog">Privacy</button>
+      <button type="button" class="motion-toggle" hidden>Turn off animations</button>
+      <noscript><details class="plain-privacy"><summary>Privacy</summary>
+  <p>This form prepares an email draft in your browser. Your details are not stored on the site. HEPI only receives a message if you send it from your email account.</p>
+  <p>When you tick off tasks in a weekly plan, the check marks stay in this browser. Untick the tasks to clear them.</p>
+  <p>Your browser remembers your animation preference. You can change it at the bottom of any page.</p>
+  <p>For questions about your information, contact us by email.</p>
+  <a class="text-link" href="mailto:contact@hepi.ge">contact@hepi.ge <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</details></noscript>
+      <a href="#top">Back to top <svg class="icon i-south" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+    </div>
+  </div>
+</footer>
+<dialog id="panel" aria-labelledby="panel-title">
+  <div class="panel-top">
+    <a href="../../../ka/blog/delegation/index.html" data-locale="ka" class="panel-language">KA</a>
+    <button class="circle panel-close" type="button" aria-label="Close"><svg class="icon i-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="panel-body"></div>
+</dialog>
+</body>
+</html>

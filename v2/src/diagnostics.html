@@ -1,0 +1,86 @@
+<section class="wrap diagnostics-lead" aria-labelledby="diagnostics-title">
+  <h1 id="diagnostics-title">{{ბიზნესის დიაგნოსტიკა|Business diagnostics}}</h1>
+  <p class="intro">{{შეკვეთები შემცირდა. ნაკლები კლიენტი გიკავშირდებათ თუ მეტმა გადაიფიქრა ყიდვა? თქვენს გუნდთან ერთად ვამოწმებთ თითოეულ ეტაპს და ვარჩევთ, რა შევცვალოთ პირველ რიგში.|Orders are down. Are fewer customers getting in touch, or are more of them deciding against a purchase? We check each step with your team and decide what to change first.}}</p>
+  <div class="page-actions">
+    <a class="btn btn-navy" href="%%contact%%?topic=diagnostics#contact">{{შეფასების მოთხოვნა|Request an assessment}} [icon:diagonal]</a>
+    <a class="text-link" href="#example">{{გაყიდვების მაგალითი|See a sales example}} [icon:south]</a>
+  </div>
+</section>
+
+<section id="example" class="sales-review" aria-labelledby="example-title">
+  <div class="wrap sales-study">
+    <div class="sales-question">
+      <h2 id="example-title">{{რატომ დავკარგეთ ათ-ათი შეკვეთა?|Why did orders fall by ten on each channel?}}</h2>
+      <p>{{დავუშვათ, მაისში მაღაზიამ საიტიდან 40 შეკვეთა მიიღო, ტელეფონით კი კიდევ 40. ივნისში თითოეული არხიდან 30 შეკვეთა მიიღო.|In May, a shop took 40 orders through its website and 40 by phone. In June, each channel brought in just 30 orders.}}</p>
+      <div class="channel-switch" role="group" aria-label="{{გაყიდვების არხი|Sales channel}}" hidden>
+        <button type="button" value="web" aria-controls="web-data web-note">{{ვებსაიტი|Website}}</button>
+        <button type="button" value="phone" aria-controls="phone-data phone-note">{{ტელეფონი|Phone}}</button>
+      </div>
+    </div>
+    <div class="sales-chart">
+      <table id="web-data">
+        <caption>{{ვებსაიტი|Website}}</caption>
+        <thead>
+          <tr><th scope="col">{{პირობითი მონაცემები|Sample figures}}</th><th scope="col">{{მაისი|May}}</th><th scope="col">{{ივნისი|June}}</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">{{მიმართვა|Enquiries}}</th><td>100</td><td>100</td></tr>
+          <tr><th scope="row">{{პასუხი|Replies}}</th><td>80</td><td>80</td></tr>
+          <tr><th scope="row">{{შეკვეთა|Orders}}</th><td>40</td><td>30</td></tr>
+        </tbody>
+      </table>
+      <table id="phone-data">
+        <caption>{{ტელეფონი|Phone}}</caption>
+        <thead>
+          <tr><th scope="col">{{პირობითი მონაცემები|Sample figures}}</th><th scope="col">{{მაისი|May}}</th><th scope="col">{{ივნისი|June}}</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">{{ზარი|Calls}}</th><td>100</td><td>75</td></tr>
+          <tr><th scope="row">{{პასუხი|Answered}}</th><td>80</td><td>60</td></tr>
+          <tr><th scope="row">{{შეკვეთა|Orders}}</th><td>40</td><td>30</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sales-result">
+      <div role="status" aria-atomic="true">
+        <div id="web-note">
+          <h3>{{გუნდმა ისევ 80 წერილს უპასუხა|The team still replied to 80 enquiries}}</h3>
+          <p>{{ორივე თვეში ერთნაირი რაოდენობის წერილი შემოვიდა. ახლა პასუხებს შევადარებდით. რამდენ ხანს ელოდნენ კლიენტები და რა პირობებს სთავაზობდა მათ გუნდი?|The same number of people wrote in each month. We’d look at the replies next. How long did customers wait, and what terms did the team offer?}}</p>
+        </div>
+        <div id="phone-note">
+          <h3>{{25 ზარით ნაკლები შემოვიდა|The shop received 25 fewer calls}}</h3>
+          <p>{{ყოველი ათი ზარიდან ისევ ოთხი დასრულდა შეკვეთით. ჯერ გავარკვევდით, რომელი რეკლამიდან დაუკავშირდა კომპანიას ნაკლები ადამიანი.|Four in ten calls still led to an order. We’d check which adverts brought in fewer calls in June.}}</p>
+        </div>
+      </div>
+      <div class="page-actions">
+        <a class="text-link" href="%%contact%%?topic=diagnostics#contact">{{განვიხილოთ თქვენი გაყიდვები|Discuss your sales figures}} [icon:diagonal]</a>
+        <a class="text-link" href="#assessment">{{მიწოდების მაგალითი|Explore a delivery delay}} [icon:south]</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="assessment" class="wrap section assessment" aria-labelledby="assessment-title">
+  <figure><img src="%%root%%assets/photos/diagnostics.webp" width="1440" height="960" loading="lazy" alt=""></figure>
+  <div class="review-process">
+    <h2 id="assessment-title">{{რატომ იგვიანებს მიწოდება?|What’s delaying delivery?}}</h2>
+    <ol>
+      <li>
+        <h3>{{ერთ შეკვეთას მივყვებით|Follow one order}}</h3>
+        <p>{{თქვენს გუნდთან ერთად აღვადგენთ, რა მოხდა კლიენტის პირველი ზარიდან ამანათის ჩაბარებამდე.|We retrace a delivery with your team, from the customer’s first call to the moment the parcel arrived.}}</p>
+      </li>
+      <li>
+        <h3>{{თითოეულ ეტაპზე დროს ვზომავთ|Time each step}}</h3>
+        <p>{{სხვა შეკვეთებსაც ვამოწმებთ. ცალ-ცალკე ვითვლით, რამდენ ხანს გაგრძელდა დადასტურება, შეფუთვა და გადაზიდვა.|We check other orders too, measuring how long it took to confirm, pack and deliver each one.}}</p>
+      </li>
+      <li>
+        <h3>{{პირველ ცვლილებას ვგეგმავთ|Plan the first change}}</h3>
+        <p>{{თუ ამანათი საწყობში კურიერს ელოდება, ჯერ გამოძახების დროს გადავხედავთ. ვწერთ, ვინ შეცვლის განრიგს, როდის და როგორ შევამოწმებთ შედეგს.|If parcels sit in the warehouse waiting for a courier, we look at collection times first. Your plan sets out who will adjust the schedule, by when and how to check the result.}}</p>
+      </li>
+    </ol>
+    <div class="page-actions">
+      <a class="btn btn-navy" href="%%contact%%?topic=diagnostics#contact">{{შეფასების მოთხოვნა|Request an assessment}} [icon:diagonal]</a>
+      <a class="text-link" [nav:consulting]>{{კონსალტინგი და დანერგვა|Consulting &amp; implementation}} [icon:arrow]</a>
+    </div>
+  </div>
+</section>

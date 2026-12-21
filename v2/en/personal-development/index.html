@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    // Local files load fonts through CSS. A crossorigin preload needs HTTP.
+    if (location.protocol !== 'file:') {
+      const fonts = ['Manrope'];
+      if (document.documentElement.lang === 'ka') fonts.push('NotoSansGeorgian');
+      for (const name of fonts) {
+        const preload = document.createElement('link');
+        preload.rel = 'preload';
+        preload.as = 'font';
+        preload.type = 'font/woff2';
+        preload.crossOrigin = 'anonymous';
+        preload.href = '../../assets/fonts/' + name + '-Variable.woff2';
+        document.head.append(preload);
+      }
+    }
+    // The visitor can change this site-specific choice from the footer.
+    let effects = 'on';
+    try { if (localStorage.getItem('hepi:motion') === 'off') effects = 'off'; } catch {}
+    document.documentElement.dataset.motion = effects;
+    // A comparison frame swaps two independent sites. Only a standalone
+    // document has a matching masthead on both sides of the transition.
+    if (window === window.top && location.protocol !== 'file:') {
+      const navigation = document.createElement('style');
+      navigation.textContent = '@view-transition { navigation: auto }';
+      navigation.media = effects === 'on' ? 'screen' : 'not all';
+      document.head.append(navigation);
+      addEventListener('hepi:motion', () => {
+        navigation.media = document.documentElement.dataset.motion === 'on' ? 'screen' : 'not all';
+      });
+      for (const name of ['pageswap', 'pagereveal']) {
+        addEventListener(name, event => {
+          if (event.viewTransition) event.viewTransition.ready.catch(() => {});
+        });
+      }
+    }
+  </script>
+  <title>Personal Development — HEPI</title>
+  <meta name="description" content="Choose a one-week plan for time management, communication, AI skills, career planning or business basics. Explore workshops at HEPI.">
+  <meta name="theme-color" content="#fcfbf7">
+  <link rel="icon" href="../../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/favicon-180.png">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../personal-development.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <noscript><link rel="stylesheet" href="../../static.css"></noscript>
+  <script src="../../script.js" defer></script>
+  <script src="../../motion.js" defer></script>
+  <link rel="canonical" href="https://nikolozmezu.github.io/hepi/v2/en/personal-development/">
+  <link rel="alternate" hreflang="ka" href="https://nikolozmezu.github.io/hepi/v2/ka/personal-development/">
+  <link rel="alternate" hreflang="en" href="https://nikolozmezu.github.io/hepi/v2/en/personal-development/">
+  <link rel="alternate" hreflang="x-default" href="https://nikolozmezu.github.io/hepi/v2/ka/personal-development/">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HEPI">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="ka_GE">
+  <meta property="og:url" content="https://nikolozmezu.github.io/hepi/v2/en/personal-development/">
+  <meta property="og:title" content="Personal Development — HEPI">
+  <meta property="og:description" content="Choose a one-week plan for time management, communication, AI skills, career planning or business basics. Explore workshops at HEPI.">
+  <meta property="og:image" content="https://nikolozmezu.github.io/hepi/v2/assets/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HEPI logo beside two people working together at a table">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Personal Development — HEPI">
+  <meta name="twitter:description" content="Choose a one-week plan for time management, communication, AI skills, career planning or business basics. Explore workshops at HEPI.">
+  <meta name="twitter:image" content="https://nikolozmezu.github.io/hepi/v2/assets/share.jpg">
+  <meta name="twitter:image:alt" content="HEPI logo beside two people working together at a table">
+</head>
+<body id="top" class="route-personal-development">
+<a class="skip" href="#main">Skip to content</a>
+<button class="skip motion-toggle" type="button" hidden>Turn off animations</button>
+<header class="header" id="header">
+  <div class="wrap header-inner">
+    <div class="brand-slot">
+      <a class="brand" href="../../en/index.html" aria-label="HEPI, Home" aria-describedby="brand-meaning">
+        <img src="../../assets/hepi-navy.png" width="346" height="104" alt="HEPI">
+        <span class="brand-meaning" id="brand-meaning" lang="en">
+          <span><b>H</b>uman–AI <b>E</b>mpowerment,</span>
+          <span><b>P</b>roductivity &amp; <b>I</b>nnovation</span>
+        </span>
+      </a>
+    </div>
+    <nav id="nav" aria-label="Main navigation">
+      <a class="mobile-link" href="../../en/index.html">Home</a>
+      <details class="dropdown">
+        <summary>Who we serve <svg class="icon i-down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="drop-list">
+          <a href="../../en/business/index.html">Business owners</a>
+          <a href="../../en/professionals/index.html">Professionals &amp; managers</a>
+          <a href="../../en/personal-development/index.html" aria-current="page">Personal development</a>
+        </div>
+      </details>
+      <details class="dropdown">
+        <summary>Services <svg class="icon i-down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="drop-list">
+          <a href="../../en/programs/index.html">Training programs</a>
+          <a href="../../en/consulting/index.html">Consulting &amp; implementation</a>
+          <a href="../../en/index.html#platform">Business management platform <small>In development</small></a>
+          <a href="../../en/diagnostics/index.html">Diagnostics &amp; improvement</a>
+        </div>
+      </details>
+      <a href="../../en/community/index.html" data-community-link>HEPI Community</a>
+      <a href="../../en/blog/index.html">Blog</a>
+      <a href="../../en/about/index.html">About us</a>
+      <a class="mobile-link" href="../../en/contact/index.html" data-contact-link>Contact <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+    <div class="header-end">
+      <div class="language" role="group" aria-label="Language">
+        <a href="../../ka/personal-development/index.html" data-locale="ka" hreflang="ka" lang="ka" aria-label="ქართული">KA</a>
+        <span aria-hidden="true">/</span>
+        <a href="../../en/personal-development/index.html" data-locale="en" aria-current="page" hreflang="en" lang="en" aria-label="English">EN</a>
+      </div>
+      <a class="header-contact" href="../../en/contact/index.html" data-contact-link>Contact <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button type="button" class="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg class="icon i-menu" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20M2 16h20"/></svg><svg class="icon i-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      <noscript><a class="static-menu" href="#footer-nav" aria-label="Menu"><svg class="icon i-menu" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20M2 16h20"/></svg></a></noscript>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="wrap study-opening" aria-labelledby="personal-title">
+  <div class="study-copy">
+    <h1 id="personal-title">Personal development</h1>
+    <p class="intro">Pick one skill for the week. Try a short task on days one, three and seven. Tick off each one as you go.</p>
+    <div class="page-actions">
+      <a class="text-link" href="#plan">Choose a topic <svg class="icon i-south" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+      <a class="text-link" href="#programs">Workshops</a>
+    </div>
+  </div>
+  <div class="study-photo">
+    <img width="1440" height="810" srcset="../../assets/photos/learner-640.webp 640w, ../../assets/photos/learner.webp 1440w" sizes="(max-width: 740px) 94vw, (max-width: 1600px) 52vw, 780px" src="../../assets/photos/learner.webp" alt="" fetchpriority="high">
+  </div>
+</section>
+
+<section id="plan" class="wrap week-layout" aria-labelledby="plan-title">
+  <h2 id="plan-title">Weekly plan</h2>
+  <div class="plan-controls" hidden>
+    <span id="choose-topic">Plan topic</span>
+    <div class="topic-list" role="group" aria-labelledby="choose-topic">
+      <button type="button" value="time" aria-controls="week-time">Time management</button>
+      <button type="button" value="communication" aria-controls="week-communication">Communication</button>
+      <button type="button" value="ai" aria-controls="week-ai">AI and digital skills</button>
+      <button type="button" value="career" aria-controls="week-career">Career planning</button>
+      <button type="button" value="business" aria-controls="week-business">Business basics</button>
+    </div>
+    <div class="topic-select">
+      <select aria-labelledby="choose-topic"></select><svg class="icon i-down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </div>
+  </div>
+
+  <div class="week-sheet">
+    <img class="print-logo" src="../../assets/hepi-navy.png" width="346" height="104" alt="HEPI">
+    <div class="weeks" aria-live="polite">
+      <article id="week-time">
+        <header class="week-heading">
+          <h3>25 minutes for one task</h3>
+          <output hidden></output>
+        </header>
+        <ol>
+          <li>
+            <label>
+              <span class="week-day">Day <b>1</b></span>
+              <span class="week-task">Set aside 25 minutes for a task you keep putting off. Put it on your calendar.</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+          <li>
+            <label>
+              <span class="week-day">Day <b>3</b></span>
+              <span class="week-task">Silence notifications and work for 25 minutes. Note what interrupts you.</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+          <li>
+            <label>
+              <span class="week-day">Day <b>7</b></span>
+              <span class="week-task">Remove that distraction, work for another 25 minutes and compare what you got done.</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+        </ol>
+      </article>
+      <article id="week-communication">
+        <header class="week-heading">
+          <h3>A request in three sentences</h3>
+          <output hidden></output>
+        </header>
+        <ol>
+          <li>
+            <label>
+              <span class="week-day">Day <b>1</b></span>
+              <span class="week-task">Find an email you had to explain later. Underline the part that caused confusion.</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+          <li>
+            <label>
+              <span class="week-day">Day <b>3</b></span>
+              <span class="week-task">Rewrite the message. Give the context, ask for what you need and set a deadline in one sentence each.</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+          <li>
+            <label>
+              <span class="week-day">Day <b>7</b></span>
+              <span class="week-task">Show your message to a colleague. Ask what they need to do and by when. Clear up any confusion.</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+        </ol>
+      </article>
+      <article id="week-ai">
+        <header class="week-heading">
+          <h3>Meeting notes with AI</h3>
+          <output hidden></output>
+        </header>
+        <ol>
+          <li>
+            <label>
+              <span class="week-day">Day <b>1</b></span>
+              <span class="week-task">Write notes for an imaginary meeting. Assign three tasks and leave one deadline out.</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+          <li>
+            <label>
+              <span class="week-day">Day <b>3</b></span>
+              <span class="week-task">Ask AI to turn the notes into a table with columns for each task, the person responsible and the deadline.</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+          <li>
+            <label>
+              <span class="week-day">Day <b>7</b></span>
+              <span class="week-task">Compare the table with your notes. Did AI fill in the missing deadline? If so, ask it to leave that cell blank.</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+        </ol>
+      </article>
+      <article id="week-career">
+        <header class="week-heading">
+          <h3>Preparing for a new role</h3>
+          <output hidden></output>
+        </header>
+        <ol>
+          <li>
+            <label>
+              <span class="week-day">Day <b>1</b></span>
+              <span class="week-task">Pick a job opening that interests you. List three skills the employer asks for.</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+          <li>
+            <label>
+              <span class="week-day">Day <b>3</b></span>
+              <span class="week-task">Pair each skill with a story from your experience. What did you do and what changed as a result?</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+          <li>
+            <label>
+              <span class="week-day">Day <b>7</b></span>
+              <span class="week-task">Add the strongest example to your CV. Practise telling the story to a friend in under a minute.</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+        </ol>
+      </article>
+      <article id="week-business">
+        <header class="week-heading">
+          <h3>Who needs your idea?</h3>
+          <output hidden></output>
+        </header>
+        <ol>
+          <li>
+            <label>
+              <span class="week-day">Day <b>1</b></span>
+              <span class="week-task">Describe your customer and the problem you solve for them in one sentence.</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+          <li>
+            <label>
+              <span class="week-day">Day <b>3</b></span>
+              <span class="week-task">Ask two potential customers when they last ran into that problem and how they dealt with it.</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+          <li>
+            <label>
+              <span class="week-day">Day <b>7</b></span>
+              <span class="week-task">Compare what you heard with your initial idea. Describe your offer in your customers’ words.</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+        </ol>
+      </article>
+    </div>
+    <div class="week-tools" hidden>
+      <button type="button" class="text-link" id="copy-plan"><svg class="icon i-copy" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg>Copy plan</button>
+      <button type="button" class="text-link" id="print-plan"><svg class="icon i-print" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5m0 9h3V8H3v9h3m0-3h12v7H6zM17 11h1"/></svg>Print</button>
+      <div class="plan-status" role="status"></div>
+    </div>
+    <h3 class="week-notes">What worked for me and what will I try again next week?</h3>
+  </div>
+</section>
+
+<section id="programs" class="section workshops" aria-labelledby="workshops-title">
+  <div class="wrap study-next">
+    <div class="study-group">
+      <img width="1440" height="960" srcset="../../assets/photos/conversation-640.webp 640w, ../../assets/photos/conversation.webp 1440w" sizes="(max-width: 980px) 90vw, (max-width: 1680px) 36vw, 602px" src="../../assets/photos/conversation.webp" alt="" loading="lazy">
+    </div>
+    <div class="workshop-list">
+      <h2 id="workshops-title">Workshops</h2>
+      <article class="story" id="ai-workshop">
+        <h3><button type="button" data-open="ai-work" aria-haspopup="dialog">AI in everyday work <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></button><noscript><a href="../../en/programs/index.html#outline-ai-work" class="static-link">AI in everyday work <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></noscript></h3>
+        <p>Turn meeting notes into a draft report with AI, then check each detail against the original notes.</p>
+      </article>
+      <article class="story" id="community">
+        <h3><a href="../../en/community/index.html#workshops">Free HEPI Community workshops <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+        <p>Work through a problem in a small group and compare the approaches you each took.</p>
+      </article>
+      <a class="text-link" href="../../en/programs/index.html?for=individuals#programs">Browse training programs <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<template id="ai-work" data-program>
+  <p class="eyebrow">Workshop</p>
+  <h2>AI in everyday work</h2>
+  <p>Use AI to draft a report from meeting notes. Check each name, deadline and decision against the original notes.</p>
+  <h3>What you’ll practise</h3>
+  <ul>
+    <li>Writing clear instructions for the task at hand</li>
+    <li>Drafting a report from notes with fictional names</li>
+    <li>Checking statements against source material</li>
+  </ul>
+</template>
+<template id="training-request">
+  <div class="request" id="register">
+    <h3>Next group</h3>
+    <p>We haven’t announced a start date yet. For a date update, just enter your name and email.</p>
+    <form class="mail-form compact" method="post">
+      <label>Full name<input name="name" required autocomplete="name" maxlength="90"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email" maxlength="160"></label>
+      <label class="wide">Question (optional)<textarea name="message" rows="2" maxlength="1200"></textarea></label>
+      <button class="btn btn-navy" type="submit">Review draft <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      <small>Send the request from your email app. This does not reserve a seat.</small>
+    </form>
+    <a class="text-link" href="../../en/contact/index.html?topic=team#contact" data-topic="team">Request team training <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+</template>
+</main>
+<template id="draft">
+  <div class="draft wide" role="region" aria-label="Email draft">
+    <h3 tabindex="-1">Your draft is ready to review</h3>
+    <p>Open your email app or copy the draft. Send your message to <b>contact@hepi.ge</b>.</p>
+    <div class="draft-actions">
+      <a class="btn btn-navy open-draft" href="mailto:contact@hepi.ge">Open email app <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button class="text-link copy" type="button">Copy message</button>
+    </div>
+    <p role="status" class="copy-status"></p>
+  </div>
+</template>
+
+<template id="privacy">
+  <p class="eyebrow">HEPI</p>
+  <h2>Privacy</h2>
+  <p>This form prepares an email draft in your browser. Your details are not stored on the site. HEPI only receives a message if you send it from your email account.</p>
+  <p>When you tick off tasks in a weekly plan, the check marks stay in this browser. Untick the tasks to clear them.</p>
+  <p>Your browser remembers your animation preference. You can change it at the bottom of any page.</p>
+  <p>For questions about your information, contact us by email.</p>
+  <a class="text-link" href="mailto:contact@hepi.ge">contact@hepi.ge <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</template>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid" id="footer-nav">
+      <div class="foot-brand">
+        <a class="brand" href="../../en/index.html"><img src="../../assets/hepi.png" width="346" height="104" alt="HEPI"></a>
+        <p lang="en">Human–AI Empowerment,<br>Productivity &amp; Innovation</p>
+        <a class="foot-email" href="mailto:contact@hepi.ge">contact@hepi.ge <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <div>
+        <h3>Who we serve</h3>
+        <a href="../../en/business/index.html">Business owners</a>
+        <a href="../../en/professionals/index.html">Professionals &amp; managers</a>
+        <a href="../../en/personal-development/index.html" aria-current="page">Personal development</a>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <a href="../../en/programs/index.html">Training programs</a>
+        <a href="../../en/consulting/index.html">Consulting &amp; implementation</a>
+        <a href="../../en/index.html#platform">Management platform</a>
+        <a href="../../en/diagnostics/index.html">Business diagnostics</a>
+      </div>
+      <div>
+        <h3>HEPI</h3>
+        <a href="../../en/community/index.html">HEPI Community</a>
+        <a href="../../en/blog/index.html">Blog</a>
+        <a href="../../en/about/index.html">About us</a>
+        <a href="../../en/contact/index.html" data-contact-link>Contact</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 HEPI</span>
+      <button data-open="privacy" aria-haspopup="dialog">Privacy</button>
+      <button type="button" class="motion-toggle" hidden>Turn off animations</button>
+      <noscript><details class="plain-privacy"><summary>Privacy</summary>
+  <p>This form prepares an email draft in your browser. Your details are not stored on the site. HEPI only receives a message if you send it from your email account.</p>
+  <p>When you tick off tasks in a weekly plan, the check marks stay in this browser. Untick the tasks to clear them.</p>
+  <p>Your browser remembers your animation preference. You can change it at the bottom of any page.</p>
+  <p>For questions about your information, contact us by email.</p>
+  <a class="text-link" href="mailto:contact@hepi.ge">contact@hepi.ge <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</details></noscript>
+      <a href="#top">Back to top <svg class="icon i-south" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+    </div>
+  </div>
+</footer>
+<dialog id="panel" aria-labelledby="panel-title">
+  <div class="panel-top">
+    <a href="../../ka/personal-development/index.html" data-locale="ka" class="panel-language">KA</a>
+    <button class="circle panel-close" type="button" aria-label="Close"><svg class="icon i-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="panel-body"></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<article class="post wrap">
+  <header class="post-lead">
+    <div class="post-rubric">
+      <nav aria-label="{{სტატიის თემა|Article topic}}">
+        <a class="text-link return-link" href="%%blog%%#articles">[icon:arrow] {{ბლოგი|Blog}}</a>
+        <a href="%%blog%%?category=%%postCategory%%#articles">%%postTopic%%</a>
+      </nav>
+      <div class="post-byline"><span>HEPI</span>%%postDate%%</div>
+    </div>
+    <h1>%%postTitle%%</h1>
+  </header>
+  <div class="reading-layout">
+    <div class="post-margin">
+      <p class="post-intro">%%postIntro%%</p>
+      <div class="post-tools">
+        <nav aria-labelledby="contents-title">
+          <details class="contents" open>
+            <summary id="contents-title">{{ამ სტატიაში|In this article}} [icon:down]</summary>
+            <ol>%%sectionLinks%%</ol>
+          </details>
+        </nav>
+        <button class="text-link copy-post" data-published="%%site%%%%lang%%/blog/%%slug%%/" type="button" hidden>[icon:copy] {{ბმულის კოპირება|Copy link}}</button>
+        <div class="share-status" role="status"></div>
+      </div>
+    </div>
+    <figure class="post-cover">%%postImage%%</figure>
+    <div class="post-body">
+      %%postBody%%
+    </div>
+  </div>
+</article>
+
+<section id="next" class="read-next" aria-labelledby="read-next-title">
+  <a class="wrap" %%nextLink%%>
+    <span id="read-next-title">{{ასევე წაიკითხეთ|Read next}}</span>
+    <h2>%%nextTitle%%</h2>
+    <figure>%%nextPhoto%%</figure>
+    [icon:arrow]
+  </a>
+</section>

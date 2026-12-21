@@ -1,0 +1,210 @@
+<section class="wrap study-opening" aria-labelledby="personal-title">
+  <div class="study-copy">
+    <h1 id="personal-title">{{პიროვნული განვითარება|Personal development}}</h1>
+    <p class="intro">{{ამ კვირისთვის ერთი უნარი შეარჩიეთ. პირველ, მესამე და მეშვიდე დღეს თითო მოკლე დავალება შეასრულეთ და გეგმაში მონიშნეთ.|Pick one skill for the week. Try a short task on days one, three and seven. Tick off each one as you go.}}</p>
+    <div class="page-actions">
+      <a class="text-link" href="#plan">{{თემის არჩევა|Choose a topic}} [icon:south]</a>
+      <a class="text-link" href="#programs">{{ვორქშოფები|Workshops}}</a>
+    </div>
+  </div>
+  <div class="study-photo">
+    <img src="%%root%%assets/photos/learner.webp" width="1440" height="810" alt="" fetchpriority="high">
+  </div>
+</section>
+
+<section id="plan" class="wrap week-layout" aria-labelledby="plan-title">
+  <h2 id="plan-title">{{კვირის გეგმა|Weekly plan}}</h2>
+  <div class="plan-controls" hidden>
+    <span id="choose-topic">{{გეგმის თემა|Plan topic}}</span>
+    <div class="topic-list" role="group" aria-labelledby="choose-topic">
+      <button type="button" value="time" aria-controls="week-time">{{დროის მართვა|Time management}}</button>
+      <button type="button" value="communication" aria-controls="week-communication">{{კომუნიკაცია|Communication}}</button>
+      <button type="button" value="ai" aria-controls="week-ai">{{AI და ციფრული უნარები|AI and digital skills}}</button>
+      <button type="button" value="career" aria-controls="week-career">{{კარიერის დაგეგმვა|Career planning}}</button>
+      <button type="button" value="business" aria-controls="week-business">{{ბიზნესის საფუძვლები|Business basics}}</button>
+    </div>
+    <div class="topic-select">
+      <select aria-labelledby="choose-topic"></select>[icon:down]
+    </div>
+  </div>
+
+  <div class="week-sheet">
+    <img class="print-logo" src="%%root%%assets/hepi-navy.png" width="346" height="104" alt="HEPI">
+    <div class="weeks" aria-live="polite">
+      <article id="week-time">
+        <header class="week-heading">
+          <h3>{{25 წუთი ერთი საქმისთვის|25 minutes for one task}}</h3>
+          <output hidden></output>
+        </header>
+        <ol>
+          <li>
+            <label>
+              <span class="week-day">{{დღე|Day}} <b>1</b></span>
+              <span class="week-task">{{კალენდარში გამოყავით 25 წუთი საქმისთვის, რომელსაც ხშირად გადადებთ.|Set aside 25 minutes for a task you keep putting off. Put it on your calendar.}}</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+          <li>
+            <label>
+              <span class="week-day">{{დღე|Day}} <b>3</b></span>
+              <span class="week-task">{{გამორთეთ შეტყობინებები და იმუშავეთ 25 წუთი. ჩაინიშნეთ, რამ გაგიფანტათ ყურადღება.|Silence notifications and work for 25 minutes. Note what interrupts you.}}</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+          <li>
+            <label>
+              <span class="week-day">{{დღე|Day}} <b>7</b></span>
+              <span class="week-task">{{ამჯერად თავიდან აიცილეთ ის, რამაც ყურადღება გაგიფანტათ. იმუშავეთ 25 წუთი და შეადარეთ შედეგები.|Remove that distraction, work for another 25 minutes and compare what you got done.}}</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+        </ol>
+      </article>
+      <article id="week-communication">
+        <header class="week-heading">
+          <h3>{{თხოვნა სამ წინადადებაში|A request in three sentences}}</h3>
+          <output hidden></output>
+        </header>
+        <ol>
+          <li>
+            <label>
+              <span class="week-day">{{დღე|Day}} <b>1</b></span>
+              <span class="week-task">{{იპოვეთ წერილი, რომლის ახსნაც მოგვიანებით მოგიწიათ. მონიშნეთ ბუნდოვანი ფრაზა.|Find an email you had to explain later. Underline the part that caused confusion.}}</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+          <li>
+            <label>
+              <span class="week-day">{{დღე|Day}} <b>3</b></span>
+              <span class="week-task">{{წერილი სამ წინადადებად დაწერეთ. პირველში ახსენით, რატომ წერთ, მეორეში ჩამოაყალიბეთ თხოვნა, მესამეში კი მიუთითეთ ვადა.|Rewrite the message. Give the context, ask for what you need and set a deadline in one sentence each.}}</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+          <li>
+            <label>
+              <span class="week-day">{{დღე|Day}} <b>7</b></span>
+              <span class="week-task">{{აჩვენეთ წერილი კოლეგას. ჰკითხეთ, რა უნდა გააკეთოს და როდის. პასუხის მიხედვით დააზუსტეთ თხოვნა.|Show your message to a colleague. Ask what they need to do and by when. Clear up any confusion.}}</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+        </ol>
+      </article>
+      <article id="week-ai">
+        <header class="week-heading">
+          <h3>{{შეხვედრის შეჯამება AI-ით|Meeting notes with AI}}</h3>
+          <output hidden></output>
+        </header>
+        <ol>
+          <li>
+            <label>
+              <span class="week-day">{{დღე|Day}} <b>1</b></span>
+              <span class="week-task">{{წარმოიდგინეთ შეხვედრა და ჩამოწერეთ, ვინ რას გააკეთებს. სამი დავალებიდან ერთს ვადა არ მიუთითოთ.|Write notes for an imaginary meeting. Assign three tasks and leave one deadline out.}}</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+          <li>
+            <label>
+              <span class="week-day">{{დღე|Day}} <b>3</b></span>
+              <span class="week-task">{{სთხოვეთ AI-ს, ჩანაწერის მიხედვით ცხრილში ჩამოწეროს დავალებები, პასუხისმგებელი პირები და ვადები.|Ask AI to turn the notes into a table with columns for each task, the person responsible and the deadline.}}</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+          <li>
+            <label>
+              <span class="week-day">{{დღე|Day}} <b>7</b></span>
+              <span class="week-task">{{ცხრილი ჩანაწერს შეადარეთ. გამოტოვებული ვადა AI-მ შეავსო? თუ ასეა, სთხოვეთ, ეს უჯრა ცარიელი დატოვოს.|Compare the table with your notes. Did AI fill in the missing deadline? If so, ask it to leave that cell blank.}}</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+        </ol>
+      </article>
+      <article id="week-career">
+        <header class="week-heading">
+          <h3>{{მზადება ახალი პოზიციისთვის|Preparing for a new role}}</h3>
+          <output hidden></output>
+        </header>
+        <ol>
+          <li>
+            <label>
+              <span class="week-day">{{დღე|Day}} <b>1</b></span>
+              <span class="week-task">{{აირჩიეთ ვაკანსია და ჩამოწერეთ სამი უნარი, რომლებსაც დამსაქმებელი ითხოვს.|Pick a job opening that interests you. List three skills the employer asks for.}}</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+          <li>
+            <label>
+              <span class="week-day">{{დღე|Day}} <b>3</b></span>
+              <span class="week-task">{{თითოეულ უნარს მიუწერეთ მაგალითი თქვენი გამოცდილებიდან. რა გააკეთეთ და რა შედეგი მიიღეთ?|Pair each skill with a story from your experience. What did you do and what changed as a result?}}</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+          <li>
+            <label>
+              <span class="week-day">{{დღე|Day}} <b>7</b></span>
+              <span class="week-task">{{საუკეთესო მაგალითი რეზიუმეში შეიტანეთ. სცადეთ, ეს ამბავი მეგობარს ერთ წუთში მოუყვეთ.|Add the strongest example to your CV. Practise telling the story to a friend in under a minute.}}</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+        </ol>
+      </article>
+      <article id="week-business">
+        <header class="week-heading">
+          <h3>{{ვის სჭირდება თქვენი იდეა?|Who needs your idea?}}</h3>
+          <output hidden></output>
+        </header>
+        <ol>
+          <li>
+            <label>
+              <span class="week-day">{{დღე|Day}} <b>1</b></span>
+              <span class="week-task">{{ერთი წინადადებით აღწერეთ, ვის ეხმარებით და რა პრობლემას უგვარებთ.|Describe your customer and the problem you solve for them in one sentence.}}</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+          <li>
+            <label>
+              <span class="week-day">{{დღე|Day}} <b>3</b></span>
+              <span class="week-task">{{ჰკითხეთ ორ პოტენციურ მომხმარებელს, ბოლოს როდის შეექმნათ ეს პრობლემა და როგორ გადაჭრეს.|Ask two potential customers when they last ran into that problem and how they dealt with it.}}</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+          <li>
+            <label>
+              <span class="week-day">{{დღე|Day}} <b>7</b></span>
+              <span class="week-task">{{პასუხები თქვენს ვარაუდს შეადარეთ. შეთავაზება მომხმარებლების სიტყვებით დაწერეთ.|Compare what you heard with your initial idea. Describe your offer in your customers’ words.}}</span>
+              <input type="checkbox" autocomplete="off">
+            </label>
+          </li>
+        </ol>
+      </article>
+    </div>
+    <div class="week-tools" hidden>
+      <button type="button" class="text-link" id="copy-plan">[icon:copy]{{გეგმის კოპირება|Copy plan}}</button>
+      <button type="button" class="text-link" id="print-plan">[icon:print]{{ბეჭდვა|Print}}</button>
+      <div class="plan-status" role="status"></div>
+    </div>
+    <h3 class="week-notes">{{რა გამომივიდა და რას გავიმეორებ შემდეგ კვირას?|What worked for me and what will I try again next week?}}</h3>
+  </div>
+</section>
+
+<section id="programs" class="section workshops" aria-labelledby="workshops-title">
+  <div class="wrap study-next">
+    <div class="study-group">
+      <img src="%%root%%assets/photos/conversation.webp" width="1440" height="960" sizes="(max-width: 980px) 90vw, (max-width: 1680px) 36vw, 602px" alt="" loading="lazy">
+    </div>
+    <div class="workshop-list">
+      <h2 id="workshops-title">{{ვორქშოფები|Workshops}}</h2>
+      <article class="story" id="ai-workshop">
+        <h3><button type="button" data-open="ai-work" aria-haspopup="dialog">{{AI ყოველდღიურ სამუშაოში|AI in everyday work}} [icon:diagonal]</button></h3>
+        <p>{{ვორქშოფზე შეხვედრის ჩანაწერს AI-ის დახმარებით ანგარიშად გადააქცევთ და თითოეულ ფაქტს გადაამოწმებთ.|Turn meeting notes into a draft report with AI, then check each detail against the original notes.}}</p>
+      </article>
+      <article class="story" id="community">
+        <h3><a href="%%community%%#workshops">{{HEPI Community-ის უფასო ვორქშოფები|Free HEPI Community workshops}} [icon:diagonal]</a></h3>
+        <p>{{პატარა ჯგუფში ერთ ამოცანას განიხილავთ და ერთმანეთს გაუზიარებთ, როგორ გადაჭრიდით მას.|Work through a problem in a small group and compare the approaches you each took.}}</p>
+      </article>
+      <a class="text-link" href="%%programs%%?for=individuals#programs">{{პროგრამების კატალოგი|Browse training programs}} [icon:arrow]</a>
+    </div>
+  </div>
+</section>
+
+@@ai-work
+@@training-request

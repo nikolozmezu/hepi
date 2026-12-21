@@ -1,0 +1,47 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid" id="footer-nav">
+      <div class="foot-brand">
+        <a class="brand" [nav:home]><img src="%%root%%assets/hepi.png" width="346" height="104" alt="HEPI"></a>
+        <p lang="en">Human–AI Empowerment,<br>Productivity &amp; Innovation</p>
+        <a class="foot-email" href="mailto:contact@hepi.ge">contact@hepi.ge [icon:diagonal]</a>
+      </div>
+      <div>
+        <h3>{{ვისთვისაა HEPI|Who we serve}}</h3>
+        <a [nav:business]>{{ბიზნესისთვის|Business owners}}</a>
+        <a [nav:professionals]>{{პროფესიონალებისთვის|Professionals &amp; managers}}</a>
+        <a [nav:personal-development]>{{პიროვნული განვითარებისთვის|Personal development}}</a>
+      </div>
+      <div>
+        <h3>{{სერვისები|Services}}</h3>
+        <a [nav:programs]>{{სასწავლო პროგრამები|Training programs}}</a>
+        <a [nav:consulting]>{{კონსალტინგი და დანერგვა|Consulting &amp; implementation}}</a>
+        <a [nav:platform]>{{პლატფორმა|Management platform}}</a>
+        <a [nav:diagnostics]>{{ბიზნესის დიაგნოსტიკა|Business diagnostics}}</a>
+      </div>
+      <div>
+        <h3>HEPI</h3>
+        <a [nav:community]>HEPI Community</a>
+        <a [nav:blog]>{{ბლოგი|Blog}}</a>
+        <a [nav:about]>{{ჩვენ შესახებ|About us}}</a>
+        <a [nav:contact]>{{კონტაქტი|Contact}}</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 HEPI</span>
+      <button data-open="privacy" aria-haspopup="dialog">{{კონფიდენციალურობა|Privacy}}</button>
+      <button type="button" class="motion-toggle" hidden>{{ანიმაციების გამორთვა|Turn off animations}}</button>
+      <noscript><details class="plain-privacy"><summary>{{კონფიდენციალურობა|Privacy}}</summary>%%plainPrivacy%%</details></noscript>
+      <a href="#top">{{დასაწყისში დაბრუნება|Back to top}} [icon:south]</a>
+    </div>
+  </div>
+</footer>
+<dialog id="panel" aria-labelledby="panel-title">
+  <div class="panel-top">
+    <a href="%%otherPage%%" data-locale="{{en|ka}}" class="panel-language">{{EN|KA}}</a>
+    <button class="circle panel-close" type="button" aria-label="{{დახურვა|Close}}">[icon:close]</button>
+  </div>
+  <div class="panel-body"></div>
+</dialog>
+</body>
+</html>

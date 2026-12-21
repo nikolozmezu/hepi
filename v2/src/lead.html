@@ -1,0 +1,92 @@
+<section class="wrap opening" aria-labelledby="headline">
+  <div class="opening-copy">
+    <h1 id="headline">{{ბიზნესის ზრდა ადამიანებით იწყება.|Business growth starts with people.}}</h1>
+    <p>{{ტრენინგებსა და კონსულტაციებზე თქვენს გუნდთან ერთად ვარკვევთ, რა აფერხებს საქმეს და სად გამოგადგებათ AI.|In workshops and consulting sessions, we work with your team to spot delays and see where AI could help.}}</p>
+    <div class="page-actions">
+      <a class="btn btn-navy" href="#services">{{სერვისები|Our services}} [icon:south]</a>
+      <a class="text-link" href="#programs">{{სასწავლო პროგრამები|Training programs}} [icon:arrow]</a>
+    </div>
+  </div>
+  <div class="hero" aria-label="{{HEPI-ის მიმართულებები|Explore HEPI}}" aria-roledescription="{{სლაიდები|carousel}}" role="group">
+    <div class="slides" aria-live="off">
+      <figure class="slide is-active" data-key="growth">
+        <div class="scene"><img src="%%root%%assets/photos/cover.webp" alt="{{სამუშაო მაგიდასთან ორი ადამიანი ჩანახატებს განიხილავს.|Two people at a worktable discussing their sketches.}}" fetchpriority="high"></div>
+        <figcaption><a [nav:programs]>{{სწავლება და განვითარება|Learning and development}} [icon:diagonal]</a></figcaption>
+      </figure>
+      <figure class="slide" data-key="management" inert aria-hidden="true">
+        <div class="scene"><img src="%%root%%assets/photos/shelves.webp" alt="{{ყუთები საწყობის მაღალ თაროებზე.|Packed boxes on high warehouse shelves.}}" fetchpriority="low"></div>
+        <figcaption><a [nav:diagnostics]>{{ბიზნესის დიაგნოსტიკა|Business diagnostics}} [icon:diagonal]</a></figcaption>
+      </figure>
+      <figure class="slide" data-key="learning" inert aria-hidden="true">
+        <div class="scene"><img src="%%root%%assets/photos/practice.webp" alt="{{კოლეგები მაგიდაზე გაშლილ სამუშაო გეგმას ამოწმებენ.|Colleagues reviewing a plan spread across the table.}}" fetchpriority="low"></div>
+        <figcaption><a [nav:consulting]>{{კონსალტინგი და დანერგვა|Consulting and implementation}} [icon:diagonal]</a></figcaption>
+      </figure>
+    </div>
+    <div class="pager" hidden>
+      <button type="button" aria-label="{{წინა სლაიდი|Previous slide}}" data-step="-1">[icon:arrow]</button>
+      <span class="counter" aria-hidden="true">01</span>
+      <div class="rail" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+      <button type="button" aria-label="{{შემდეგი სლაიდი|Next slide}}" data-step="1">[icon:arrow]</button>
+      <button type="button" class="playback" aria-label="{{სლაიდების შეჩერება|Pause slides}}">[icon:pause][icon:play]</button>
+    </div>
+  </div>
+</section>
+
+@@audience
+
+<section class="wrap section services" id="services" aria-labelledby="services-heading">
+  <h2 id="services-heading">{{როგორ დაგეხმარებით|How we can help}}</h2>
+  <div class="service-layout">
+    <div class="service-visual" aria-hidden="true">
+      @@brief
+      <img src="%%root%%assets/photos/consulting.webp" alt="" data-for="consulting" loading="lazy">
+      <img src="%%root%%assets/photos/workplace.webp" alt="" data-for="platform" loading="lazy">
+      <img src="%%root%%assets/photos/diagnostics.webp" alt="" data-for="diagnostics" loading="lazy">
+    </div>
+    <div class="service-list">
+      <details id="education" class="service" open>
+        <summary><h3>{{სწავლება და განვითარება|Learning and development}}</h3>[icon:plus]</summary>
+        <div>
+          <p>{{ტრენინგზე განვიხილავთ დავალებას, რომლის გადაბარებაც გიჭირთ. ერთად დავწერთ მოკლე ინსტრუქციას და შევამოწმებთ, გასაგებია თუ არა კოლეგისთვის, რას ელით მისგან და როდის.|Bring a task you find difficult to hand over. Write a short brief with us and see if a colleague can tell what you need and when.}}</p>
+          <a class="text-link" [nav:programs]>{{პროგრამების ნახვა|Explore training programs}} [icon:arrow]</a>
+        </div>
+      </details>
+      <details id="consulting" class="service">
+        <summary><h3>{{კონსალტინგი და დანერგვა|Consulting and implementation}}</h3>[icon:plus]</summary>
+        <div>
+          <p>{{ყოველ ფასდაკლებას მენეჯერი ამტკიცებს? ერთად ვადგენთ, რა ფასდაკლების შეთავაზება შეუძლია გამყიდველს დამოუკიდებლად. ახალ წესს ჯერ ერთ ფილიალში ვცდით.|Does every discount need a manager’s approval? We help you set a discount limit for sales staff and test it in one branch.}}</p>
+          <a class="text-link" [nav:consulting]>{{საკონსულტაციო მიმართულებები|Explore consulting services}} [icon:arrow]</a>
+        </div>
+      </details>
+      <details id="platform" class="service">
+        <summary><h3>{{ბიზნესის მართვის პლატფორმა|Business management platform}} <small>{{მზადდება|In development}}</small></h3>[icon:plus]</summary>
+        <div>
+          <p>{{ვმუშაობთ პლატფორმაზე, სადაც გუნდი სამუშაოს მიმდინარეობას და ბიზნესის მონაცემებს ერთად ნახავს. პლატფორმა ჯერ ხელმისაწვდომი არ არის.|We’re developing a platform where teams can follow the progress of their work alongside business data. It isn’t available yet.}}</p>
+        </div>
+      </details>
+      <details id="diagnostics" class="service">
+        <summary><h3>{{დიაგნოსტიკა და გაუმჯობესება|Diagnostics and improvement}}</h3>[icon:plus]</summary>
+        <div>
+          <p>{{კლიენტი ფასს გეკითხებათ, მაგრამ შეკვეთას აღარ გაძლევთ. გაყიდვების ჩანაწერებს ვადარებთ იმას, რაც ზარის ან მიმოწერის დროს ხდება.|A customer asks for a price and never places an order. We compare your sales records with what happens on calls and in email exchanges.}}</p>
+          <a class="text-link" [nav:diagnostics]>{{გაყიდვების ორი არხის შედარება|Compare two sales channels}} [icon:arrow]</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="approach" class="approach" aria-labelledby="approach-title">
+  <div class="wrap case-note">
+    <div>
+      <p>[rhythm]{{მაგალითი გაყიდვებიდან|A sales example}}</p>
+      <h2 id="approach-title">{{ვინ პასუხობს კლიენტს?|Who gets back to the customer?}}</h2>
+      @@enquiry-art
+    </div>
+    <div class="case-body">
+      <p>{{„ამ თაროებს რა ფასად დამიმზადებთ?“|“How much would it cost to make these shelves?”}}</p>
+      <p>{{წერილი დილით ორმა თანამშრომელმა წაიკითხა. ორივემ იფიქრა, მეორე უპასუხებსო. კლიენტი საღამომდე პასუხს ელოდა.|Two colleagues read the email that morning. Each thought the other would reply. The customer was still waiting that evening.}}</p>
+      <p>{{გუნდთან ერთად ახალ წესს ვცდით. ვინც წერილს პირველი გახსნის, თავად პასუხობს ან საქმეს კონკრეტულ კოლეგას აბარებს. კვირის ბოლოს ვამოწმებთ, შემცირდა თუ არა ლოდინის დრო.|We try a rule with the team. Whoever opens the email first replies or hands it to a named colleague. At the end of the week, we check whether customers waited less.}}</p>
+      <a class="text-link" href="%%consulting%%?area=sales#areas">{{რა ვუპასუხოთ, თუ ფასი ჯერ არ ვიცით?|What if we don’t have a price yet?}} [icon:arrow]</a>
+    </div>
+  </div>
+</section>

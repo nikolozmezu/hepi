@@ -1,0 +1,59 @@
+/* Three printed workbooks, also used in the full catalogue. */
+.program-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.course-edition{display:flex;flex-direction:column;align-items:start}
+.course-edition:has(.program[hidden]){display:none}
+.program{display:flex;flex-direction:column;align-items:start;text-align:left;width:100%;height:100%;justify-content:start}
+.book-jacket{
+  display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;
+  position:relative;background:var(--navy);color:var(--white);overflow:hidden;isolation:isolate;
+}
+.book-jacket::after{content:"";position:absolute;inset:0 auto 0 3.3%;width:3px;
+  border-left:1px solid #070d233b;border-right:1px solid #fcfbf744;background:#070d2314}
+.program[data-format="workshop"] .book-jacket{background:var(--sky);color:var(--navy)}
+.program[data-format="masterclass"] .book-jacket{background:var(--peach);color:var(--navy)}
+.book-label{display:flex;align-items:center;justify-content:space-between;margin:5.2% 6% 2% 8%;font-weight:600;line-height:1.4;font-size:clamp(.9rem,1.04vw,1.1rem)}
+.book-label .icon{width:1.45em;height:1.45em;transition:transform .3s var(--ease)}
+.cover-print{display:block;width:100%;height:auto;aspect-ratio:400/210;transition:transform .42s var(--settle);transform-origin:center bottom}
+.program-title{font-size:clamp(1.33rem,1.9vw,2.06rem);line-height:1.36;font-weight:600;letter-spacing:-.033em;margin-top:.8em;text-wrap:balance}
+.program-summary{margin-top:.65em;color:var(--text);font-size:clamp(.96rem,1.14vw,1.14rem);line-height:1.65;text-wrap:pretty}
+.sample{margin-top:1rem;font-size:.95rem}
+.programs .sample{display:none}
+@media(hover:hover){
+  .program:hover .cover-print{transform:translateY(5%)}
+  .program:hover .book-label .icon{transform:translate(2px,-3px)}
+  .program:hover .program-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.23em}
+}
+@media(max-width:960px){
+  .program-title{font-size:1.23rem}
+  .program-summary{font-size:.95rem}
+  .sample{font-size:.88rem}
+}
+@media(max-width:740px){
+  .program-list{grid-template-columns:minmax(0,1fr);gap:2rem}
+  .program{display:grid;grid-template-columns:minmax(116px,34%) minmax(0,1fr);gap:.5em 5%;align-items:start;height:auto}
+  .book-jacket{grid-row:1/3;width:100%;min-height:100%;align-self:start;aspect-ratio:.95}
+  .book-label{margin:11% 6% 4% 10%;font-size:clamp(.76rem,2.9vw,.9rem)}
+  .book-label .icon{display:none}
+  .cover-print{height:auto;max-width:none;width:117%;margin-left:-7%}
+  .program-title{margin:0;font-size:clamp(1.1rem,3.65vw,1.45rem)}
+  .program-title::after{content:"";display:inline-block;vertical-align:baseline;width:.55em;height:.55em;margin-left:.5em;
+    background:linear-gradient(135deg,transparent 43%,currentColor 44% 56%,transparent 57%);border-top:1.4px solid;border-right:1.4px solid}
+  .program-summary{margin:0;font-size:.9rem;line-height:1.55}
+  .sample{margin:.25rem 0 0 39%;font-size:.88rem}
+  .course-edition:not(:first-child){border-block-start:1px solid var(--line);padding-top:1.5rem}
+}
+@media(max-width:460px){
+  .program{grid-template-columns:31% minmax(0,1fr)}
+  .book-label{margin-left:8%;font-size:.75rem}
+  .book-jacket{aspect-ratio:.76;min-height:auto}
+  .program-summary{font-size:.88rem;line-height:1.58}
+  .program-list{gap:1.45rem}
+  .sample{margin-left:36%}
+}
+@media(max-width:350px){
+  .program{grid-template-columns:minmax(0,1fr);gap:.85rem}
+  .book-jacket{grid-row:auto;aspect-ratio:1.48}
+  .book-label{font-size:.88rem;margin-top:6%}
+  .cover-print{width:97%;margin:0 auto}
+  .sample{margin-left:0}
+}

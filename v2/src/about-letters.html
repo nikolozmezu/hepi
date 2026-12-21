@@ -1,0 +1,52 @@
+<section id="about" class="about-letters section" aria-labelledby="letters-heading">
+  <div id="about-letters" class="wrap letters-layout">
+    <div class="letters-copy">
+      <h2 id="letters-heading">{{რას ნიშნავს HEPI?|What does HEPI stand for?}}</h2>
+      <p>{{ვინ ამოწმებს AI-ის მომზადებულ ანგარიშს? რა შეუძლია თანამშრომელს მენეჯერის თანხმობის გარეშე? ჩვენი სახელის თითოეულ ნაწილს სამუშაო მაგალითით ავხსნით.|Who checks the report that AI drafts? What can a team member do without their manager’s approval? Each part of our name comes with an example from work.}}</p>
+      <a class="text-link" [nav:about]>{{ჩვენ შესახებ|About us}} [icon:arrow]</a>
+    </div>
+    <div class="letters-row" role="group" aria-labelledby="letters-heading" lang="en">
+      <button type="button" data-open="human-ai" aria-haspopup="dialog"><span>Human–AI</span>[icon:diagonal]</button>
+      <button type="button" data-open="empowerment" aria-haspopup="dialog"><span>Empowerment</span>[icon:diagonal]</button>
+      <button type="button" data-open="productivity" aria-haspopup="dialog"><span>Productivity</span>[icon:diagonal]</button>
+      <button type="button" data-open="innovation" aria-haspopup="dialog"><span>Innovation</span>[icon:diagonal]</button>
+    </div>
+  </div>
+</section>
+
+<template id="human-ai">
+  <div class="panel-image"><img src="%%root%%assets/photos/ai-meeting-notes.webp" sizes="(max-width: 680px) 100vw, 672px" alt=""></div>
+  <p class="eyebrow" lang="en">Human–AI</p>
+  <h2>{{ადამიანი და AI|People and AI}}</h2>
+  <p>{{შეხვედრის ჩანაწერებიდან AI-ს შეუძლია ანგარიშის მონახაზი მოამზადოს. გუნდის წევრი ამოწმებს, სწორადაა თუ არა ასახული გადაწყვეტილებები, ვადები და პასუხისმგებლობები.|AI can turn meeting notes into a draft report. A team member checks that it captures the decisions, deadlines and who agreed to do what.}}</p>
+  <div class="panel-links">
+    <button type="button" class="text-link" data-open="ai-work">{{ვორქშოფი „AI ყოველდღიურ სამუშაოში“|AI in everyday work workshop}} [icon:arrow]</button>
+  </div>
+</template>
+<template id="empowerment">
+  <div class="panel-image"><img src="%%root%%assets/photos/people.webp" sizes="(max-width: 680px) 100vw, 672px" alt=""></div>
+  <p class="eyebrow" lang="en">Empowerment</p>
+  <h2>{{დამოუკიდებლად მუშაობა|Making decisions independently}}</h2>
+  <p>{{ნინო მაღაზიის ვიტრინას აწყობს. მან თავად იცის, რომელი ნივთები გამოფინოს და როგორ გაანაწილოს. ფასის შეცვლას კი მენეჯერთან ათანხმებს.|Nino is arranging the shop window. She can choose which products to display and how to group them. A price change needs her manager’s approval.}}</p>
+  <div class="panel-links">
+    <button type="button" class="text-link" data-open="leadership">{{ტრენინგი „გუნდის მართვა და დელეგირება“|Team leadership and delegation training}} [icon:arrow]</button>
+  </div>
+</template>
+<template id="productivity">
+  <div class="panel-image"><img src="%%root%%assets/photos/fulfilment.webp" sizes="(max-width: 680px) 100vw, 672px" alt=""></div>
+  <p class="eyebrow" lang="en">Productivity</p>
+  <h2>{{სად იკარგება გუნდის დრო?|Where does your team lose time?}}</h2>
+  <p>{{თუ კვირის ბოლოს ორი თანამშრომელი ერთსა და იმავე მონაცემებს სხვადასხვა ცხრილში წერს, ვარკვევთ, ვის რისთვის სჭირდება ეს ინფორმაცია და შეიძლება თუ არა ერთი ცხრილის გამოყენება.|If two colleagues enter the same figures into separate spreadsheets each week, we find out who needs the data and whether one shared sheet would work.}}</p>
+  <div class="panel-links">
+    <a [nav:diagnostics]>{{ბიზნესის დიაგნოსტიკა|Business diagnostics}} [icon:arrow]</a>
+  </div>
+</template>
+<template id="innovation">
+  <div class="panel-image"><img src="%%root%%assets/photos/sales-enquiries.webp" sizes="(max-width: 680px) 100vw, 672px" alt=""></div>
+  <p class="eyebrow" lang="en">Innovation</p>
+  <h2>{{ახალი იდეის გამოცდა|Testing a new idea}}</h2>
+  <p>{{საკონდიტროს მუდმივი კლიენტები ყოველ კვირას ერთსა და იმავე შეკვეთას იმეორებენ. ხუთ მათგანს ვთავაზობთ, წინა შეკვეთაში მხოლოდ რაოდენობა შეცვალონ. ორი კვირის შემდეგ ვეკითხებით, ურჩევნიათ თუ არა ასე შეკვეთა.|Several cafés order the same pastries from a bakery every week. We invite five of them to reorder by changing just the quantities on their last order. After two weeks we ask which way they prefer.}}</p>
+  <div class="panel-links">
+    <a [nav:consulting]>{{კონსალტინგი და დანერგვა|Consulting and implementation}} [icon:arrow]</a>
+  </div>
+</template>

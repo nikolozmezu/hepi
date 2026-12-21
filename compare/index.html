@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#070d23">
+  <meta name="referrer" content="no-referrer">
+  <title>HEPI · დიზაინის შედარება</title>
+  <link rel="icon" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="compare.css">
+</head>
+<body>
+  <header>
+    <h1>
+      <img alt="HEPI" src="../assets/hepi.png" width="346" height="104">
+      <span id="heading">დიზაინის შედარება</span>
+    </h1>
+    <nav id="versions" aria-label="ვერსიის არჩევა" hidden>
+      <a href="../ka/index.html" data-version="1">V1</a>
+      <a href="../v2/ka/index.html" data-version="2">V2</a>
+    </nav>
+    <div class="actions" hidden>
+      <a id="download" href="HEPI-v2.zip" download>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>
+        </svg>
+        <span>ჩამოტვირთვა</span>
+        <strong>ZIP</strong>
+      </a>
+      <a id="direct" href="../v2/ka/index.html" target="_blank" rel="noopener noreferrer">
+        <span>გახსნა</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 5H5v14h14v-4M13 4h7v7M20 4 10 14"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+  <main>
+    <div id="fallback">
+      <p>გახსენით საიტის ორივე ვერსია ცალ-ცალკე.</p>
+      <div>
+        <a href="../ka/index.html" target="_blank" rel="noopener">V1 · საიტის გახსნა ↗</a>
+        <a href="HEPI-v1.zip" download>V1 · ZIP ↓</a>
+      </div>
+      <div>
+        <a href="../v2/ka/index.html" target="_blank" rel="noopener">V2 · საიტის გახსნა ↗</a>
+        <a href="HEPI-v2.zip" download>V2 · ZIP ↓</a>
+      </div>
+    </div>
+    <iframe id="site" title="HEPI V2" referrerpolicy="no-referrer" hidden></iframe>
+  </main>
+  <script src="compare.js"></script>
+</body>
+</html>

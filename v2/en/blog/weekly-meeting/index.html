@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    // Local files load fonts through CSS. A crossorigin preload needs HTTP.
+    if (location.protocol !== 'file:') {
+      const fonts = ['Manrope'];
+      if (document.documentElement.lang === 'ka') fonts.push('NotoSansGeorgian');
+      for (const name of fonts) {
+        const preload = document.createElement('link');
+        preload.rel = 'preload';
+        preload.as = 'font';
+        preload.type = 'font/woff2';
+        preload.crossOrigin = 'anonymous';
+        preload.href = '../../../assets/fonts/' + name + '-Variable.woff2';
+        document.head.append(preload);
+      }
+    }
+    // The visitor can change this site-specific choice from the footer.
+    let effects = 'on';
+    try { if (localStorage.getItem('hepi:motion') === 'off') effects = 'off'; } catch {}
+    document.documentElement.dataset.motion = effects;
+    // A comparison frame swaps two independent sites. Only a standalone
+    // document has a matching masthead on both sides of the transition.
+    if (window === window.top && location.protocol !== 'file:') {
+      const navigation = document.createElement('style');
+      navigation.textContent = '@view-transition { navigation: auto }';
+      navigation.media = effects === 'on' ? 'screen' : 'not all';
+      document.head.append(navigation);
+      addEventListener('hepi:motion', () => {
+        navigation.media = document.documentElement.dataset.motion === 'on' ? 'screen' : 'not all';
+      });
+      for (const name of ['pageswap', 'pagereveal']) {
+        addEventListener(name, event => {
+          if (event.viewTransition) event.viewTransition.ready.catch(() => {});
+        });
+      }
+    }
+  </script>
+  <title>When does your team need a meeting? — HEPI</title>
+  <meta name="description" content="Both orders have to arrive on Friday. Before you call the team into a meeting, make two phone calls.">
+  <meta name="author" content="HEPI">
+  <meta name="theme-color" content="#fcfbf7">
+  <link rel="icon" href="../../../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../../assets/favicon-180.png">
+  <link rel="stylesheet" href="../../../styles.css">
+  <link rel="stylesheet" href="../../../blog.css">
+  <link rel="stylesheet" href="../../../motion.css">
+  <noscript><link rel="stylesheet" href="../../../static.css"></noscript>
+  <script src="../../../script.js" defer></script>
+  <script src="../../../motion.js" defer></script>
+  <link rel="canonical" href="https://nikolozmezu.github.io/hepi/v2/en/blog/weekly-meeting/">
+  <link rel="alternate" hreflang="ka" href="https://nikolozmezu.github.io/hepi/v2/ka/blog/weekly-meeting/">
+  <link rel="alternate" hreflang="en" href="https://nikolozmezu.github.io/hepi/v2/en/blog/weekly-meeting/">
+  <link rel="alternate" hreflang="x-default" href="https://nikolozmezu.github.io/hepi/v2/ka/blog/weekly-meeting/">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="HEPI">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="ka_GE">
+  <meta property="og:url" content="https://nikolozmezu.github.io/hepi/v2/en/blog/weekly-meeting/">
+  <meta property="og:title" content="When does your team need a meeting? — HEPI">
+  <meta property="og:description" content="Both orders have to arrive on Friday. Before you call the team into a meeting, make two phone calls.">
+  <meta property="og:image" content="https://nikolozmezu.github.io/hepi/v2/assets/photos/weekly-meeting.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="2160">
+  <meta property="og:image:alt" content="A delivery van loaded with parcels">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="When does your team need a meeting? — HEPI">
+  <meta name="twitter:description" content="Both orders have to arrive on Friday. Before you call the team into a meeting, make two phone calls.">
+  <meta name="twitter:image" content="https://nikolozmezu.github.io/hepi/v2/assets/photos/weekly-meeting.webp">
+  <meta name="twitter:image:alt" content="A delivery van loaded with parcels">
+  <meta property="article:published_time" content="2026-12-18">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Two deliveries, one van","description":"Both orders have to arrive on Friday. Before you call the team into a meeting, make two phone calls.","url":"https://nikolozmezu.github.io/hepi/v2/en/blog/weekly-meeting/","inLanguage":"en","mainEntityOfPage":"https://nikolozmezu.github.io/hepi/v2/en/blog/weekly-meeting/","image":"https://nikolozmezu.github.io/hepi/v2/assets/photos/weekly-meeting.webp","datePublished":"2026-12-18","author":{"@type":"Organization","@id":"https://nikolozmezu.github.io/hepi/v2/#organization","name":"HEPI","url":"https://nikolozmezu.github.io/hepi/v2/","logo":"https://nikolozmezu.github.io/hepi/v2/assets/favicon-180.png"},"publisher":{"@id":"https://nikolozmezu.github.io/hepi/v2/#organization"}}</script>
+</head>
+<body id="top" class="route-blog">
+<a class="skip" href="#main">Skip to content</a>
+<button class="skip motion-toggle" type="button" hidden>Turn off animations</button>
+<header class="header" id="header">
+  <div class="wrap header-inner">
+    <div class="brand-slot">
+      <a class="brand" href="../../../en/index.html" aria-label="HEPI, Home" aria-describedby="brand-meaning">
+        <img src="../../../assets/hepi-navy.png" width="346" height="104" alt="HEPI">
+        <span class="brand-meaning" id="brand-meaning" lang="en">
+          <span><b>H</b>uman–AI <b>E</b>mpowerment,</span>
+          <span><b>P</b>roductivity &amp; <b>I</b>nnovation</span>
+        </span>
+      </a>
+    </div>
+    <nav id="nav" aria-label="Main navigation">
+      <a class="mobile-link" href="../../../en/index.html">Home</a>
+      <details class="dropdown">
+        <summary>Who we serve <svg class="icon i-down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="drop-list">
+          <a href="../../../en/business/index.html">Business owners</a>
+          <a href="../../../en/professionals/index.html">Professionals &amp; managers</a>
+          <a href="../../../en/personal-development/index.html">Personal development</a>
+        </div>
+      </details>
+      <details class="dropdown">
+        <summary>Services <svg class="icon i-down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="drop-list">
+          <a href="../../../en/programs/index.html">Training programs</a>
+          <a href="../../../en/consulting/index.html">Consulting &amp; implementation</a>
+          <a href="../../../en/index.html#platform">Business management platform <small>In development</small></a>
+          <a href="../../../en/diagnostics/index.html">Diagnostics &amp; improvement</a>
+        </div>
+      </details>
+      <a href="../../../en/community/index.html" data-community-link>HEPI Community</a>
+      <a href="../../../en/blog/index.html" aria-current="page">Blog</a>
+      <a href="../../../en/about/index.html">About us</a>
+      <a class="mobile-link" href="../../../en/contact/index.html" data-contact-link>Contact <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+    <div class="header-end">
+      <div class="language" role="group" aria-label="Language">
+        <a href="../../../ka/blog/weekly-meeting/index.html" data-locale="ka" hreflang="ka" lang="ka" aria-label="ქართული">KA</a>
+        <span aria-hidden="true">/</span>
+        <a href="../../../en/blog/weekly-meeting/index.html" data-locale="en" aria-current="page" hreflang="en" lang="en" aria-label="English">EN</a>
+      </div>
+      <a class="header-contact" href="../../../en/contact/index.html" data-contact-link>Contact <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button type="button" class="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg class="icon i-menu" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20M2 16h20"/></svg><svg class="icon i-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      <noscript><a class="static-menu" href="#footer-nav" aria-label="Menu"><svg class="icon i-menu" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20M2 16h20"/></svg></a></noscript>
+    </div>
+  </div>
+</header>
+<main id="main">
+<article class="post wrap">
+  <header class="post-lead">
+    <div class="post-rubric">
+      <nav aria-label="Article topic">
+        <a class="text-link return-link" href="../../../en/blog/index.html#articles"><svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> Blog</a>
+        <a href="../../../en/blog/index.html?category=management#articles">Business management</a>
+      </nav>
+      <div class="post-byline"><span>HEPI</span><time datetime="2026-12-18">18 December 2026</time></div>
+    </div>
+    <h1>Two deliveries, one van</h1>
+  </header>
+  <div class="reading-layout">
+    <div class="post-margin">
+      <p class="post-intro">Both orders have to arrive on Friday. Before you call the team into a meeting, make two phone calls.</p>
+      <div class="post-tools">
+        <nav aria-labelledby="contents-title">
+          <details class="contents" open>
+            <summary id="contents-title">In this article <svg class="icon i-down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ol><li><a href="#part-1">What do we need to decide?</a></li>
+<li><a href="#part-2">Two calls before the meeting</a></li>
+<li><a href="#part-3">When both customers need a morning delivery</a></li></ol>
+          </details>
+        </nav>
+        <button class="text-link copy-post" data-published="https://nikolozmezu.github.io/hepi/v2/en/blog/weekly-meeting/" type="button" hidden><svg class="icon i-copy" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg> Copy link</button>
+        <div class="share-status" role="status"></div>
+      </div>
+    </div>
+    <figure class="post-cover"><img width="1440" height="2160" srcset="../../../assets/photos/weekly-meeting-640.webp 640w, ../../../assets/photos/weekly-meeting.webp 1440w" sizes="(max-width: 740px) 94vw, (max-width: 1600px) 52vw, 780px" src="../../../assets/photos/weekly-meeting.webp" alt="" fetchpriority="high"></figure>
+    <div class="post-body">
+      <p>Monday’s meeting is nearly over. Everyone has given an update on last week. At the door, someone remembers Friday’s two deliveries. Both need the company van. Out come the calendars to find a time for another meeting.</p>
+
+<h2 id="part-1">What do we need to decide?</h2>
+<p>Try writing the question you need answered in the calendar invitation.</p>
+<blockquote>“Can we make both deliveries in the van on Friday, or do we need a courier for one of them?”</blockquote>
+<p>Nobody in the room can answer that yet. We don’t know what time either customer expects the delivery.</p>
+
+<h2 id="part-2">Two calls before the meeting</h2>
+<p>Ask sales to call both customers for their delivery windows. Check when the warehouse can have each order ready. Put the answers in the schedule the driver already uses.</p>
+<p>If one customer can take a morning delivery and the other an evening one, check with the driver that both routes fit. That might be the end of the discussion.</p>
+
+<h2 id="part-3">When both customers need a morning delivery</h2>
+<p>Now there’s a choice to make. Bring together the people who know the size of each order, have a courier quote and can approve the extra expense.</p>
+<p>Look at the driver’s schedule one last time before you leave. Does it show which address to go to? Does the other order say who will book a courier and when they’ll confirm the time with the customer? On Friday, you’ll have something to check against.</p>
+
+<div class="post-links">
+  <a class="text-link" href="../../../en/consulting/index.html?area=management#areas">How we help teams share responsibility <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</div>
+    </div>
+  </div>
+</article>
+
+<section id="next" class="read-next" aria-labelledby="read-next-title">
+  <a class="wrap" href="../../../en/blog/delivery-costs/index.html">
+    <span id="read-next-title">Read next</span>
+    <h2>Where did the extra 220 GEL go?</h2>
+    <figure><img width="1440" height="961" srcset="../../../assets/photos/delivery-costs-640.webp 640w, ../../../assets/photos/delivery-costs.webp 1440w" sizes="(max-width: 740px) 94vw, (max-width: 1600px) 52vw, 780px" src="../../../assets/photos/delivery-costs.webp" alt="" loading="lazy"></figure>
+    <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+  </a>
+</section>
+</main>
+<template id="draft">
+  <div class="draft wide" role="region" aria-label="Email draft">
+    <h3 tabindex="-1">Your draft is ready to review</h3>
+    <p>Open your email app or copy the draft. Send your message to <b>contact@hepi.ge</b>.</p>
+    <div class="draft-actions">
+      <a class="btn btn-navy open-draft" href="mailto:contact@hepi.ge">Open email app <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button class="text-link copy" type="button">Copy message</button>
+    </div>
+    <p role="status" class="copy-status"></p>
+  </div>
+</template>
+
+<template id="privacy">
+  <p class="eyebrow">HEPI</p>
+  <h2>Privacy</h2>
+  <p>This form prepares an email draft in your browser. Your details are not stored on the site. HEPI only receives a message if you send it from your email account.</p>
+  <p>When you tick off tasks in a weekly plan, the check marks stay in this browser. Untick the tasks to clear them.</p>
+  <p>Your browser remembers your animation preference. You can change it at the bottom of any page.</p>
+  <p>For questions about your information, contact us by email.</p>
+  <a class="text-link" href="mailto:contact@hepi.ge">contact@hepi.ge <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</template>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid" id="footer-nav">
+      <div class="foot-brand">
+        <a class="brand" href="../../../en/index.html"><img src="../../../assets/hepi.png" width="346" height="104" alt="HEPI"></a>
+        <p lang="en">Human–AI Empowerment,<br>Productivity &amp; Innovation</p>
+        <a class="foot-email" href="mailto:contact@hepi.ge">contact@hepi.ge <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <div>
+        <h3>Who we serve</h3>
+        <a href="../../../en/business/index.html">Business owners</a>
+        <a href="../../../en/professionals/index.html">Professionals &amp; managers</a>
+        <a href="../../../en/personal-development/index.html">Personal development</a>
+      </div>
+      <div>
+        <h3>Services</h3>
+        <a href="../../../en/programs/index.html">Training programs</a>
+        <a href="../../../en/consulting/index.html">Consulting &amp; implementation</a>
+        <a href="../../../en/index.html#platform">Management platform</a>
+        <a href="../../../en/diagnostics/index.html">Business diagnostics</a>
+      </div>
+      <div>
+        <h3>HEPI</h3>
+        <a href="../../../en/community/index.html">HEPI Community</a>
+        <a href="../../../en/blog/index.html" aria-current="page">Blog</a>
+        <a href="../../../en/about/index.html">About us</a>
+        <a href="../../../en/contact/index.html" data-contact-link>Contact</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 HEPI</span>
+      <button data-open="privacy" aria-haspopup="dialog">Privacy</button>
+      <button type="button" class="motion-toggle" hidden>Turn off animations</button>
+      <noscript><details class="plain-privacy"><summary>Privacy</summary>
+  <p>This form prepares an email draft in your browser. Your details are not stored on the site. HEPI only receives a message if you send it from your email account.</p>
+  <p>When you tick off tasks in a weekly plan, the check marks stay in this browser. Untick the tasks to clear them.</p>
+  <p>Your browser remembers your animation preference. You can change it at the bottom of any page.</p>
+  <p>For questions about your information, contact us by email.</p>
+  <a class="text-link" href="mailto:contact@hepi.ge">contact@hepi.ge <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</details></noscript>
+      <a href="#top">Back to top <svg class="icon i-south" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+    </div>
+  </div>
+</footer>
+<dialog id="panel" aria-labelledby="panel-title">
+  <div class="panel-top">
+    <a href="../../../ka/blog/weekly-meeting/index.html" data-locale="ka" class="panel-language">KA</a>
+    <button class="circle panel-close" type="button" aria-label="Close"><svg class="icon i-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="panel-body"></div>
+</dialog>
+</body>
+</html>

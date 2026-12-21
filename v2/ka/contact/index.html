@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>
+    // Local files load fonts through CSS. A crossorigin preload needs HTTP.
+    if (location.protocol !== 'file:') {
+      const fonts = ['Manrope'];
+      if (document.documentElement.lang === 'ka') fonts.push('NotoSansGeorgian');
+      for (const name of fonts) {
+        const preload = document.createElement('link');
+        preload.rel = 'preload';
+        preload.as = 'font';
+        preload.type = 'font/woff2';
+        preload.crossOrigin = 'anonymous';
+        preload.href = '../../assets/fonts/' + name + '-Variable.woff2';
+        document.head.append(preload);
+      }
+    }
+    // The visitor can change this site-specific choice from the footer.
+    let effects = 'on';
+    try { if (localStorage.getItem('hepi:motion') === 'off') effects = 'off'; } catch {}
+    document.documentElement.dataset.motion = effects;
+    // A comparison frame swaps two independent sites. Only a standalone
+    // document has a matching masthead on both sides of the transition.
+    if (window === window.top && location.protocol !== 'file:') {
+      const navigation = document.createElement('style');
+      navigation.textContent = '@view-transition { navigation: auto }';
+      navigation.media = effects === 'on' ? 'screen' : 'not all';
+      document.head.append(navigation);
+      addEventListener('hepi:motion', () => {
+        navigation.media = document.documentElement.dataset.motion === 'on' ? 'screen' : 'not all';
+      });
+      for (const name of ['pageswap', 'pagereveal']) {
+        addEventListener(name, event => {
+          if (event.viewTransition) event.viewTransition.ready.catch(() => {});
+        });
+      }
+    }
+  </script>
+  <title>კონტაქტი — HEPI</title>
+  <meta name="description" content="მოგვწერეთ მისამართზე contact@hepi.ge ან მოამზადეთ წერილი სასწავლო პროგრამებზე, კონსალტინგზე, დიაგნოსტიკასა თუ HEPI Community-ის შეხვედრებზე.">
+  <meta name="theme-color" content="#fcfbf7">
+  <link rel="icon" href="../../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../../assets/favicon-180.png">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../contact.css">
+  <link rel="stylesheet" href="../../motion.css">
+  <noscript><link rel="stylesheet" href="../../static.css"></noscript>
+  <script src="../../script.js" defer></script>
+  <script src="../../motion.js" defer></script>
+  <link rel="canonical" href="https://nikolozmezu.github.io/hepi/v2/ka/contact/">
+  <link rel="alternate" hreflang="ka" href="https://nikolozmezu.github.io/hepi/v2/ka/contact/">
+  <link rel="alternate" hreflang="en" href="https://nikolozmezu.github.io/hepi/v2/en/contact/">
+  <link rel="alternate" hreflang="x-default" href="https://nikolozmezu.github.io/hepi/v2/ka/contact/">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HEPI">
+  <meta property="og:locale" content="ka_GE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:url" content="https://nikolozmezu.github.io/hepi/v2/ka/contact/">
+  <meta property="og:title" content="კონტაქტი — HEPI">
+  <meta property="og:description" content="მოგვწერეთ მისამართზე contact@hepi.ge ან მოამზადეთ წერილი სასწავლო პროგრამებზე, კონსალტინგზე, დიაგნოსტიკასა თუ HEPI Community-ის შეხვედრებზე.">
+  <meta property="og:image" content="https://nikolozmezu.github.io/hepi/v2/assets/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HEPI-ის ლოგო და ორი ადამიანი სამუშაო მაგიდასთან">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="კონტაქტი — HEPI">
+  <meta name="twitter:description" content="მოგვწერეთ მისამართზე contact@hepi.ge ან მოამზადეთ წერილი სასწავლო პროგრამებზე, კონსალტინგზე, დიაგნოსტიკასა თუ HEPI Community-ის შეხვედრებზე.">
+  <meta name="twitter:image" content="https://nikolozmezu.github.io/hepi/v2/assets/share.jpg">
+  <meta name="twitter:image:alt" content="HEPI-ის ლოგო და ორი ადამიანი სამუშაო მაგიდასთან">
+</head>
+<body id="top" class="route-contact">
+<a class="skip" href="#main">შინაარსზე გადასვლა</a>
+<button class="skip motion-toggle" type="button" hidden>ანიმაციების გამორთვა</button>
+<header class="header" id="header">
+  <div class="wrap header-inner">
+    <div class="brand-slot">
+      <a class="brand" href="../../ka/index.html" aria-label="HEPI, მთავარი" aria-describedby="brand-meaning">
+        <img src="../../assets/hepi-navy.png" width="346" height="104" alt="HEPI">
+        <span class="brand-meaning" id="brand-meaning" lang="en">
+          <span><b>H</b>uman–AI <b>E</b>mpowerment,</span>
+          <span><b>P</b>roductivity &amp; <b>I</b>nnovation</span>
+        </span>
+      </a>
+    </div>
+    <nav id="nav" aria-label="მთავარი მენიუ">
+      <a class="mobile-link" href="../../ka/index.html">მთავარი</a>
+      <details class="dropdown">
+        <summary>ვისთვისაა HEPI <svg class="icon i-down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="drop-list">
+          <a href="../../ka/business/index.html">ბიზნესისთვის</a>
+          <a href="../../ka/professionals/index.html">პროფესიონალებისთვის</a>
+          <a href="../../ka/personal-development/index.html">პიროვნული განვითარებისთვის</a>
+        </div>
+      </details>
+      <details class="dropdown">
+        <summary>სერვისები <svg class="icon i-down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="drop-list">
+          <a href="../../ka/programs/index.html">სასწავლო პროგრამები</a>
+          <a href="../../ka/consulting/index.html">კონსალტინგი და დანერგვა</a>
+          <a href="../../ka/index.html#platform">ბიზნესის მართვის პლატფორმა <small>მზადდება</small></a>
+          <a href="../../ka/diagnostics/index.html">დიაგნოსტიკა და გაუმჯობესება</a>
+        </div>
+      </details>
+      <a href="../../ka/community/index.html" data-community-link>HEPI Community</a>
+      <a href="../../ka/blog/index.html">ბლოგი</a>
+      <a href="../../ka/about/index.html">ჩვენ შესახებ</a>
+      <a class="mobile-link" href="#contact" aria-current="page">კონტაქტი <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </nav>
+    <div class="header-end">
+      <div class="language" role="group" aria-label="ენა">
+        <a href="../../ka/contact/index.html" data-locale="ka" aria-current="page" hreflang="ka" lang="ka" aria-label="ქართული">KA</a>
+        <span aria-hidden="true">/</span>
+        <a href="../../en/contact/index.html" data-locale="en" hreflang="en" lang="en" aria-label="English">EN</a>
+      </div>
+      <a class="header-contact" href="#contact" aria-current="page">კონტაქტი <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button type="button" class="burger" aria-controls="nav" aria-expanded="false" aria-label="მენიუ"><svg class="icon i-menu" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20M2 16h20"/></svg><svg class="icon i-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+      <noscript><a class="static-menu" href="#footer-nav" aria-label="მენიუ"><svg class="icon i-menu" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h20M2 16h20"/></svg></a></noscript>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section id="contact" class="contact-desk" aria-labelledby="contact-title">
+  <div class="wrap correspondence">
+    <div class="contact-address">
+      <div class="address-book">
+        <h1 id="contact-title">მოგვწერეთ</h1>
+        <p class="intro">გამოგვიგზავნეთ შეკითხვა პირდაპირ ელფოსტით ან აქვე მოამზადეთ წერილი.</p>
+        <div class="direct-mail">
+          <a href="mailto:contact@hepi.ge">contact@hepi.ge</a>
+          <button type="button" class="copy-address" hidden aria-label="ელფოსტის მისამართის კოპირება" title="ელფოსტის მისამართის კოპირება"><svg class="icon i-copy" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><svg class="icon i-check" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+        </div>
+        <div class="address-status" role="status"></div>
+      </div>
+      <svg class="envelope" viewBox="0 0 540 270" fill="none" aria-hidden="true">
+        <path d="M0 120 218 14q23-11 45 1l277 155v100H0Z" fill="var(--navy)"/>
+        <path d="m62 65 390-50 29 223-390 51Z" fill="var(--white)"/>
+        <g transform="rotate(-7.3 105 100)" fill="var(--navy)">
+          <path d="M105 91h8v36h-8zm20 0h8v36h-8zm20 0h8v36h-8zm20 0h8v36h-8Z"/>
+          <path d="M232 99h170m-170 18h110" stroke="currentColor" stroke-width="3"/>
+        </g>
+        <path d="M0 120 540 270H0Z" fill="var(--peach)"/>
+        <path d="M540 110 22 270h518Z" fill="var(--peach)"/>
+        <path d="m22 270 518-160M0 120l271 75" stroke="var(--navy)" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="letter-sheet">
+      <h2 id="write-title">წერილის მონახაზი</h2>
+      <noscript><p>მონახაზის შესაქმნელად ჩართეთ JavaScript ან მოგვწერეთ მისამართზე <a href="mailto:contact@hepi.ge">contact@hepi.ge</a>.</p></noscript>
+      <form class="mail-form" method="post" id="contact-form" aria-labelledby="write-title" hidden>
+        <div class="section-intro wide" hidden>
+          <h3 id="subject-title">თემა</h3>
+          <div class="topic-list" role="group" aria-labelledby="subject-title">
+            <button type="button" value="general" aria-controls="contact-form"><svg class="icon i-chat" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 3V6a2 2 0 0 1 2-2ZM8 9h8M8 13h5"/></svg>ზოგადი შეკითხვა<svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          <button type="button" value="training" aria-controls="contact-form"><svg class="icon i-book" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg>სასწავლო პროგრამები<svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          <button type="button" value="team" aria-controls="contact-form"><svg class="icon i-people" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v2M16 4a3.5 3.5 0 0 1 0 7m2 3q4 1 4 6"/></svg>ტრენინგი გუნდისთვის<svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          <button type="button" value="consulting" aria-controls="contact-form"><svg class="icon i-briefcase" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 11q9 5 18 0M12 13v2"/></svg>კონსალტინგი და დანერგვა<svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          <button type="button" value="diagnostics" aria-controls="contact-form"><svg class="icon i-chart" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16V9m6 7V4m6 12v-5"/></svg>ბიზნესის დიაგნოსტიკა<svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          <button type="button" value="community" aria-controls="contact-form"><svg class="icon i-globe" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></svg>HEPI Community<svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <label class="wide subject-field">თემა
+          <select name="topic">
+          <option value="general">ზოგადი შეკითხვა</option>
+          <option value="training">სასწავლო პროგრამები</option>
+          <option value="team">ტრენინგი გუნდისთვის</option>
+          <option value="consulting">კონსალტინგი და დანერგვა</option>
+          <option value="diagnostics">ბიზნესის დიაგნოსტიკა</option>
+          <option value="community">HEPI Community</option>
+          </select>
+        </label>
+        <label class="wide" hidden>პროგრამა
+          <select name="program" disabled>
+            <option value="">ჯერ არ ამირჩევია</option>
+            <option value="leadership">გუნდის მართვა და დელეგირება</option>
+          <option value="ai-work">AI ყოველდღიურ სამუშაოში</option>
+          <option value="finance">ფინანსები მენეჯერებისთვის</option>
+          </select>
+        </label>
+        <label class="wide" hidden>საკონსულტაციო მიმართულება
+          <select name="area" disabled>
+            <option value="">ჯერ არ ამირჩევია</option>
+            <option value="sales">გაყიდვები</option>
+          <option value="strategy">სტრატეგია</option>
+          <option value="management">მართვის სისტემები</option>
+          <option value="hr">ადამიანური რესურსები</option>
+          <option value="finance">ფინანსები</option>
+          <option value="process">სამუშაო პროცესები</option>
+          </select>
+        </label>
+        <label class="wide" hidden>შეხვედრა ან ვორქშოფი
+          <select name="event" disabled>
+          <option value="community">ნებისმიერი შეხვედრა</option>
+          <option value="meetup">პროფესიული შეხვედრა</option>
+          <option value="talk">საუბარი ექსპერტთან</option>
+          <optgroup label="უფასო ვორქშოფი">
+            <option value="management">ბიზნესის მართვა</option>
+            <option value="finance">ფინანსები</option>
+            <option value="hr">ადამიანური რესურსები</option>
+            <option value="ai">AI ყოველდღიურ სამუშაოში</option>
+          </optgroup>
+          </select>
+        </label>
+        <label>სახელი და გვარი<input name="name" autocomplete="name" maxlength="90" required></label>
+        <label>ელფოსტა<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
+        <label class="wide message-field">
+          <span id="message-label">შეტყობინება</span>
+          <span class="message-count" aria-hidden="true">0 / 1200</span>
+          <span id="message-hint" aria-live="polite">
+            <span data-for="training">რომელი პროგრამა გაინტერესებთ და როდის გსურთ დაწყება?</span>
+            <span data-for="team">რამდენი ადამიანი მიიღებს მონაწილეობას და რისი სწავლა სურს გუნდს?</span>
+            <span data-for="consulting">რა გსურთ შეცვალოთ და რა სცადეთ აქამდე?</span>
+            <span data-for="diagnostics">რა შეიცვალა თქვენს ბიზნესში და როდის შენიშნეთ ეს?</span>
+            <span data-for="community">რომელი შეხვედრა გაინტერესებთ და რა გსურთ გაიგოთ?</span>
+          </span>
+          <textarea name="message" rows="4" maxlength="1200" required aria-labelledby="message-label" aria-describedby="message-hint"></textarea>
+        </label>
+        <div class="wide form-end">
+          <button class="btn btn-navy" type="submit">წერილის გადახედვა <svg class="icon i-arrow" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          <small>გადახედვის შემდეგ წერილს თქვენი ელფოსტიდან გაგზავნით.</small>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<template id="draft">
+  <div class="draft wide" role="region" aria-label="წერილის მონახაზი">
+    <h3 tabindex="-1">წერილი მზადაა გადასახედად</h3>
+    <p>გახსენით ელფოსტა ან დააკოპირეთ ტექსტი. წერილი გამოგვიგზავნეთ მისამართზე <b>contact@hepi.ge</b>.</p>
+    <div class="draft-actions">
+      <a class="btn btn-navy open-draft" href="mailto:contact@hepi.ge">ელფოსტის გახსნა <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button class="text-link copy" type="button">კოპირება</button>
+    </div>
+    <p role="status" class="copy-status"></p>
+  </div>
+</template>
+
+<template id="privacy">
+  <p class="eyebrow">HEPI</p>
+  <h2>კონფიდენციალურობა</h2>
+  <p>ამ გვერდზე ფორმა თქვენს ბრაუზერში ამზადებს წერილის მონახაზს. მონაცემებს საიტზე არ ვინახავთ. წერილს HEPI მიიღებს მხოლოდ მაშინ, თუ მას თქვენი ელფოსტიდან გაგზავნით.</p>
+  <p>კვირის გეგმაში შესრულებულ დავალებებს თუ მონიშნავთ, ნიშნები ამავე ბრაუზერში შეინახება. მათ წასაშლელად გეგმაში მონიშვნები მოხსენით.</p>
+  <p>ბრაუზერი იმახსოვრებს, გამორთეთ თუ არა ანიმაციები. ამ არჩევანს ნებისმიერი გვერდის ბოლოში შეცვლით.</p>
+  <p>თუ თქვენს მონაცემებზე შეკითხვა გაქვთ, მოგვწერეთ.</p>
+  <a class="text-link" href="mailto:contact@hepi.ge">contact@hepi.ge <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</template>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid" id="footer-nav">
+      <div class="foot-brand">
+        <a class="brand" href="../../ka/index.html"><img src="../../assets/hepi.png" width="346" height="104" alt="HEPI"></a>
+        <p lang="en">Human–AI Empowerment,<br>Productivity &amp; Innovation</p>
+        <a class="foot-email" href="mailto:contact@hepi.ge">contact@hepi.ge <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+      <div>
+        <h3>ვისთვისაა HEPI</h3>
+        <a href="../../ka/business/index.html">ბიზნესისთვის</a>
+        <a href="../../ka/professionals/index.html">პროფესიონალებისთვის</a>
+        <a href="../../ka/personal-development/index.html">პიროვნული განვითარებისთვის</a>
+      </div>
+      <div>
+        <h3>სერვისები</h3>
+        <a href="../../ka/programs/index.html">სასწავლო პროგრამები</a>
+        <a href="../../ka/consulting/index.html">კონსალტინგი და დანერგვა</a>
+        <a href="../../ka/index.html#platform">პლატფორმა</a>
+        <a href="../../ka/diagnostics/index.html">ბიზნესის დიაგნოსტიკა</a>
+      </div>
+      <div>
+        <h3>HEPI</h3>
+        <a href="../../ka/community/index.html">HEPI Community</a>
+        <a href="../../ka/blog/index.html">ბლოგი</a>
+        <a href="../../ka/about/index.html">ჩვენ შესახებ</a>
+        <a href="#contact" aria-current="page">კონტაქტი</a>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 HEPI</span>
+      <button data-open="privacy" aria-haspopup="dialog">კონფიდენციალურობა</button>
+      <button type="button" class="motion-toggle" hidden>ანიმაციების გამორთვა</button>
+      <noscript><details class="plain-privacy"><summary>კონფიდენციალურობა</summary>
+  <p>ამ გვერდზე ფორმა თქვენს ბრაუზერში ამზადებს წერილის მონახაზს. მონაცემებს საიტზე არ ვინახავთ. წერილს HEPI მიიღებს მხოლოდ მაშინ, თუ მას თქვენი ელფოსტიდან გაგზავნით.</p>
+  <p>კვირის გეგმაში შესრულებულ დავალებებს თუ მონიშნავთ, ნიშნები ამავე ბრაუზერში შეინახება. მათ წასაშლელად გეგმაში მონიშვნები მოხსენით.</p>
+  <p>ბრაუზერი იმახსოვრებს, გამორთეთ თუ არა ანიმაციები. ამ არჩევანს ნებისმიერი გვერდის ბოლოში შეცვლით.</p>
+  <p>თუ თქვენს მონაცემებზე შეკითხვა გაქვთ, მოგვწერეთ.</p>
+  <a class="text-link" href="mailto:contact@hepi.ge">contact@hepi.ge <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</details></noscript>
+      <a href="#top">დასაწყისში დაბრუნება <svg class="icon i-south" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+    </div>
+  </div>
+</footer>
+<dialog id="panel" aria-labelledby="panel-title">
+  <div class="panel-top">
+    <a href="../../en/contact/index.html" data-locale="en" class="panel-language">EN</a>
+    <button class="circle panel-close" type="button" aria-label="დახურვა"><svg class="icon i-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="panel-body"></div>
+</dialog>
+</body>
+</html>

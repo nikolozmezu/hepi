@@ -1,0 +1,174 @@
+/* Three questions, one changing recommendation. The photograph stays in place. */
+.owner-opening {
+  display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:6%;
+  align-items:start; padding-block:clamp(3rem,5.6vw,6.5rem) clamp(2rem,3.8vw,4.5rem);
+}
+.owner-opening h1 { max-width:10em; font-size:clamp(2.8rem,5.55vw,6rem); line-height:1.1; letter-spacing:-.055em }
+.owner-opening .intro { max-width:32em; text-wrap:pretty }
+.owner-opening .page-actions { margin-top:1rem }
+.owner-opening .text-link { min-height:44px }
+.business-needs { padding-block:1rem clamp(3rem,5.4vw,6rem) }
+.decision { scroll-margin-block:1rem }
+#needs-title { font-size:clamp(1.35rem,1.95vw,2rem); margin-bottom:1.35rem }
+.need-options { display:flex; align-items:stretch; border-top:1px solid var(--navy) }
+.need-options button {
+  display:flex; align-items:center; justify-content:space-between; gap:.75em;
+  flex:1 1 0; padding:1em clamp(.85rem,2vw,2.25rem); font-size:clamp(1rem,1.35vw,1.4rem);
+  font-weight:550; text-align:start; line-height:1.45; letter-spacing:-.025em;
+  transition:background-color .2s;
+}
+.need-options button + button { border-inline-start:1px solid var(--line) }
+.need-options .icon { opacity:0; transform:translateY(-4px); transition:opacity .2s, transform .2s }
+.need-options button[aria-pressed="true"] { background:var(--sky) }
+.need-options button:is([aria-pressed="true"],:focus-visible) .icon { opacity:1; transform:none }
+.need-options button:focus-visible { z-index:1 }
+.owner-spread { display:grid; grid-template-columns:minmax(0,56fr) minmax(0,44fr); background:var(--sky) }
+.order-photo { position:relative; min-block-size:clamp(20rem,28vw,30rem); overflow:hidden }
+.order-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:65% 35% }
+.recommendations {
+  display:grid; align-items:center; gap:2rem;
+  padding:clamp(2rem,3.8vw,4.3rem); min-width:0;
+}
+.recommendations article { min-width:0 }
+.recommendations article[aria-hidden] { grid-area:1/1 }
+.recommendations article[aria-hidden="true"] { visibility:hidden }
+.recommendations h3 {
+  max-width:16em; font-size:clamp(1.8rem,3.05vw,3.2rem); line-height:1.22;
+  letter-spacing:-.04em; text-wrap:balance;
+}
+.recommendations p { max-width:34em; margin:1.1rem 0 1.6rem; font-size:clamp(1rem,1.22vw,1.25rem); text-wrap:pretty }
+.recommendations .page-actions { gap:.55rem 1.65rem }
+.recommendations .text-link { min-height:44px }
+.platform-note {
+  display:flex; gap:.75rem 1.5rem; align-items:center; padding-block:1.25rem;
+  border-bottom:1px solid var(--line); font-weight:600; letter-spacing:-.02em;
+}
+.platform-note small { color:var(--muted); font-size:.9rem; font-weight:500 }
+.platform-note .icon { margin-inline-start:auto }
+.platform-note:focus-visible span { text-decoration:underline; text-underline-offset:.25em }
+
+/* A continuous street elevation mirrors the selected order log. */
+.business-example { color:var(--white); background:var(--navy); padding-bottom:0 }
+.order-log {
+  display:grid; grid-template-columns:minmax(0,40fr) minmax(0,50fr); gap:0 10%;
+  grid-template-areas:"heading ledger" "drawing ledger" "drawing link";
+  align-items:start; padding-bottom:var(--section); border-bottom:1px solid #fcfbf754;
+}
+.order-intro { grid-area:heading }
+.order-intro > p { margin-bottom:1rem; color:var(--sky); font-size:1rem; line-height:1.5 }
+.order-intro h2 { max-width:14em; text-wrap:balance }
+.flow-switch { display:inline-flex; margin-top:1.5rem; border:1px solid var(--white) }
+.flow-switch button {
+  flex:auto; min-height:46px; padding:.8em 1.4em; line-height:1.35;
+  font-weight:600; font-size:.95rem; transition:background-color .2s, color .2s;
+}
+.flow-switch [aria-pressed="true"] { background:var(--white); color:var(--navy) }
+.order-scene { grid-area:drawing; align-self:end; width:100%; max-width:36rem; margin-top:2.5rem }
+.order-scene #order-van { display:none }
+.order-log:has([aria-controls="after"][aria-pressed="true"]) #order-wait { display:none }
+.order-log:has([aria-controls="after"][aria-pressed="true"]) #order-van { display:inline }
+.flow-compare { grid-area:ledger; display:grid; gap:2rem; align-items:start }
+.flow[aria-hidden] { grid-area:1/1; min-width:0 }
+.flow[aria-hidden] h3 { display:none }
+.flow[aria-hidden="true"] { visibility:hidden }
+.flow h3 { margin-bottom:1.25rem }
+.flow ol { margin:0; padding:0; list-style:none }
+.flow li {
+  display:grid; grid-template-columns:clamp(6rem,10vw,11rem) 1fr;
+  gap:1rem; align-items:baseline; padding-block:clamp(1rem,1.5vw,1.6rem);
+  border-bottom:1px solid #fcfbf754;
+}
+.flow li:first-child { border-top:1px solid #fcfbf754 }
+.flow time {
+  font-size:clamp(1.6rem,2.8vw,2.85rem); font-weight:500; line-height:1.1;
+  font-variant-numeric:tabular-nums; letter-spacing:-.04em;
+}
+#before li:last-child time { color:var(--peach) }
+#after li:last-child time { color:var(--sky) }
+.flow strong { display:block; font-size:clamp(1.1rem,1.6vw,1.55rem); line-height:1.35; letter-spacing:-.025em }
+.flow p { margin-top:.45rem; line-height:1.55; color:#e4e7ee; text-wrap:pretty }
+.business-example .text-link { grid-area:link; justify-self:start; color:var(--peach); margin-top:1.4rem; min-height:44px }
+.business-example :focus-visible { outline-color:var(--sky) }
+@media (hover:hover) {
+  .recommendations .btn:not(:disabled):hover { background:var(--peach); color:var(--navy) }
+  .business-example .text-link:not(:disabled):hover { color:var(--white) }
+  .need-options button[aria-pressed="false"]:hover { background:var(--peach) }
+  .need-options button:hover .icon { opacity:1; transform:none }
+  .platform-note:hover span { text-decoration:underline; text-underline-offset:.25em }
+  .flow-switch button[aria-pressed="false"]:hover { color:var(--peach) }
+}
+@media screen {
+  html[data-motion="on"] .business-needs.in-view .recommendations article[aria-hidden="false"],
+  html[data-motion="on"] .business-example.in-view .flow[aria-hidden="false"] li:last-child {
+    animation:order-in .32s var(--ease);
+  }
+  /* The clock follows the order log from 10:00 to 11:00. */
+  html[data-motion="on"] .business-example.in-view:has(#before[aria-hidden="false"]) #order-wait :is(.minute-hand,.hour-hand) {
+    transform-origin:463px 114px;
+    animation:order-hour .86s var(--ease);
+  }
+  html[data-motion="on"] #order-wait .hour-hand { --start-angle:-30deg }
+  html[data-motion="on"] .business-example.in-view:has(#after[aria-hidden="false"]) #order-van {
+    animation:dispatch .52s .18s var(--settle) backwards;
+  }
+  html[data-motion="on"] .business-example.in-view:has(#after[aria-hidden="false"]) #order-van [href="#parcel"] {
+    animation:load-parcel .34s var(--ease);
+  }
+  html[data-motion="on"] .business-example.in-view:has(#after[aria-hidden="false"]) .van-trail {
+    animation:order-trail .38s .22s ease-out backwards;
+  }
+  @keyframes order-in { from { opacity:.4; transform:translateY(7px) } }
+  @keyframes order-hour { from { transform:rotate(var(--start-angle,-360deg)) } to { transform:rotate(0deg) } }
+  @keyframes dispatch { from { transform:translateX(-36px) } }
+  @keyframes load-parcel {
+    from { transform:translate(-107px,23px) }
+    56% { transform:translate(-40px,-8px) }
+  }
+  @keyframes order-trail { from { opacity:0; transform:translateX(16px) } }
+}
+@media (max-width:1050px) {
+  .owner-opening { grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:5% }
+  .order-log { grid-template-columns:minmax(0,42fr) minmax(0,52fr); gap:0 6% }
+  .flow-switch button { padding-inline:.85em }
+  .flow li { grid-template-columns:5.2rem 1fr }
+}
+@media (max-width:800px) {
+  .owner-opening { grid-template-columns:1fr; gap:1.25rem; padding-block:2.5rem 1.5rem }
+  .owner-opening h1 { max-width:none; font-size:clamp(2.3rem,7vw,3.6rem) }
+  .owner-opening .page-actions { margin-top:.65rem }
+  #needs-title { margin-bottom:1rem }
+  .need-options button { gap:.3rem; font-size:.95rem; padding:.9rem .7rem }
+  .recommendations { padding:1.5rem }
+  .owner-spread { grid-template-columns:minmax(0,60fr) minmax(0,40fr) }
+  .recommendations .page-actions { gap:.3rem 1rem }
+  .order-log { grid-template-columns:1fr; grid-template-areas:"heading" "drawing" "ledger" "link" }
+  .order-scene { max-width:28rem; margin:1rem auto 1.75rem }
+  .order-intro h2 { max-width:100% }
+  .flow-switch { margin-top:1.1rem }
+  .flow li { grid-template-columns:24% 1fr }
+}
+@media (max-width:650px) {
+  .need-options { display:grid }
+  .need-options button { font-size:1rem; padding:.85rem 1rem; min-height:48px }
+  .need-options button + button { border-inline-start:none; border-top:1px solid var(--line) }
+  .owner-spread { grid-template-columns:1fr }
+  .recommendations { padding:1.6rem 1.15rem .9rem; align-items:start }
+  .recommendations p { margin-block:.9rem 1rem }
+  .order-photo { min-block-size:0; aspect-ratio:2/1 }
+  .platform-note { display:grid; grid-template-columns:1fr auto; gap:.2rem .75rem; font-size:.95rem }
+  .platform-note .icon { grid-column:2; grid-row:1/3 }
+  .flow-switch { display:flex; width:fit-content }
+  .flow-switch button { font-size:.88rem; padding-inline:.9em }
+  .flow li { gap:.7rem }
+  .flow time { font-size:clamp(1.25rem,5.2vw,1.6rem) }
+  .flow p { font-size:.95rem }
+}
+@media (max-width:360px) {
+  .flow-switch button { padding-inline:.55em }
+  .flow li { grid-template-columns:1fr }
+  .order-photo { aspect-ratio:1.65 }
+}
+@media (max-width:300px) {
+  .flow-switch { display:grid; width:100% }
+  .recommendations { padding-inline:.75rem }
+}

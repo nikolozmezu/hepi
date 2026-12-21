@@ -1,0 +1,206 @@
+/* Study desk */
+.study-opening {
+  display:grid; grid-template-columns:minmax(0,50fr) minmax(0,44fr);
+  column-gap:6%; padding-block:clamp(2rem,4.3vw,5rem); align-items:center;
+}
+.study-copy { padding-block:1rem }
+.study-copy h1 { font-size:clamp(2.65rem,5.15vw,5.3rem); line-height:1.13; letter-spacing:-.05em; text-wrap:balance }
+.study-copy .intro { max-width:31em; margin-block:1.35rem 1rem; text-wrap:pretty }
+.study-opening .text-link { min-height:44px }
+.study-photo,.study-group { position:relative; overflow:hidden; align-self:stretch }
+.study-photo { min-height:clamp(19rem,27vw,30rem) }
+.study-photo img,.study-group img { position:absolute; width:100%; height:100%; object-fit:cover }
+.study-photo img { object-position:48% 10% }
+.study-group img { object-position:50% 28% }
+
+/* Each topic is a weekly sheet, printed as a single page. */
+.week-layout { padding-top:1rem; padding-bottom:clamp(3rem,5.4vw,6rem) }
+#plan-title { margin-bottom:1.25rem }
+.plan-controls { container:topics / inline-size }
+.plan-controls #choose-topic { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.plan-controls .topic-list {
+  display:flex; align-items:stretch; justify-content:space-between; gap:1rem;
+  border-top:0; border-bottom:1px solid var(--navy);
+}
+.plan-controls .topic-list button {
+  display:block; width:auto; position:relative; min-height:48px; padding:.85rem 0 1.15rem;
+  border:0; font-size:clamp(1rem,1.25vw,1.25rem); font-weight:550; line-height:1.45;
+  letter-spacing:-.02em; text-align:start; color:var(--muted); transition:color .2s;
+}
+.plan-controls .topic-list button::after {
+  content:""; position:absolute; inset:auto 0 -1px; height:4px; background:currentColor;
+  transform-origin:left; transform:scaleX(0); transition:transform .23s var(--ease);
+}
+.plan-controls .topic-list button:is(:focus-visible,[aria-pressed="true"]) { color:var(--navy) }
+.plan-controls .topic-list button:is(:focus-visible,[aria-pressed="true"])::after { transform:none }
+.plan-controls .topic-select { display:none }
+.week-sheet { margin-top:1.65rem; --pad:clamp(1.7rem,3.2vw,3.5rem); background:var(--sky); padding:var(--pad) }
+.week-notes,.print-logo { display:none }
+.weeks { display:grid; gap:3rem }
+.weeks article[aria-hidden] { grid-area:1/1; min-width:0 }
+.weeks article[aria-hidden="true"] { visibility:hidden }
+.week-heading {
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  border-bottom:1px solid currentColor; padding-bottom:clamp(1.3rem,2.15vw,2rem);
+}
+.week-heading h3 { font-size:clamp(1.6rem,2.5vw,2.75rem); line-height:1.32; letter-spacing:-.035em }
+.week-heading output {
+  position:relative; flex:none; font-size:.96rem; font-weight:550; line-height:1.4;
+  font-variant-numeric:tabular-nums; padding-bottom:.65rem; border-bottom:3px solid #070d2347;
+}
+.week-heading output::after {
+  content:""; position:absolute; inset:auto 0 -3px; height:3px;
+  background:var(--navy); transform:scaleX(var(--done,0)); transform-origin:left;
+  transition:transform .35s var(--ease);
+}
+.weeks ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; padding-block:1.9rem; padding-inline:0; list-style:none }
+.weeks li { display:flex; padding-inline:calc(var(--pad) * .76); border-left:1px solid #070d2363 }
+.weeks li:first-child { padding-left:0; border:0 }
+.weeks li:last-child { padding-right:0 }
+.weeks label {
+  display:grid; width:100%; grid-template-columns:1fr auto; align-content:start;
+  align-items:center; gap:1.1rem .75rem; cursor:pointer;
+}
+.week-day { display:flex; align-items:baseline; gap:.65rem; font-weight:550 }
+.week-day b { font-size:clamp(3rem,4.9vw,5.1rem); line-height:1; letter-spacing:-.05em; font-weight:550 }
+.week-task { grid-column:1/-1; grid-row:2; font-size:clamp(1rem,1.25vw,1.22rem); line-height:1.62; text-wrap:pretty }
+.weeks input {
+  grid-column:2; grid-row:1; display:grid; place-items:center; cursor:pointer;
+  width:1.85rem; height:1.85rem; margin:0; padding:0; appearance:none; border:1.5px solid var(--navy);
+  background:transparent; border-radius:0; transition:background-color .18s;
+}
+.weeks input:checked { background-color:var(--navy) }
+.weeks input:checked::before {
+  content:""; width:.85rem; height:.45rem; margin-top:-.25rem; border-left:2px solid var(--white);
+  border-bottom:2px solid var(--white); transform:rotate(-45deg);
+}
+.week-tools { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1.7rem; padding-top:1.15rem; border-top:1px solid var(--navy) }
+.week-tools button { gap:.65rem; min-height:44px }
+.week-tools .icon { width:1.18rem; height:1.18rem }
+.week-sheet :focus-visible { outline-color:var(--navy) }
+.plan-status { margin-left:auto; font-size:.95rem; font-weight:550 }
+.plan-status:empty { display:none }
+.plan-status:has(textarea) { width:100% }
+.plan-status textarea { width:100%; min-height:9rem; padding:1rem; font-size:1rem; background:var(--white); border:1px solid var(--navy) }
+
+/* Workshop routes */
+.workshops { padding-top:0 }
+.study-next { display:grid; grid-template-columns:minmax(0,40fr) minmax(0,52fr); gap:8%; align-items:center }
+.study-group { min-height:22rem }
+.workshop-list h2 { margin-bottom:1.6rem }
+.workshop-list .story { padding:1.4rem 0; border-top:1px solid var(--line); position:relative }
+.workshop-list h3 { font-size:clamp(1.25rem,1.95vw,1.85rem); line-height:1.4; letter-spacing:-.03em }
+.workshop-list h3 > :is(a,button) {
+  display:flex; width:100%; text-align:start; align-items:center; justify-content:space-between;
+  gap:1rem; letter-spacing:inherit;
+}
+.workshop-list h3 > :is(a,button)::after { content:""; position:absolute; inset:0 }
+.workshop-list .story .icon { width:1em; height:1em }
+.workshop-list p { margin-top:.6rem; max-width:37em; color:var(--text); line-height:1.65; text-wrap:pretty }
+.workshop-list .text-link { min-height:44px; margin-top:.65rem }
+.workshop-list .story:focus-within h3 { color:var(--deep-blue) }
+@media (hover:hover) {
+  .plan-controls .topic-list button:hover { color:var(--navy) }
+  .weeks label:hover input:not(:checked) { background-color:var(--white) }
+  .workshop-list .story:hover h3 { color:var(--deep-blue); text-decoration:underline; text-underline-offset:.23em }
+}
+@media screen {
+  html[data-motion="on"] .week-layout.in-view .weeks article[aria-hidden="false"] { animation:week-in .32s var(--ease) }
+  html[data-motion="on"] .weeks input:checked::before { animation:week-check .24s ease-out }
+  html[data-motion="on"] .weeks article[aria-hidden="false"]:not(:has(input:not(:checked))) output {
+    animation:week-complete .36s var(--ease);
+  }
+  @keyframes week-in { from { opacity:.5; transform:translateY(7px) } }
+  @keyframes week-check {
+    from { clip-path:inset(0 100% 100% 0) }
+    34% { clip-path:inset(0 calc(100% - 2px) 0 0) }
+    to { clip-path:inset(0) }
+  }
+  @keyframes week-complete { 42% { transform:translateY(-4px) } }
+}
+@media (forced-colors:active) {
+  .weeks input { appearance:auto }
+  .weeks input:checked::before { display:none }
+}
+@media (max-width:1100px) {
+  .plan-controls .topic-list { gap:.6rem }
+  .plan-controls .topic-list button { font-size:.95rem }
+  .study-next { gap:6% }
+}
+@media (max-width:980px) {
+  .plan-controls .topic-list { display:none }
+  .plan-controls .topic-select { display:block; position:relative; width:100% }
+  .plan-controls .topic-select select {
+    display:block; appearance:none; width:100%; padding:.8rem 2.7rem .8rem 1rem;
+    font-size:1rem; font-weight:600; color:var(--navy); line-height:1.45;
+    background:var(--white); border:1px solid var(--navy); border-radius:0;
+  }
+  .plan-controls .topic-select .icon { position:absolute; width:1.2rem; height:1.2rem; top:calc(50% - .6rem); right:1rem; pointer-events:none }
+  .study-next { grid-template-columns:1fr; gap:1.6rem }
+  .study-group { min-height:0; aspect-ratio:2/1 }
+  .week-sheet { margin-top:1.2rem; --pad:1.5rem }
+  .weeks li { padding-inline:1rem }
+  .weeks label { gap:1rem .4rem }
+  .week-task { font-size:.95rem }
+}
+@media (max-width:760px) {
+  .study-opening { grid-template-columns:1fr; gap:1.5rem; padding-bottom:1.65rem }
+  .study-copy { padding-block:0 }
+  .study-copy h1 { font-size:clamp(2.4rem,8.5vw,3.6rem); max-width:12em }
+  .study-copy .intro { margin-block:1rem .6rem }
+  .study-photo { min-height:0; aspect-ratio:16/9 }
+  .week-sheet { --pad:1.35rem }
+  .week-heading { flex-direction:column; align-items:start; gap:1.1rem; padding-bottom:1.4rem }
+  .week-heading output { font-size:.9rem }
+  .weeks article[aria-hidden="true"] { display:none }
+  .weeks ol { display:block; padding:0 }
+  .weeks li { padding:1.25rem 0; border:0 }
+  .weeks li + li { border-top:1px solid #070d2363 }
+  .weeks label { grid-template-columns:3.75rem minmax(0,1fr) auto; gap:.9rem; align-items:start }
+  .week-day { flex-direction:column; align-items:center; font-size:.8rem; gap:.1rem; line-height:1.5 }
+  .week-day b { font-size:2.15rem }
+  .week-task { grid-area:1/2 }
+  .weeks input { grid-area:1/3; width:1.55rem; height:1.55rem }
+  .week-tools { gap:.25rem 1.35rem; padding-top:.8rem }
+  .week-tools button { font-size:.9rem; gap:.45rem }
+  .plan-status { width:100%; font-size:.87rem }
+  .workshop-list p { font-size:.95rem }
+}
+@media (max-width:500px) {
+  .week-sheet { --pad:1.15rem }
+  .week-heading h3 { font-size:1.38rem }
+  .weeks label { grid-template-columns:1fr auto; gap:.65rem; align-items:center }
+  .week-day { flex-direction:row; align-items:baseline; gap:.35em; font-size:.95rem }
+  .week-day b { font-size:1em; letter-spacing:0; font-weight:650 }
+  .week-task { grid-area:2/1/3/3 }
+  .weeks input { grid-area:1/2 }
+  .week-tools { column-gap:1rem }
+}
+@container topics (max-width:17.5rem) {
+  .plan-controls .topic-select { display:none }
+  .plan-controls .topic-list { display:grid; grid-template-columns:minmax(0,1fr); gap:0 }
+  .plan-controls .topic-list button { padding-block:.65rem }
+}
+@media print {
+  @page { margin:17mm }
+  :root,body { color:black; background:white }
+  .header,.skip,main > :not(#plan),footer,dialog,.plan-controls,.week-tools,
+  .week-heading output::after,.weeks article[aria-hidden="true"] { display:none }
+  .week-layout { display:flex; flex-direction:column; position:relative }
+  .week-layout,.week-sheet,.weeks,.weeks ol { width:100%; padding:0; margin:0; background:white }
+  .print-logo { display:block; position:absolute; top:0; right:0; width:26mm; height:auto }
+  #plan-title { max-width:80%; margin-bottom:8mm; font-size:20pt; line-height:1.4 }
+  .weeks,.week-heading,.weeks ol { display:block }
+  .week-heading { padding-bottom:5mm }
+  .week-heading h3 { font-size:16pt }
+  .week-heading output { border:0; display:block; margin-top:2mm; padding:0; font-size:11pt }
+  .weeks li { border:0; border-bottom:1pt solid #999; padding:6mm 0; break-inside:avoid }
+  .weeks label { display:grid; grid-template-columns:19mm minmax(0,1fr) auto; gap:5mm; align-items:start }
+  .week-task,.weeks input { grid-area:auto }
+  .week-day { flex-direction:row; align-items:baseline; gap:.4em; font-size:11pt; line-height:1.6 }
+  .week-day b,.week-task { font-size:11pt; letter-spacing:0 }
+  .weeks input { width:6mm; height:6mm; print-color-adjust:exact }
+  .week-notes { display:block; margin-top:12mm; break-inside:avoid; font-size:12pt }
+  .week-notes::after { content:""; display:block; height:11mm; margin-top:11mm; border-block:1px solid #999 }
+  #plan * { animation:none }
+}

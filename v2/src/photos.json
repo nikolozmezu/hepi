@@ -1,0 +1,86 @@
+{
+  "cover": [
+    1440,
+    2160
+  ],
+  "practice": [
+    1440,
+    2076
+  ],
+  "fulfilment": [
+    1440,
+    960
+  ],
+  "studio": [
+    1440,
+    810
+  ],
+  "learner": [
+    1440,
+    810
+  ],
+  "consulting": [
+    1440,
+    810
+  ],
+  "diagnostics": [
+    1440,
+    2160
+  ],
+  "community": [
+    1440,
+    960
+  ],
+  "before-automation": [
+    1440,
+    960
+  ],
+  "delegation": [
+    1440,
+    961
+  ],
+  "weekly-meeting": [
+    1440,
+    2160
+  ],
+  "ai-meeting-notes": [
+    1440,
+    960
+  ],
+  "delivery-costs": [
+    1440,
+    961
+  ],
+  "sales-enquiries": [
+    1440,
+    810
+  ],
+  "focus-time": [
+    1440,
+    960
+  ],
+  "people": [
+    1440,
+    810
+  ],
+  "workplace": [
+    1440,
+    810
+  ],
+  "conversation": [
+    1440,
+    960
+  ],
+  "hall": [
+    1440,
+    810
+  ],
+  "shelves": [
+    1440,
+    958
+  ],
+  "meetup": [
+    1440,
+    960
+  ]
+}
