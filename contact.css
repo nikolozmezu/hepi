@@ -39,6 +39,8 @@
 }
 .contact-desk h2 { font-size:clamp(28px,2.48vw,40px); margin:0; max-width:none; text-wrap:balance }
 .contact-desk .section-intro { padding-top:clamp(23px,2.4vw,40px) }
+/* Keep choices readable while the responsive picker switches layouts. */
+.contact-desk .section-intro.arrived { animation:none }
 .contact-desk .topic-list { margin-top:clamp(23px,2vw,34px) }
 .contact-desk .topic-list button { padding-block:clamp(16px,1.36vw,22px); font-size:clamp(16px,1.3vw,21px) }
 .contact-desk .topic-list button:focus-visible .i-arrow { opacity:1; translate:0 }
