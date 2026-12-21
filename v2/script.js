@@ -40,7 +40,10 @@ if (location.protocol !== 'file:') {
 function toggleMenu(open) {
   header.classList.toggle('menu-open', open);
   menuSwitch.setAttribute('aria-expanded', String(open));
-  if (!open) dropdowns.forEach(item => { item.open = false; });
+  if (!open) {
+    clearMenuIntent();
+    showDropdown(null);
+  }
 }
 menuSwitch.addEventListener('click', () => {
   const open = !header.classList.contains('menu-open');
@@ -56,13 +59,73 @@ function checkMenuLayout() {
 }
 if ('ResizeObserver' in window) new ResizeObserver(checkMenuLayout).observe(menuSwitch);
 else window.addEventListener('resize', checkMenuLayout);
-dropdowns.forEach(drop => {
+// Desktop hover intent keeps an incidental pass across the header from opening a menu.
+// Touch and keyboard users can always operate the native disclosure.
+let menuTimer;
+let previewMenu;
+function clearMenuIntent() {
+  clearTimeout(menuTimer);
+  previewMenu = null;
+}
+function showDropdown(selected) {
+  dropdowns.forEach(item => { item.open = item === selected; });
+}
+for (const drop of dropdowns) {
+  const trigger = $('summary',drop);
   drop.addEventListener('toggle', () => {
-    if (drop.open) dropdowns.forEach(other => { if (other !== drop) other.open = false; });
+    if (drop.open) showDropdown(drop);
+    else if (previewMenu === drop) previewMenu = null;
   });
+  drop.addEventListener('pointerenter', event => {
+    if (compactMenu || event.pointerType !== 'mouse') return;
+    clearTimeout(menuTimer);
+    if (drop.open || header.matches(':focus-visible, :has(.drop-list a:focus-visible)')) return;
+    menuTimer = setTimeout(() => {
+      if (!compactMenu && drop.matches(':hover')) {
+        previewMenu = drop;
+        showDropdown(drop);
+      }
+    }, 135);
+  });
+  drop.addEventListener('pointerleave', event => {
+    if (compactMenu || event.pointerType !== 'mouse') return;
+    clearTimeout(menuTimer);
+    menuTimer = setTimeout(() => {
+      if (!drop.matches(':hover, :has(:focus-visible)') && !compactMenu) {
+        if (previewMenu === drop) previewMenu = null;
+        drop.open = false;
+      }
+    }, 210);
+  });
+  trigger.addEventListener('click', event => {
+    // The first click on an already previewed group keeps the links available.
+    if (!compactMenu && previewMenu === drop && drop.open && event.detail) event.preventDefault();
+    clearMenuIntent();
+    if (!drop.open) showDropdown(null);
+  });
+  drop.addEventListener('keydown', event => {
+    if (compactMenu || !['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    clearMenuIntent();
+    showDropdown(drop);
+    const links = $$('a',drop);
+    const backwards = event.key === 'ArrowLeft' || event.key === 'ArrowUp';
+    const current = links.indexOf(document.activeElement);
+    const index = current < 0 ? (backwards ? links.length - 1 : 0)
+      : (current + (backwards ? -1 : 1) + links.length) % links.length;
+    links[index].focus({preventScroll:true});
+  });
+}
+header.addEventListener('pointerleave', event => {
+  if (compactMenu || event.pointerType !== 'mouse') return;
+  clearTimeout(menuTimer);
+  menuTimer = setTimeout(() => {
+    if (!compactMenu && !header.matches(':has(:focus-visible)')) showDropdown(null);
+  }, 185);
 });
 document.addEventListener('keydown', event => {
   if (event.key !== 'Escape') return;
+  clearMenuIntent();
   const opened = dropdowns.find(drop => drop.open);
   if (opened) {
     opened.open = false;
@@ -85,7 +148,6 @@ document.addEventListener('click', event => {
 });
 
 const motionOff = () => document.documentElement.dataset.motion === 'off';
-const motion = () => motionOff() ? 'auto' : 'smooth';
 
 // The progress animation is the only clock for the homepage carousel.
 const deck = $('.slides');
@@ -96,23 +158,13 @@ if (deck) {
   const counter = $('.counter', hero);
   const bars = $$('.rail i', hero);
   const slideDuration = 6500;
-  const playback = $('.playback', hero);
-  let paused = motionOff();
   $('.pager',hero).hidden = false;
-  function describePlayback() {
-    playback.setAttribute('aria-label', paused ? local('სლაიდების ჩართვა','Play slides') : local('სლაიდების შეჩერება','Pause slides'));
-    playback.classList.toggle('paused',paused);
-    deck.setAttribute('aria-live', paused ? 'polite' : 'off');
+  function updatePlayback() {
+    deck.setAttribute('aria-live', motionOff() ? 'polite' : 'off');
   }
-  describePlayback();
-  playback.addEventListener('click', () => {
-    paused = !paused;
-    describePlayback();
-    syncPlayback();
-  });
+  updatePlayback();
   window.addEventListener('hepi:motion', () => {
-    paused = motionOff();
-    describePlayback();
+    updatePlayback();
     syncPlayback();
   });
   const hoverDuration = 12000;
@@ -123,7 +175,7 @@ if (deck) {
   let cycle;
 
   function syncPlayback() {
-    const hold = paused || document.hidden || !inView || swipe !== null || deck.contains(document.activeElement);
+    const hold = motionOff() || document.hidden || !inView || swipe !== null || deck.contains(document.activeElement);
     hero.classList.toggle('held',hold);
     if (hold && cycle.playState === 'running') cycle.pause();
     if (!hold && cycle.playState === 'paused') cycle.play();
@@ -241,13 +293,27 @@ const rows = $$('.program');
 const catalogue = byId('catalogue-filters');
 const fields = catalogue ? $$('select', catalogue) : [];
 let audience = 'all';
+// Preserve only public filter choices when following a course and returning to the list.
+const courseFilters = new URLSearchParams();
+const backToCourses = $('.course-back');
+if (backToCourses) {
+  const choices = {for:['owners','managers','individuals'], subject:['leadership','ai','finance'], format:['training','workshop','masterclass']};
+  for (const [name,values] of Object.entries(choices)) {
+    if (values.includes(initial.get(name))) courseFilters.set(name, initial.get(name));
+  }
+  backToCourses.search = courseFilters.toString();
+}
 function showPrograms(matches, animate) {
+  const selection = new URLSearchParams();
+  if (audience !== 'all') selection.set('for',audience);
+  for (const field of fields) if (field.value !== 'all') selection.set(field.name,field.value);
   // Measure before and after filtering, so retained programs move to their new slots.
   animate &&= !motionOff();
   const previous = animate ? rows.map(row => row.hidden ? null : row.getBoundingClientRect()) : [];
   rows.forEach(row => {
     row.getAnimations?.().forEach(animation => animation.cancel());
     row.hidden = !matches(row);
+    row.search = selection.toString();
   });
   if (!animate) return;
   const positions = rows.map(row => row.getBoundingClientRect());
@@ -301,12 +367,9 @@ const eventPicker = $('#contact-form [name="event"]');
 const contactDesk = $('.contact-desk');
 const contactLinks = $$('[data-contact-link]');
 const contactTarget = contactLinks[0]?.href;
-for (const program of $$('template[data-program]')) {
-  programPicker?.add(new Option($('h2', program.content).textContent, program.id));
-}
 const views = new Set($$('[data-open]').map(el => el.dataset.open));
 
-// Only catalogue choices and the open program belong in a shareable catalogue link.
+// Keep shareable catalogue filters independent of any form contents.
 function writeCatalogueState(url) {
   for (const field of fields) {
     if (field.value === 'all') url.searchParams.delete(field.name);
@@ -409,18 +472,14 @@ if (catalogue) {
   window.addEventListener('popstate',restoreCatalogue);
 }
 
-// Share only the program. Local previews have no public address.
-function addProgramShare(id) {
-  if (!catalogue || location.protocol === 'file:') return;
-  const share = byId('share-program').content.firstElementChild.cloneNode(true);
-  const status = $('[role="status"]',share);
-  $('button',share).addEventListener('click', () => {
-    const url = new URL(location.pathname,location.origin);
-    url.searchParams.set('view',id);
-    url.hash = 'programs';
-    copyText(url.href,status,local('ბმული დაკოპირდა.', 'Link copied.'),local('პროგრამის ბმული','Program link'));
+// A copied course link must not include private data, draft text or filters.
+const courseShare = $('.program-share');
+if (courseShare) {
+  courseShare.hidden = false;
+  $('button',courseShare).addEventListener('click', () => {
+    const url = location.protocol === 'file:' ? $('link[rel=canonical]').href : new URL(location.pathname, location.origin).href;
+    copyText(url, $('[role="status"]',courseShare), local('ბმული დაკოპირდა.', 'Link copied.'),local('პროგრამის ბმული','Program link'));
   });
-  $('.panel-top').prepend(share);
 }
 function showView(id) {
   if (!views.has(id)) return;
@@ -429,18 +488,6 @@ function showView(id) {
   content.dataset.id = id;
   const title = $('h2',content);
   title.id = 'panel-title';
-  $('.program-share',panel)?.remove();
-  if (template.hasAttribute('data-program')) {
-    addProgramShare(id);
-    content.append(byId('training-request').content.cloneNode(true));
-    if (!topics) {
-      const url = new URL(contactTarget);
-      url.searchParams.set('topic','team');
-      url.searchParams.set('program',id);
-      url.hash = 'contact';
-      $('.request [data-topic="team"]',content).href = url.href;
-    }
-  }
   if (!panel.open) panel.showModal();
   else if (!motionOff()) content.animate?.([{opacity:0, transform:'translateX(14px)'}, {opacity:1, transform:'none'}],
     {duration:260, easing:'ease-out'});
@@ -470,6 +517,18 @@ if (illustrations.length) {
   }
   illustrate(defaultService);
   for (const item of services) {
+    const summary = $('summary',item);
+    const restore = () => illustrate(services.find(entry => entry.open)?.id || defaultService);
+    // Pointer movement is intentional. A row moving under a stationary pointer
+    // as another section collapses must not replace the selected picture.
+    summary.addEventListener('pointermove', event => {
+      if (innerWidth > 740 && event.pointerType === 'mouse' && !motionOff() && (event.movementX || event.movementY)) {
+        illustrate(item.id);
+      }
+    });
+    summary.addEventListener('pointerleave',restore);
+    summary.addEventListener('focus', () => { if (summary.matches(':focus-visible')) illustrate(item.id); });
+    summary.addEventListener('blur',restore);
     item.addEventListener('toggle', () => {
       if (!item.open) return;
       services.forEach(other => { if (other !== item) other.open = false; });
@@ -585,14 +644,14 @@ function navigateTo(target, link) {
     writeExercise(link,true);
   } else if (location.hash !== link.hash) history.pushState(history.state,'',link.hash);
   if (target.id === 'contact' && topics && !contactDesk) {
-    showContactTopic({topic:link.dataset.topic, program:panel.open ? content.dataset.id : ''},true);
+    showContactTopic({topic:link.dataset.topic},true);
   }
   if (panel.open) panel.close();
   toggleMenu(false);
   const focusTarget = target.matches('details') ? $('summary',target) : target;
   if (!focusTarget.matches('a,button,summary')) focusTarget.tabIndex = -1;
   focusTarget.focus({preventScroll:true});
-  scrollTarget(target).scrollIntoView({behavior:motion(), block:'start'});
+  scrollToSection(scrollTarget(target));
 }
 
 // Business owners can compare three services without losing sight of the other choices.
@@ -622,7 +681,7 @@ if (needOptions) {
       history.replaceState(history.state,'','#' + button.getAttribute('aria-controls'));
       const decision = needOptions.closest('.decision');
       if (decision.getBoundingClientRect().bottom > innerHeight) {
-        decision.scrollIntoView({block:'nearest',behavior:motion()});
+        scrollToSection(decision, 'nearest');
       }
     });
   }
@@ -707,7 +766,7 @@ if (exerciseSwitch) {
         rememberChoice(exercise.dataset.key,option.value);
         const bounds = review.getBoundingClientRect();
         if (bounds.bottom > innerHeight || bounds.top < header.offsetHeight) {
-          review.scrollIntoView({block:'nearest',behavior:motion()});
+          scrollToSection(review, 'nearest');
         }
       });
     }
@@ -1042,12 +1101,13 @@ function pageLink(link) {
   }
   if (current) url.searchParams.set('slide',current);
   if (audience !== 'all') url.searchParams.set('for',audience);
+  courseFilters.forEach((value,key) => url.searchParams.set(key,value));
   writeCatalogueState(url);
   writeContactState(url);
   const active = services.filter(item => item.open).map(item => item.id).join(',');
   if (services.length && active !== defaultService) url.searchParams.set('expanded',active);
   const top = header.offsetHeight + 40;
-  const section = $$('main > section[id], .story, .post-body [id^="part-"]').findLast(node => node.getBoundingClientRect().top < top);
+  const section = $$('main > section[id], .course-page > section[id], .story, .post-body [id^="part-"]').findLast(node => node.getBoundingClientRect().top < top);
   const focus = byId(location.hash.slice(1));
   // After the fonts load, a linked heading can sit a little below the sticky header.
   // Keep that section when it is still the main content the visitor is reading.
@@ -1160,7 +1220,7 @@ document.addEventListener('submit', event => {
     }
   }
   const values = new FormData(form);
-  const program = form.closest('.panel-body')?.querySelector('h2')?.textContent;
+  const program = form.closest('.course-page')?.querySelector('h1')?.textContent;
   const selectedProgram = values.get('program') ? programPicker.selectedOptions[0].textContent : '';
   const selectedArea = values.get('area') ? projectPicker.selectedOptions[0].textContent : '';
   const choice = topics?.selectedOptions[0];
@@ -1186,5 +1246,9 @@ document.addEventListener('submit', event => {
   $('.copy',draft).addEventListener('click', () => copyText(emailText, status,
     local('ტექსტი დაკოპირდა.', 'Message copied.'), local('წერილის ტექსტი','Message text')));
   $('h3',draft).focus({preventScroll:true});
-  draft.scrollIntoView({block:draft.offsetHeight > innerHeight * .6 ? 'start' : 'nearest', behavior:motion()});
+  scrollToSection(draft, draft.offsetHeight > innerHeight * .6 ? 'start' : 'nearest');
 });
+
+// The no-script course page offers a direct email link instead of a native POST.
+const courseEnquiry = $('.course-page .mail-form');
+if (courseEnquiry) courseEnquiry.hidden = false;

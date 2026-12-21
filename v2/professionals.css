@@ -12,25 +12,24 @@
 .studio-photo img { position:absolute; width:100%; height:100%; object-fit:cover; object-position:55% center }
 
 /* Keep feedback directly below the selected answer. */
-.practice { background:var(--peach); padding-block:clamp(2.5rem,4.5vw,4.8rem) }
+.practice {
+  --selection-bg:var(--navy); --selection-ink:var(--white);
+  background:var(--peach); padding-block:clamp(2.5rem,4.5vw,4.8rem);
+}
 .practice-head,.exercise {
   display:grid; grid-template-columns:minmax(0,43fr) minmax(0,50fr);
   column-gap:7%; align-items:start;
 }
 .practice-head { align-items:center; margin-bottom:clamp(1.75rem,3.25vw,3.2rem) }
 .practice-head h2 { font-size:clamp(1.25rem,1.6vw,1.65rem); line-height:1.4; letter-spacing:-.025em }
-.exercise-switch { display:flex; gap:.75rem 1.5rem; justify-content:space-between; border-bottom:1px solid var(--navy) }
+.exercise-switch { container:exercise-topics / inline-size; display:flex; flex-wrap:wrap; gap:.5rem }
 .exercise-switch button {
-  position:relative; min-height:48px; padding:.5rem 0 .85rem; font-size:clamp(1rem,1.22vw,1.2rem);
-  font-weight:550; line-height:1.4; text-align:start; letter-spacing:-.02em;
+  flex:1 1 auto; min-height:48px; padding:.6rem .7rem; font-size:clamp(1rem,1.22vw,1.2rem);
+  font-weight:550; line-height:1.4; text-align:center; letter-spacing:-.02em;
+  transition:background-color .22s var(--ease),color .2s;
 }
-.exercise-switch button::after {
-  content:""; position:absolute; inset:auto 0 -1px; height:4px;
-  transform:scaleX(0); transform-origin:left; background:var(--navy);
-  transition:transform .25s var(--ease);
-}
-.exercise-switch [aria-pressed="true"]::after { transform:none }
-.exercise-switch button:focus-visible::after { transform:scaleX(1) }
+.exercise-switch [aria-pressed="false"]:is(:focus-visible,:active) { background:var(--white) }
+.exercise-switch [aria-pressed="true"] { background:var(--navy); color:var(--white) }
 .practice :focus-visible { outline-color:var(--navy) }
 .studio-plans { position:absolute; overflow:hidden }
 .exercise { grid-template-rows:auto 1fr }
@@ -52,7 +51,7 @@
   border-top:1px solid #070d2361; text-wrap:pretty; line-height:1.5;
   font-weight:500; font-size:clamp(1rem,1.22vw,1.22rem); transition:background-color .2s;
 }
-.answers button:last-child { border-bottom:1px solid #070d2361 }
+.answers button[aria-pressed="false"]:is(:focus-visible,:active) { background-color:#fcfbf7aa }
 .answers button::before {
   content:""; width:1.15em; height:1.15em; position:relative; top:.15em; box-sizing:border-box;
   border:1.5px solid var(--navy); border-radius:50%; padding:.18em; background-clip:content-box;
@@ -64,7 +63,7 @@
 .review strong { font-weight:700 }
 .review-actions { display:flex; flex-wrap:wrap; gap:.4rem 1rem; justify-content:space-between; align-items:center }
 .review-actions button { min-height:44px }
-.retry { display:inline-flex; align-items:center; gap:.5rem; font-size:.95rem; font-weight:550 }
+.retry { display:inline-flex; align-items:center; gap:.5rem; font-size:.95rem; font-weight:550; padding-inline:.6em; transition:background-color .2s }
 
 /* Actual spend and planned spend share the same axis and stay distinguishable in greyscale. */
 .project-costs { display:flex; flex-wrap:wrap; margin:2.25rem 0 0; gap:1rem clamp(1.5rem,3vw,3.25rem) }
@@ -87,27 +86,42 @@
 
 /* Program index with a return path to each corresponding assignment. */
 .studio-courses .section-head { flex-wrap:wrap; row-gap:.5rem }
-.studio-courses .text-link,.course button { min-height:44px }
-.courses { border-top:1px solid var(--navy) }
+.studio-courses .text-link,.course :is(button,[data-program]) { min-height:44px }
 .course {
   display:grid; align-items:center;
   grid-template-columns:16fr 55fr 23fr; gap:3%;
-  border-bottom:1px solid var(--line); padding-block:clamp(1rem,1.7vw,1.75rem);
+  padding-block:clamp(1rem,1.7vw,1.75rem);
 }
+.course + .course { border-top:1px solid var(--line) }
 .course-format { font-size:clamp(.95rem,1.15vw,1.2rem); color:var(--muted) }
 .course h3 { font-size:clamp(1.35rem,2vw,2rem); letter-spacing:-.035em; line-height:1.4 }
-.course button { display:inline-flex; align-items:center; gap:.65em; text-align:start; letter-spacing:inherit; text-wrap:balance }
-.course button .icon { width:1em; height:1em }
+.course :is(button,[data-program]) {
+  display:inline-flex; align-items:center; gap:.65em; text-align:start; letter-spacing:inherit;
+  text-wrap:balance; max-width:100%; position:relative; isolation:isolate;
+}
+.course :is(button,[data-program])::before {
+  content:""; position:absolute; inset:-.25em -.4em; z-index:-1; pointer-events:none;
+  background:var(--sky); opacity:0; transition:opacity .23s var(--ease);
+}
+.course :is(button,[data-program]) .icon { width:1em; height:1em }
 .try-task { justify-self:end; color:var(--deep-blue) }
 .try-task .icon { rotate:180deg }
 .studio-enquiry { margin-top:1.75rem }
-.course button:focus-visible,.retry:focus-visible { text-decoration:underline; text-underline-offset:.2em }
-@media (hover:hover) {
-  .exercise-switch button:hover::after { transform:scaleX(1) }
-  .answers button[aria-pressed="false"]:hover { background-color:#fcfbf778 }
-  .course button:hover,.retry:hover { text-decoration:underline; text-underline-offset:.2em }
+.course :is(button,[data-program]):is(:focus-visible,:active)::before { opacity:1 }
+.retry:is(:focus-visible,:active) { background:var(--white) }
+@media screen and (hover:hover) and (pointer:fine) {
+  .exercise-switch [aria-pressed="false"]:hover,.retry:hover { background:var(--white) }
+  .answers button[aria-pressed="false"]:hover { background-color:#fcfbf7aa }
+  .course :is(button,[data-program]):hover::before { opacity:1 }
+  html[data-motion="on"] .answers button[aria-pressed="false"]:hover::before { scale:1.17 }
+  html[data-motion="on"] .course :is(button,[data-program]):hover .icon { translate:4px -4px }
+  html[data-motion="on"] .retry:hover .icon { rotate:-50deg }
 }
 @media screen {
+  html[data-motion="on"] .answers button::before { transition:scale .21s var(--ease) }
+  html[data-motion="on"] .answers button[aria-pressed="false"]:focus-visible::before { scale:1.17 }
+  html[data-motion="on"] .course :is(button,[data-program]) .icon { transition:translate .26s var(--ease) }
+  html[data-motion="on"] .course :is(button,[data-program]):is(:focus-visible,:active) .icon { translate:4px -4px }
   html[data-motion="on"] .practice.in-view .exercise:not([hidden]) .prompt,
   html[data-motion="on"] .review p:not([hidden]) { animation:open-exercise .32s var(--ease) }
   html[data-motion="on"] .answers button[aria-pressed="true"]::before { animation:mark-answer .28s var(--ease) }
@@ -117,13 +131,17 @@
     animation:compare-spend .48s var(--settle);
   }
   html[data-motion="on"] .retry .icon { transition:rotate .28s var(--ease) }
-  html[data-motion="on"] .retry:is(:hover,:focus-visible) .icon { rotate:-45deg }
+  html[data-motion="on"] .retry:is(:focus-visible,:active) .icon { rotate:-50deg }
   @keyframes open-exercise { from { opacity:.45; transform:translateY(7px) } }
   @keyframes mark-answer {
     from { transform:scale(.74) }
     55% { transform:scale(1.14) }
   }
   @keyframes compare-spend { from { transform:scaleX(0) } }
+}
+@media (forced-colors:active) {
+  .exercise-switch [aria-pressed="true"] { outline:2px solid Highlight; outline-offset:-3px }
+  .answers [aria-pressed="true"]::before { outline:3px solid Highlight }
 }
 @media (max-width:1050px) {
   .studio-opening,.practice-head,.exercise { column-gap:5%; grid-template-columns:minmax(0,42fr) minmax(0,53fr) }
@@ -170,14 +188,14 @@
   .project-costs { margin-top:1.3rem; gap:1rem 2rem; justify-content:flex-start; text-align:left }
   .project-costs dd { font-size:clamp(1.6rem,6vw,2.1rem) }
   .chart-key .instruction { width:100%; padding-bottom:.35rem }
-  .exercise-switch { gap:.5rem; flex-wrap:wrap }
-  .exercise-switch button { font-size:clamp(.87rem,3.9vw,1rem) }
+  .exercise-switch { gap:.25rem }
+  .exercise-switch button { padding-inline:.28rem; font-size:clamp(.87rem,3.9vw,1rem) }
   .answers button { padding-inline:.5rem; gap:.5rem .7rem }
   .review-actions { gap:0 .6rem }
   .review-actions button { font-size:.9rem }
   .course { grid-template-columns:1fr }
   .course h3 { font-size:clamp(1.18rem,4.1vw,1.4rem) }
-  .course button { justify-content:space-between; width:100% }
+  .course :is(button,[data-program]) { justify-content:space-between; width:100% }
   .try-task { grid-area:auto; justify-self:start }
   .studio-courses .section-head { flex-direction:column; align-items:start }
 }
@@ -191,4 +209,11 @@
 @media (max-width:300px) {
   .exercise-switch { display:grid; gap:0 }
   .exercise-switch button,.exercise-switch [value="ai-work"] { text-align:left }
+}
+@container exercise-topics (max-width:26rem) {
+  .exercise-switch button { padding-inline:.25rem; overflow-wrap:normal }
+}
+@container exercise-topics (max-width:18rem) {
+  .exercise-switch button { flex-basis:100%; overflow-wrap:anywhere }
+  .exercise-switch button span { display:inline }
 }

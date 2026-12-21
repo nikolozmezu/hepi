@@ -4,22 +4,44 @@
 .letters-copy h2{max-width:11em}
 .letters-copy p{margin-block:1.25em;max-width:27em;font-size:clamp(1.02rem,1.26vw,1.27rem)}
 .letters-copy .text-link{color:var(--peach)}
-.letters-row{border-bottom:1px solid #fcfbf757}
-.letters-row button{display:flex;align-items:center;justify-content:space-between;gap:1rem;text-align:left;
-  width:100%;font-size:clamp(1.65rem,3.1vw,3.55rem);font-weight:450;line-height:1.22;letter-spacing:-.04em;padding-block:.43em;border-top:1px solid #fcfbf757}
-.letters-row button span::first-letter{color:var(--peach);font-weight:720}
-.letters-row button:nth-child(n+3) span::first-letter{color:var(--sky)}
-.letters-row .icon{width:.65em;height:.65em;min-width:22px;min-height:22px;transition:transform .26s var(--ease)}
+.letters-row{container:letter-index / inline-size}
+.letters-row :is(button,.static-link){
+  --accent:var(--peach); display:flex; align-items:center; justify-content:space-between;
+  gap:1rem; text-align:left; width:100%; padding:.43em .46em;
+  font-size:clamp(1.65rem,3.1vw,3.55rem);font-weight:450;line-height:1.22;letter-spacing:-.04em;
+  transition:background-color .2s var(--ease),color .16s;
+}
+.letters-row :is(button:nth-of-type(n+3),noscript:nth-of-type(n+3) .static-link){--accent:var(--sky)}
+.letters-row span{transition:transform .28s var(--settle)}
+.letters-row span::first-letter{color:var(--initial,var(--accent));font-weight:720}
+.letters-row .icon{width:.65em;height:.65em;min-width:22px;min-height:22px;transition:transform .28s var(--settle)}
 .about-letters :focus-visible{outline-color:var(--peach)}
-@media(hover:hover){
+.letters-row :is(button,.static-link):is(:focus-visible,:active){
+  --selection-bg:var(--navy);--selection-ink:var(--white);
+  --initial:var(--navy);color:var(--navy);background:var(--accent);outline-color:currentColor;outline-offset:-5px;
+}
+@media(hover:hover) and (pointer:fine){
  .letters-copy .text-link:hover{color:var(--sky)}
- .letters-row button:hover{color:var(--peach)}
- .letters-row button:nth-child(n+3):hover{color:var(--sky)}
- .letters-row button:hover .icon{transform:translate(3px,-3px)}
+ .letters-row :is(button,.static-link):hover{
+   --selection-bg:var(--navy);--selection-ink:var(--white);
+   --initial:var(--navy);color:var(--navy);background:var(--accent)
+ }
+ .letters-row :is(button,.static-link):is(:hover,:focus-visible) span{transform:translateX(.14em)}
+ .letters-row :is(button,.static-link):is(:hover,:focus-visible) .icon{transform:rotate(45deg)}
 }
 @media(max-width:740px){
  .letters-layout{grid-template-columns:minmax(0,1fr);gap:2.2rem}
  .letters-copy p{max-width:33em;margin-block:1.15em .8em}
  .letters-copy h2{max-width:100%}
- .letters-row button{font-size:clamp(1.45rem,6.2vw,2rem);padding-block:.58em}
+ .letters-row :is(button,.static-link){font-size:clamp(1.45rem,6.2vw,2rem);padding-block:.58em}
+}
+@container letter-index (max-width:14rem){
+ .letters-row :is(button,.static-link){gap:.3em;padding-inline:.23em}
+}
+@container letter-index (max-width:12rem){
+ .letters-row :is(button,.static-link){padding-inline:.15em;letter-spacing:-.06em}
+ .letters-row .icon{display:none}
+}
+@container letter-index (max-width:9.5rem){
+ .letters-row :is(button,.static-link){font-size:1.35rem}
 }

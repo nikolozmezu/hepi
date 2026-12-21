@@ -29,8 +29,9 @@
     'assessment plan week-time week-communication week-ai week-career week-business ai-workshop ' +
     'practice brief-task report-task budget-task questions next-group team-training free-workshops ' +
     'part-1 part-2 part-3 part-4 next human-ai empowerment productivity innovation footer-nav ' +
-    'outline-leadership outline-ai-work outline-finance'
+    'outline-leadership outline-ai-work outline-finance outline register'
   ).split(' '));
+  const courses = new Set(['leadership','ai-work','finance']);
   const areas = 'sales strategy management hr finance process';
   const goals = 'time communication ai career business';
   const choices = {
@@ -93,7 +94,8 @@
     const version = parts[0] === 'v2' ? '2' : '1';
     if (version === '2') parts.shift();
     const language = parts.shift() || 'ka';
-    const page = parts.join('/');
+    const course = version === '2' && parts.length === 2 && parts[0] === 'programs' && courses.has(parts[1]) ? parts[1] : '';
+    const page = course ? 'programs' : parts.join('/');
     if (!['ka', 'en'].includes(language) || !pages.has(page)) return null;
 
     // Both sites expose their language-switch link builder. Reuse the public
@@ -109,15 +111,23 @@
         // A navigation may still be in progress. Use the public page URL.
       }
     }
+    if (course) url.searchParams.set('view',course);
     return {version, language, page, ...publicView(url)};
   }
 
   function siteUrl(state, version = state.version) {
     const folder = (version === '2' ? 'v2/' : '') + state.language + '/';
-    const path = folder + (state.page ? state.page + '/' : '') + 'index.html';
+    const course = state.params.get('view');
+    const detail = version === '2' && courses.has(course);
+    const page = detail ? 'programs/' + course : state.page;
+    const path = folder + (page ? page + '/' : '') + 'index.html';
     const url = new URL(path, root);
     url.search = state.params;
-    url.hash = state.hash;
+    if (detail) url.searchParams.delete('view');
+    // V1 still displays the outline in its catalogue, V2 has a full document.
+    if (courses.has(course)) {
+      url.hash = detail ? (['#register','#outline','#top'].includes(state.hash) ? state.hash : '') : '#programs';
+    } else url.hash = state.hash;
     return url.href;
   }
 
@@ -175,6 +185,7 @@
     const onLocation = () => sync();
     const onSelection = () => requestAnimationFrame(() => sync(true));
     site.addEventListener('hashchange', onLocation);
+    site.addEventListener('hepi:section', onLocation);
     site.addEventListener('popstate', onLocation);
     site.navigation?.addEventListener('currententrychange', onLocation);
     for (const event of ['click', 'change', 'close', 'keyup']) {

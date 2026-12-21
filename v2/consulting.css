@@ -9,33 +9,35 @@
 .consulting-lead h1 { font-size: clamp(2.8rem, 5.1vw, 5.45rem); line-height: 1.12; text-wrap: balance }
 .consulting-lead .intro { max-width: 32em }
 .consulting-lead .page-actions { margin-top: 26px }
+.project-book { container: project-topics / inline-size }
 .project-index {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  border-top: 1px solid var(--navy);
+  overflow-wrap: normal;
 }
 #areas-title { font-size: clamp(1.125rem, 1.55vw, 1.7rem); margin-block: 20px }
 .area-controls .topic-select { display: none }
+.area-controls, .case-spread, .example-instruction button { --selection-bg: var(--navy); --selection-ink: var(--white) }
 .area-controls .topic-list {
   display: flex;
-  gap: clamp(16px, 1.8vw, 34px);
+  gap: clamp(3px, .35vw, 6px);
 }
 .area-controls button {
   display: flex;
   align-items: center;
   gap: .5em;
-  padding-block: 22px;
+  padding: 20px clamp(8px, .95vw, 16px);
   text-align: start;
   color: var(--muted);
   font-weight: 500;
   font-size: clamp(.9375rem, 1.1vw, 1.125rem);
-  transition: color .18s;
+  transition: color .18s, background-color .25s var(--ease);
 }
 .area-controls .i-arrow { display: none }
-.area-controls [aria-pressed="true"] { color: var(--navy); box-shadow: inset 0 -3px 0 currentColor }
-.area-controls button:is(:hover, :focus-visible) { color: var(--navy); text-decoration: underline; text-underline-offset: .25em }
+.area-controls [aria-pressed="true"] { color: var(--navy); background: var(--peach) }
+.area-controls [aria-pressed="false"]:is(:focus-visible, :active) { color: var(--navy); background: var(--sky) }
 
 .case-spread {
   display: grid;
@@ -106,7 +108,7 @@
   transition: color .2s, background-color .2s;
 }
 .discount-stepper button:disabled { opacity: .4; cursor: default }
-.discount-stepper :enabled:is(:hover, :focus-visible, :active) { color: var(--navy); background: var(--sky) }
+.discount-stepper :enabled:is(:focus-visible, :active) { color: var(--navy); background: var(--sky) }
 #discount-label { grid-area: label; text-align: center; margin-top: 8px }
 #discount {
   grid-area: bar;
@@ -173,13 +175,30 @@
 .example-instruction{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
 .example-instruction span{margin-inline-end:.7rem}
 .example-instruction button{min-width:46px;min-height:44px;font-weight:600;padding:.4em;line-height:1}
-.example-instruction button:is([aria-pressed=true],:hover){color:var(--navy);background:var(--sky)}
-.example-instruction button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.25em}
+.example-instruction button[aria-pressed=true]{color:var(--navy);background:var(--sky)}
+.example-instruction button[aria-pressed=false]:is(:focus-visible,:active){color:var(--navy);background:var(--peach)}
 @media (max-width:500px){.example-instruction span{width:100%;margin-bottom:.3em}}
-.discount-end .text-link:is(:hover, :focus-visible) { color: var(--white) }
+.discount-end .text-link:focus-visible { color: var(--white) }
 .discount-case:has(.discount-control[hidden]) .approval-levels { margin-top: 30px }
 #areas:has(.area-controls[hidden]) figure { align-self: start; aspect-ratio: 1.3 }
+@media screen and (hover: hover) and (pointer: fine) {
+  .area-controls [aria-pressed="false"]:hover, .area-controls .topic-select select:hover, .discount-stepper button:enabled:hover {
+    color: var(--navy);
+    background: var(--sky);
+  }
+  .example-instruction button[aria-pressed="false"]:hover { color: var(--navy); background: var(--peach) }
+  .discount-end .text-link:hover { color: var(--white) }
+  html[data-motion="on"] .area-controls .topic-select:hover .icon { translate: 0 3px }
+  html[data-motion="on"] .discount-stepper button:enabled:hover .icon { scale: 1.22 }
+  html[data-motion="on"] #discount:hover::-webkit-slider-thumb { transform: scale(1.13) }
+  html[data-motion="on"] #discount:hover::-moz-range-thumb { transform: scale(1.13) }
+}
 @media screen {
+  html[data-motion="on"] .area-controls .topic-select select { transition: background-color .23s var(--ease) }
+  html[data-motion="on"] .area-controls .topic-select .icon { transition: translate .24s var(--ease) }
+  html[data-motion="on"] .discount-stepper .icon { transition: scale .23s var(--settle) }
+  html[data-motion="on"] .discount-stepper button:focus-visible .icon { scale: 1.22 }
+  html[data-motion="on"] .discount-stepper button:enabled:active .icon { scale: .83; transition-duration: .07s }
   html[data-motion="on"] .discount-stepper output {
     transition: scale .25s var(--settle);
   }
@@ -201,10 +220,10 @@
   @keyframes approve-discount { from { stroke-dashoffset: 24 } }
 }
 @media (max-width: 1150px) {
-  .area-controls .topic-list { gap: 14px }
-  .area-controls button { font-size: .875rem }
+  .area-controls button { font-size: .875rem; padding-inline: 8px }
 }
-@media (max-width: 1040px) {
+/* Fit by the room available for the labels, including text-only zoom. */
+@container project-topics (max-width: 64rem) {
   .area-controls .topic-list { display: none }
   .area-controls .topic-select { display: flex; position: relative; align-items: center }
   .area-controls select {
@@ -223,6 +242,17 @@
   .area-controls .i-down { position: absolute; right: 14px; pointer-events: none }
   .project-index { padding-block: 14px }
   #areas-title { margin: 0 }
+}
+@container project-topics (max-width: 36rem) {
+  .project-index { display: block; padding: 22px 0 16px }
+  #areas-title { margin-bottom: 14px }
+}
+@container project-topics (max-width: 17.5rem) {
+  .area-controls .topic-select { display: none }
+  .area-controls .topic-list { display: grid; grid-template-columns: minmax(0, 1fr) }
+  .area-controls button { font-size: 1rem; min-height: 44px; padding: .5em .6em; overflow-wrap: anywhere }
+}
+@media (max-width: 1040px) {
   .case-spread { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr) }
 }
 @media (max-width: 860px) {
@@ -242,8 +272,6 @@
 @media (max-width: 640px) {
   .consulting-lead { padding-block: 36px }
   .consulting-lead h1 { font-size: clamp(2rem, 9.4vw, 3rem) }
-  .project-index { display: block; padding: 22px 0 16px }
-  #areas-title { margin-bottom: 14px }
   .case-spread figure, #areas:has(.area-controls[hidden]) figure { aspect-ratio: 1.7 }
   .case-spread .cases { padding: clamp(20px, 5.6vw, 32px) }
   .cases h3 { font-size: clamp(1.4rem, 5.6vw, 1.8rem) }
@@ -258,6 +286,7 @@
 }
 @media (forced-colors: active) {
   #discount { appearance: auto }
+  :is(.area-controls,.example-instruction) [aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -3px }
 }
 @media (max-width: 290px) {
   .discount-stepper button { width: 38px }

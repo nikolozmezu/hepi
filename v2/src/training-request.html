@@ -1,14 +1,17 @@
-<template id="training-request">
-  <div class="request" id="register">
-    <h3>{{შემდეგი ჯგუფი|Next group}}</h3>
-    <p>{{შემდეგი ჯგუფის დაწყების თარიღი ჯერ არ გამოგვიცხადებია. თუ მხოლოდ თარიღი გაინტერესებთ, სახელისა და ელფოსტის მითითებაც საკმარისია.|We haven’t announced a start date yet. For a date update, just enter your name and email.}}</p>
-    <form class="mail-form compact" method="post">
-      <label>{{სახელი და გვარი|Full name}}<input name="name" required autocomplete="name" maxlength="90"></label>
-      <label>{{ელფოსტა|Email}}<input type="email" name="email" required autocomplete="email" maxlength="160"></label>
-      <label class="wide">{{შეკითხვა (არასავალდებულო)|Question (optional)}}<textarea name="message" rows="2" maxlength="1200"></textarea></label>
-      <button class="btn btn-navy" type="submit">{{წერილის გადახედვა|Review draft}} [icon:arrow]</button>
-      <small>{{წერილი თქვენი ელფოსტიდან გამოგზავნეთ. ეს ადგილის დაჯავშნას არ ნიშნავს.|Send the request from your email app. This does not reserve a seat.}}</small>
-    </form>
-    <a class="text-link" href="%%teamContact%%" data-topic="team">{{ტრენინგი გუნდისთვის|Request team training}} [icon:arrow]</a>
-  </div>
-</template>
+<section class="request" id="register" aria-labelledby="next-group-title">
+    <div class="wrap">
+      <div>
+        <h2 id="next-group-title">{{შემდეგი ჯგუფი|Next group}}</h2>
+        <p>{{დაწყების თარიღი ჯერ არ გამოგვიცხადებია. თუ გსურთ, რომ ჯგუფის გახსნისას შეგატყობინოთ, მოგვწერეთ თქვენი სახელი და ელფოსტა.|We haven’t announced a start date yet. Send us your name and email if you’d like to hear when the group opens.}}</p>
+        <a class="text-link" href="%%contact%%?topic=team&amp;program=%%course.slug%%#contact">{{ტრენინგი გუნდისთვის|Request team training}} [icon:arrow]</a>
+      </div>
+      <form class="mail-form compact" method="post" hidden>
+        <label>{{სახელი და გვარი|Full name}}<input name="name" required autocomplete="name" maxlength="90"></label>
+        <label>{{ელფოსტა|Email}}<input type="email" name="email" required autocomplete="email" maxlength="160"></label>
+        <label class="wide">{{შეკითხვა (არასავალდებულო)|Question (optional)}}<textarea name="message" rows="2" maxlength="1200"></textarea></label>
+        <button class="btn btn-navy" type="submit">{{წერილის გადახედვა|Review draft}} [icon:arrow]</button>
+        <small>{{წერილი თქვენი ელფოსტიდან გამოგზავნეთ. ეს ადგილის დაჯავშნას არ ნიშნავს.|Send the request from your email app. This does not reserve a seat.}}</small>
+      </form>
+      <noscript><a class="text-link" href="mailto:contact@hepi.ge">contact@hepi.ge [icon:diagonal]</a></noscript>
+    </div>
+  </section>

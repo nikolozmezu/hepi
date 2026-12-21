@@ -1,0 +1,86 @@
+@property --cover-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* The anchor keeps its footprint. Only the ink inside the three covers moves. */
+@media screen {
+  html[data-motion="on"] .program[data-program] { --cover-active: 0 }
+  html[data-motion="on"] .program[data-program]:focus-visible { --cover-active: 1 }
+  @media (hover: hover) and (pointer: fine) {
+    html[data-motion="on"] .program[data-program]:hover { --cover-active: 1 }
+  }
+
+  /* The two speakers lean in one after the other. All three arches share
+     the same local centre so their white intersection stays registered. */
+  html[data-motion="on"] .program[data-program="leadership"] .cover-print > g > path {
+    transform-origin: 154px 210px;
+    scale: calc(1 + .1 * var(--cover-active)) 1;
+    transition: scale .48s var(--settle);
+  }
+  html[data-motion="on"] .program[data-program="leadership"] .cover-print g g path {
+    translate: calc(13px * var(--cover-active));
+    transition: translate .39s var(--settle);
+  }
+  html[data-motion="on"] .program[data-program="leadership"] .cover-print g g path + path {
+    translate: calc(-13px * var(--cover-active));
+    transition-delay: calc(75ms * var(--cover-active));
+  }
+
+  /* Keep the SVG's existing pivot intact. The extra rotation is around (0,0),
+     so translate by centre - rotated centre at every point along the arc. */
+  html[data-motion="on"] .program[data-program="ai-work"] .cover-print circle {
+    transform-origin: 200px 106px;
+    scale: calc(1 - .12 * var(--cover-active));
+    translate: calc(24px * var(--cover-active));
+    transition: scale .48s var(--settle), translate .58s var(--settle);
+  }
+  html[data-motion="on"] .program[data-program="ai-work"] .cover-print ellipse {
+    --cover-angle: calc((10 - var(--ring)) * 5deg * var(--cover-active));
+    rotate: var(--cover-angle);
+    translate:
+      calc(200px * (1 - cos(var(--cover-angle))) + 106px * sin(var(--cover-angle)))
+      calc(106px * (1 - cos(var(--cover-angle))) - 200px * sin(var(--cover-angle)));
+    transition: --cover-angle calc(.46s + .012s * var(--ring)) cubic-bezier(.22,.6,.18,1);
+    &:nth-child(1)  { --ring: 1 }
+    &:nth-child(2)  { --ring: 2 }
+    &:nth-child(3)  { --ring: 3 }
+    &:nth-child(4)  { --ring: 4 }
+    &:nth-child(5)  { --ring: 5 }
+    &:nth-child(6)  { --ring: 6 }
+    &:nth-child(7)  { --ring: 7 }
+    &:nth-child(8)  { --ring: 8 }
+    &:nth-child(9)  { --ring: 9 }
+    &:nth-child(10) { --ring: 10 }
+    &:nth-child(11) { --ring: 11 }
+    &:nth-child(12) { --ring: 12 }
+    &:nth-child(13) { --ring: 13 }
+    &:nth-child(14) { --ring: 14 }
+    &:nth-child(15) { --ring: 15 }
+    &:nth-child(16) { --ring: 16 }
+    &:nth-child(17) { --ring: 17 }
+    &:nth-child(18) { --ring: 18 }
+    &:nth-child(19) { --ring: 19 }
+  }
+
+  /* Lift both faces of each column from the same baseline. Keep the original
+     translations on their groups, including the top margin of the last bar. */
+  html[data-motion="on"] .program[data-program="finance"] .cover-print circle {
+    translate: calc(-94px * var(--cover-active)) calc(-6px * var(--cover-active));
+    transition: translate .65s var(--settle);
+  }
+  html[data-motion="on"] .program[data-program="finance"] .cover-print > g > g {
+    &:nth-of-type(1) { --gain: .42; --step: 0ms }
+    &:nth-of-type(2) { --gain: .35; --step: 50ms }
+    &:nth-of-type(3) { --gain: .26; --step: 100ms }
+    &:nth-of-type(4) { --gain: .17; --step: 150ms }
+    &:nth-of-type(5) { --gain: .065; --step: 200ms }
+    & path {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      scale: 1 calc(1 + var(--gain) * var(--cover-active));
+      transition: scale .39s var(--settle) calc(var(--step) * var(--cover-active));
+    }
+  }
+}

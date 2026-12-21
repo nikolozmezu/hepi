@@ -1,91 +1,11 @@
-<!-- Each workbook opens its outline. The exercise has its own URL. -->
     <article class="course-edition">
-      <button type="button" class="program" data-open="leadership" data-groups="owners managers" data-subject="leadership" data-format="training" aria-haspopup="dialog">
+      <a class="program" [nav:%%course.slug%%] data-program="%%course.slug%%" data-groups="%%course.groups%%" data-subject="%%course.subject%%" data-format="%%course.format%%">
         <span class="book-jacket">
-          <span class="book-label"><span class="program-format">{{ტრენინგი|Training}}</span>[icon:diagonal]</span>
-          <svg class="cover-print" viewBox="0 0 400 210" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
-            <g transform="translate(46,0)">
-              <path d="M0 210V105a105 105 0 0 1 210 0v105Z" fill="var(--peach)"/>
-              <path d="M98 210V105a105 105 0 0 1 210 0v105Z" fill="var(--sky)"/>
-              <path d="M98 210V105a105 105 0 0 1 56-93 105 105 0 0 1 56 93v105Z" fill="var(--white)"/>
-              <g fill="var(--navy)">
-                <path d="M90 210v-41c21 0 31-11 31-26v-13h11l-15-31a48 48 0 1 0-80 49v62Z"/>
-                <path d="M218 210v-41c-21 0-31-11-31-26v-13h-11l15-31a48 48 0 1 1 80 49v62Z"/>
-              </g>
-            </g>
-          </svg>
+          <span class="book-label"><span class="program-format">%%course.label%%</span>[icon:diagonal]</span>
+          %%course.cover%%
         </span>
-        <span class="program-title">{{გუნდის მართვა და დელეგირება|Team leadership and delegation}}</span>
-        <span class="program-summary">{{როგორ სთხოვთ კოლეგას ორ ესკიზს ისე, რომ შეხვედრამდე მათი გადახედვა მოასწროთ?|How would you brief a colleague so you have time to review both sketches before the meeting?}}</span>
-      </button>
-      <a class="text-link sample" href="%%professionals%%?exercise=leadership#practice">{{სცადეთ დელეგირება|Practise delegating}} [icon:arrow]</a>
-    </article>
-    <article class="course-edition">
-      <button type="button" class="program" data-open="ai-work" data-groups="managers individuals" data-subject="ai" data-format="workshop" aria-haspopup="dialog">
-        <span class="book-jacket">
-          <span class="book-label"><span class="program-format">{{ვორქშოფი|Workshop}}</span>[icon:diagonal]</span>
-          <svg class="cover-print" viewBox="0 0 400 210" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
-            <circle cx="200" cy="106" r="97" fill="var(--peach)"/>
-            <g fill="none" stroke="var(--navy)" stroke-width="2.45">
-              <ellipse cx="200" cy="106" rx="154" ry="12" transform="rotate(-27.900000000000002 200 106)"/>
-              <ellipse cx="200" cy="106" rx="154" ry="15.65" transform="rotate(-24.8 200 106)"/>
-              <ellipse cx="200" cy="106" rx="154" ry="19.3" transform="rotate(-21.7 200 106)"/>
-              <ellipse cx="200" cy="106" rx="154" ry="22.95" transform="rotate(-18.6 200 106)"/>
-              <ellipse cx="200" cy="106" rx="154" ry="26.6" transform="rotate(-15.5 200 106)"/>
-              <ellipse cx="200" cy="106" rx="154" ry="30.25" transform="rotate(-12.4 200 106)"/>
-              <ellipse cx="200" cy="106" rx="154" ry="33.9" transform="rotate(-9.3 200 106)"/>
-              <ellipse cx="200" cy="106" rx="154" ry="37.55" transform="rotate(-6.2 200 106)"/>
-              <ellipse cx="200" cy="106" rx="154" ry="41.2" transform="rotate(-3.1 200 106)"/>
-              <ellipse cx="200" cy="106" rx="154" ry="44.85" transform="rotate(0 200 106)"/>
-              <ellipse cx="200" cy="106" rx="154" ry="48.5" transform="rotate(3.1 200 106)"/>
-              <ellipse cx="200" cy="106" rx="154" ry="52.15" transform="rotate(6.2 200 106)"/>
-              <ellipse cx="200" cy="106" rx="154" ry="55.8" transform="rotate(9.3 200 106)"/>
-              <ellipse cx="200" cy="106" rx="154" ry="59.449999999999996" transform="rotate(12.4 200 106)"/>
-              <ellipse cx="200" cy="106" rx="154" ry="63.1" transform="rotate(15.5 200 106)"/>
-              <ellipse cx="200" cy="106" rx="154" ry="66.75" transform="rotate(18.6 200 106)"/>
-              <ellipse cx="200" cy="106" rx="154" ry="70.4" transform="rotate(21.7 200 106)"/>
-              <ellipse cx="200" cy="106" rx="154" ry="74.05" transform="rotate(24.8 200 106)"/>
-              <ellipse cx="200" cy="106" rx="154" ry="77.7" transform="rotate(27.900000000000002 200 106)"/>
-            </g>
-          </svg>
-        </span>
-        <span class="program-title">{{AI ყოველდღიურ სამუშაოში|AI in everyday work}}</span>
-        <span class="program-summary">{{AI-ის შეჯამება შეხვედრის ჩანაწერს შეადარეთ. რაზე შეთანხმდნენ მონაწილეები?|Check the AI summary against your notes. What did everyone agree to?}}</span>
-      </button>
-      <a class="text-link sample" href="%%professionals%%?exercise=ai-work#practice">{{შეამოწმეთ ანგარიში|Check a draft}} [icon:arrow]</a>
-    </article>
-    <article class="course-edition">
-      <button type="button" class="program" data-open="finance" data-groups="owners managers" data-subject="finance" data-format="masterclass" aria-haspopup="dialog">
-        <span class="book-jacket">
-          <span class="book-label"><span class="program-format">{{მასტერკლასი|Masterclass}}</span>[icon:diagonal]</span>
-          <svg class="cover-print" viewBox="0 0 400 210" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
-            <g transform="translate(37 18)">
-              <circle cx="245" cy="53" r="60" fill="var(--white)"/>
-              <g transform="translate(8 132)">
-                <path d="m0 24 48-24v60H0Z" fill="var(--navy)"/>
-                <path d="m48 0 14 12v48H48Z" fill="var(--sky)"/>
-              </g>
-              <g transform="translate(70 99)">
-                <path d="m0 24 48-24v93H0Z" fill="var(--navy)"/>
-                <path d="m48 0 14 12v81H48Z" fill="var(--sky)"/>
-              </g>
-              <g transform="translate(132 66)">
-                <path d="m0 24 48-24v126H0Z" fill="var(--navy)"/>
-                <path d="m48 0 14 12v114H48Z" fill="var(--sky)"/>
-              </g>
-              <g transform="translate(194 33)">
-                <path d="m0 24 48-24v159H0Z" fill="var(--navy)"/>
-                <path d="m48 0 14 12v147H48Z" fill="var(--sky)"/>
-              </g>
-              <g transform="translate(256 0)">
-                <path d="m0 24 48-24v192H0Z" fill="var(--navy)"/>
-                <path d="m48 0 14 12v180H48Z" fill="var(--sky)"/>
-              </g>
-            </g>
-          </svg>
-        </span>
-        <span class="program-title">{{ფინანსები მენეჯერებისთვის|Finance for managers}}</span>
-        <span class="program-summary">{{შეადარეთ პროექტის ხარჯები ბიუჯეტს და გაარკვიეთ, რაში დაიხარჯა დაგეგმილზე მეტი.|Compare planned and actual costs. Which expense went furthest over budget?}}</span>
-      </button>
-      <a class="text-link sample" href="%%professionals%%?exercise=finance#practice">{{შეადარეთ ხარჯები|Compare costs}} [icon:arrow]</a>
+        <span class="program-title">%%course.title%%</span>
+        <span class="program-summary">%%course.summary%%</span>
+      </a>
+      <a class="text-link sample" href="%%professionals%%?exercise=%%course.slug%%#practice">%%course.action%% [icon:arrow]</a>
     </article>

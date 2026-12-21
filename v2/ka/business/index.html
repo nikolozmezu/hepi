@@ -4,6 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <script>
+    // Older catalogue links used a query or a no-script outline.
+    const legacyProgram = new URLSearchParams(location.search).get('view') || location.hash.match(/^#outline-([\w-]+)$/)?.[1];
+    if (['leadership', 'ai-work', 'finance'].includes(legacyProgram)) {
+      const folder = '../../ka/programs/' + legacyProgram + '/';
+      location.replace(folder + (location.protocol === 'file:' ? 'index.html' : '') + (location.hash === '#register' ? '#register' : ''));
+    }
     // Local files load fonts through CSS. A crossorigin preload needs HTTP.
     if (location.protocol !== 'file:') {
       const fonts = ['Manrope'];
@@ -53,6 +59,7 @@
   <link rel="stylesheet" href="../../business.css">
   <link rel="stylesheet" href="../../motion.css">
   <noscript><link rel="stylesheet" href="../../static.css"></noscript>
+  <script src="../../scroll.js" defer></script>
   <script src="../../script.js" defer></script>
   <script src="../../motion.js" defer></script>
   <link rel="canonical" href="https://nikolozmezu.github.io/hepi/v2/ka/business/">
@@ -97,18 +104,22 @@
       <details class="dropdown">
         <summary>ვისთვისაა HEPI <svg class="icon i-down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="drop-list">
-          <a href="../../ka/business/index.html" aria-current="page">ბიზნესისთვის</a>
-          <a href="../../ka/professionals/index.html">პროფესიონალებისთვის</a>
-          <a href="../../ka/personal-development/index.html">პიროვნული განვითარებისთვის</a>
+          <div class="wrap">
+            <a href="../../ka/business/index.html" aria-current="page"><svg class="nav-symbol" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" fill="none"><path fill="var(--sky)" d="M3 39V17H16V39M18 39V5H31V39"/><path fill="var(--peach)" d="M29 39V22H42V39"/><path d="M3 32 15 20l6 6L40 7m-12 0h12v12"/></svg><span>ბიზნესისთვის</span></a>
+            <a href="../../ka/professionals/index.html"><svg class="nav-symbol" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" fill="none"><g fill="var(--peach)"><circle cx="13" cy="12" r="8"/><path d="M0 39v-4a13 13 0 0 1 26 0v4Z"/></g><g fill="var(--sky)"><circle cx="31" cy="12" r="8"/><path d="M18 39v-4a13 13 0 0 1 26 0v4Z"/></g><path d="M18 39v-4a13 13 0 0 1 4-9 13 13 0 0 1 4 9v4Z" fill="currentColor"/></svg><span>პროფესიონალებისთვის</span></a>
+            <a href="../../ka/personal-development/index.html"><svg class="nav-symbol" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" fill="none"><circle cx="22" cy="14" r="12" fill="var(--peach)"/><path d="M2 22h4a16 16 0 0 1 16 16v3h-4A16 16 0 0 1 2 25Zm40 0h-4a16 16 0 0 0-16 16v3h4a16 16 0 0 0 16-16Z" fill="var(--sky)"/><path d="M22 41V15m-6-3 6-6 6 6M22 8v30M9 29l13 12 13-12"/></svg><span>პიროვნული განვითარებისთვის</span></a>
+          </div>
         </div>
       </details>
       <details class="dropdown">
         <summary>სერვისები <svg class="icon i-down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
         <div class="drop-list">
-          <a href="../../ka/programs/index.html">სასწავლო პროგრამები</a>
-          <a href="../../ka/consulting/index.html">კონსალტინგი და დანერგვა</a>
-          <a href="../../ka/index.html#platform">ბიზნესის მართვის პლატფორმა <small>მზადდება</small></a>
-          <a href="../../ka/diagnostics/index.html">დიაგნოსტიკა და გაუმჯობესება</a>
+          <div class="wrap">
+            <a href="../../ka/programs/index.html"><svg class="nav-symbol" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" fill="none"><path d="M3 8q10-3 19 4v27q-9-7-19-4Z" fill="var(--sky)"/><path d="M41 8q-10-3-19 4v27q9-7 19-4Z" fill="var(--peach)"/><path d="M22 38V12M8 15q5-1 9 2M8 21q5-1 9 2M35 9v14l-3.5-3-3.5 3V10"/></svg><span>სასწავლო პროგრამები</span></a>
+            <a href="../../ka/consulting/index.html"><svg class="nav-symbol" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" fill="none"><circle cx="15" cy="22" r="14" fill="var(--peach)"/><circle cx="29" cy="22" r="14" fill="var(--sky)"/><path fill="currentColor" d="M22 10a14 14 0 0 1 0 24 14 14 0 0 1 0-24Z"/><path d="m9 22 5 5L34 7"/></svg><span>კონსალტინგი და დანერგვა</span></a>
+            <a href="../../ka/index.html#platform"><svg class="nav-symbol" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" fill="none"><path d="M2 29 22 18 42 29 22 41Z" fill="var(--peach)"/><path d="M2 21 22 10 42 21 22 33Z" fill="var(--sky)"/><path d="M2 14 22 3 42 14 22 25Z"/></svg><span>ბიზნესის მართვის პლატფორმა <small>მზადდება</small></span></a>
+            <a href="../../ka/diagnostics/index.html"><svg class="nav-symbol" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" fill="none"><circle cx="18" cy="18" r="16" fill="var(--sky)"/><path d="M18 2a16 16 0 0 1 16 16H18Z" fill="var(--peach)"/><path d="M10 24v-6m7 6V11m7 13v-3m5 8 12 12"/></svg><span>დიაგნოსტიკა და გაუმჯობესება</span></a>
+          </div>
         </div>
       </details>
       <a href="../../ka/community/index.html" data-community-link>HEPI Community</a>

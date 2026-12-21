@@ -25,6 +25,13 @@
   background: var(--peach);
   color: var(--navy);
 }
+.feature-link, .read-next, .post-body blockquote, .article-category {
+  --selection-bg: var(--navy);
+  --selection-ink: var(--white);
+}
+.feature-link, .read-next, .post-card a, .post-rubric nav a + a, .contents :is(summary,a) {
+  transition: background-color .21s var(--ease);
+}
 .feature-link figure {
   position: relative;
   min-height: clamp(340px, 31.5vw, 530px);
@@ -78,38 +85,43 @@
   display: flex;
   align-items: center;
   min-width: 0;
-  gap: 12px;
-  border-bottom: 1px solid var(--muted);
 }
-.blog-filters label:focus-within { border-color: var(--navy) }
 .article-search { width: clamp(230px, 18vw, 340px) }
-.article-category { width: clamp(20rem, 22vw, 23rem) }
+.article-category { width: clamp(20.5rem, 22vw, 23rem) }
 .blog-filters :is(input, select) {
   display: block;
   width: 100%;
   min-width: 0;
   min-height: 48px;
-  padding: 12px 0;
-  border: 0;
+  padding: 11px .8rem;
+  border: 1px solid var(--muted);
   font-size: 1rem;
-  background: transparent;
+  background: var(--white);
   color: var(--navy);
   line-height: 1.5;
+  transition: background-color .18s, border-color .18s;
 }
+.blog-filters .icon { position: absolute; pointer-events: none; transition: transform .22s var(--ease) }
+.article-search .icon { left: .8rem }
+.article-search input { padding-left: 2.7rem }
 .article-search input::placeholder { color: var(--muted); opacity: 1 }
-.article-category select { appearance: none; padding-right: 24px }
-.article-category .icon { position: absolute; width: 18px; right: 0; pointer-events: none }
+.article-category select { appearance: none; padding-right: 2.2rem }
+.article-category .icon { width: 18px; right: .75rem }
 .article-category option { background: var(--white) }
+.article-category select:where(:has(option:checked:not([value=all]))) { background: var(--peach); border-color: var(--navy) }
+.blog-filters :is(input,select):focus { background: var(--sky); border-color: var(--navy) }
+.article-search:focus-within input::placeholder { color: var(--deep-blue) }
 .blog-results { flex-wrap: wrap; margin-bottom: 25px; gap: 8px 20px }
-.post-list { border-bottom: 1px solid var(--line) }
 .post-card a {
+  --bleed: min(4vw, clamp(.7rem, 1.4vw, 1.6rem));
   display: grid;
   grid-template-columns: minmax(0, 19fr) minmax(0, 49fr) minmax(0, 18fr);
   grid-template-areas: "meta text photo";
   justify-content: space-between;
   align-items: start;
   column-gap: 7%;
-  border-top: 1px solid var(--line);
+  padding-inline: var(--bleed);
+  margin-inline: calc(-1 * var(--bleed));
   padding-block: clamp(25px, 2.4vw, 44px);
 }
 .post-card .post-meta {
@@ -118,6 +130,7 @@
   margin-top: 4px;
 }
 .post-card time { color: var(--muted) }
+.post-card :is(time,p) { transition: color .16s }
 .post-excerpt { grid-area: text; align-self: center }
 .post-excerpt h3 {
   font-size: clamp(1.35rem, 2.02vw, 2.125rem);
@@ -140,12 +153,16 @@
 /* Reading column and margin notes */
 .post.wrap, .read-next .wrap { max-width: 1250px }
 .post-lead { padding-block: clamp(24px, 2vw, 40px) clamp(28px, 3.25vw, 56px) }
-.post-rubric { padding-bottom: 14px; border-bottom: 1px solid var(--navy) }
 .post-rubric,
 .post-rubric nav,
 .post-byline { flex-wrap: wrap; gap: 6px 24px; font-size: .9375rem }
 .post-rubric nav { justify-content: flex-start }
-.post-rubric nav a + a { color: var(--deep-blue); padding-block: 8px }
+.post-rubric nav a + a, .contents :is(summary,a) {
+  --bleed: min(.75em, 4vw);
+  padding-inline: var(--bleed);
+  margin-inline: calc(-1 * var(--bleed));
+}
+.post-rubric nav a + a { color: var(--deep-blue); padding-block: .65em; font-weight: 550 }
 .return-link .icon { rotate: 180deg }
 .post-byline span { font-weight: 650 }
 .post-byline time { color: var(--muted) }
@@ -173,7 +190,6 @@
 @media (min-width: 901px) and (min-height: 650px) {
   .post-margin .post-tools { position: sticky; top: calc(var(--head) + 20px) }
 }
-.contents { border-block: 1px solid var(--line) }
 .contents summary {
   display: flex;
   align-items: center;
@@ -182,6 +198,7 @@
   padding-block: 15px;
   font-weight: 650;
 }
+.contents .icon { transition: rotate .22s var(--settle), transform .22s var(--settle) }
 .contents[open] .icon { rotate: 180deg }
 .contents ol {
   list-style: none;
@@ -189,7 +206,7 @@
   font-size: .9375rem;
   color: var(--text);
 }
-.contents a { display: block; padding: 10px 0; line-height: 1.52 }
+.contents a { display: block; padding-block: 11px; line-height: 1.52 }
 .copy-post { margin-top: 12px }
 .share-status { font-size: .9375rem; color: var(--muted); overflow-wrap: anywhere }
 .post-cover { grid-area: photo; aspect-ratio: 1.75 }
@@ -246,7 +263,7 @@
 .post-body td { text-align: right; white-space: nowrap; font-weight: 650 }
 .post-body :is(td,th) { border-block: 1px solid var(--line); padding-block: .85em }
 .post-body td { padding-left: 1em }
-.post-links { display: grid; gap: 5px; justify-items: start; margin-top: 2.4em; padding-top: 1.15em; border-top: 1px solid var(--navy) }
+.post-links { display: grid; gap: 5px; justify-items: start; margin-top: 2.4em }
 .post-links .text-link { color: var(--navy); font-size: 1rem; justify-content: flex-start }
 .read-next { background: var(--sky) }
 .read-next .wrap {
@@ -259,14 +276,21 @@
 #read-next-title { font-weight: 650 }
 .read-next h2 { font-size: clamp(1.625rem, 2.5vw, 2.5rem); text-wrap: pretty }
 .read-next figure { aspect-ratio: 1.45 }
-.read-next .icon { width: 38px; height: 38px }
-@media (hover: hover) {
-  :is(.feature-link, .post-card a, .read-next a):hover :is(h2, h3),
-  .post-rubric nav a:hover, .contents a:hover, .post-links a:hover {
-    text-decoration: underline;
-    text-decoration-thickness: .05em;
-    text-underline-offset: .2em;
-  }
+.read-next .icon { width: 38px; height: 38px; transition: transform .26s var(--settle) }
+:is(.feature-link,.post-card a,.post-rubric nav a + a,.contents summary,.contents a):is(:focus-visible,:active) { background: var(--sky) }
+.post-card a:is(:focus-visible,:active) :is(time,p) { color: var(--text) }
+:is(.post-card a,.post-rubric nav a + a,.contents summary,.contents a):focus-visible { outline-offset: -4px }
+.read-next:has(> a:is(:focus-visible,:active)) { background: var(--peach) }
+@media (hover: hover) and (pointer: fine) {
+  .blog-filters :is(input,select):hover { background: var(--sky); border-color: var(--navy) }
+  .article-search:hover input::placeholder { color: var(--deep-blue) }
+  .article-search:hover .icon { transform: scale(1.1) }
+  .article-category:hover .icon { transform: translateY(2px) }
+  :is(.feature-link, .post-card a, .post-rubric nav a + a, .contents summary, .contents a):hover { background: var(--sky) }
+  .post-card a:hover :is(time,p) { color: var(--text) }
+  .contents summary:hover .icon { transform: translateY(2px) }
+  .read-next:has(> a:hover) { background: var(--peach) }
+  .read-next a:hover .icon { transform: translateX(.25rem) }
 }
 
 @media (max-width: 1120px) {
@@ -275,7 +299,7 @@
   .blog-filters { flex: 1 1 35rem }
   .blog-filters label { width: auto }
   .blog-filters .article-search { flex: 1 1 14rem }
-  .blog-filters .article-category { flex: 1.2 1 20rem }
+  .blog-filters .article-category { flex: 1.2 1 20rem; min-width: min(100%,20rem) }
   .post-card a { column-gap: 5% }
   .post-rubric, .post-byline, .post-rubric nav { font-size: .875rem }
 }
@@ -303,11 +327,9 @@
     justify-content: space-between;
     flex-wrap: wrap;
     column-gap: 12px;
-    border-block: 1px solid var(--line);
     padding-block: 4px;
   }
   .post-margin .post-tools nav { flex: 1 1 11em }
-  .contents { border: none }
   .contents summary { min-height: 46px; width: fit-content; padding-block: 8px }
   .copy-post { margin-top: 0; min-height: 46px }
   .share-status:not(:empty) { flex-basis: 100%; padding: 0 0 12px }
@@ -329,7 +351,6 @@
   .post-meta { font-size: .8125rem }
   .blog-filters { flex-wrap: wrap; gap: 12px }
   .blog-filters .article-search { flex-basis: 13rem }
-  .blog-filters .article-category { flex-basis: 19rem }
   .post-card a {
     grid-template-columns: minmax(0, 68fr) minmax(0, 28fr);
     grid-template-areas: "meta meta" "text photo";
@@ -361,8 +382,10 @@
 }
 @media (max-width: 390px) {
   .post-rubric nav { display: grid; gap: 0; justify-items: start }
-  .post-rubric nav a + a { padding-top: 0 }
   .post-margin .post-tools nav { flex-basis: 100% }
   .post-body table { font-size: .89em }
-  .article-category select { font-size: 1rem; padding-right: 19px }
+}
+@media (max-width: 365px) {
+  .article-category select { padding-inline: .38rem 1.38rem; letter-spacing: -.035em }
+  .article-category .icon { right: .28rem; width: 15px }
 }

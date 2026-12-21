@@ -14,27 +14,22 @@
 .study-group img { object-position:50% 28% }
 
 /* Each topic is a weekly sheet, printed as a single page. */
-.week-layout { padding-top:1rem; padding-bottom:clamp(3rem,5.4vw,6rem) }
+.week-layout { container:weekly-plan / inline-size; padding-top:1rem; padding-bottom:clamp(3rem,5.4vw,6rem) }
 #plan-title { margin-bottom:1.25rem }
-.plan-controls { container:topics / inline-size }
+.plan-controls { container:topics / inline-size; --selection-bg:var(--navy); --selection-ink:var(--white) }
 .plan-controls #choose-topic { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 .plan-controls .topic-list {
-  display:flex; align-items:stretch; justify-content:space-between; gap:1rem;
-  border-top:0; border-bottom:1px solid var(--navy);
+  display:flex; align-items:stretch; gap:.35rem;
 }
 .plan-controls .topic-list button {
-  display:block; width:auto; position:relative; min-height:48px; padding:.85rem 0 1.15rem;
+  display:block; flex:1 1 auto; min-height:48px; padding:.9rem clamp(.45rem,1vw,1.15rem);
   border:0; font-size:clamp(1rem,1.25vw,1.25rem); font-weight:550; line-height:1.45;
-  letter-spacing:-.02em; text-align:start; color:var(--muted); transition:color .2s;
+  letter-spacing:-.02em; text-align:center; color:var(--muted); transition:color .2s, background-color .24s var(--ease);
 }
-.plan-controls .topic-list button::after {
-  content:""; position:absolute; inset:auto 0 -1px; height:4px; background:currentColor;
-  transform-origin:left; transform:scaleX(0); transition:transform .23s var(--ease);
-}
-.plan-controls .topic-list button:is(:focus-visible,[aria-pressed="true"]) { color:var(--navy) }
-.plan-controls .topic-list button:is(:focus-visible,[aria-pressed="true"])::after { transform:none }
+.plan-controls .topic-list [aria-pressed="true"] { color:var(--navy); background:var(--sky) }
+.plan-controls .topic-list [aria-pressed="false"]:is(:focus-visible,:active) { color:var(--navy); background:var(--peach) }
 .plan-controls .topic-select { display:none }
-.week-sheet { margin-top:1.65rem; --pad:clamp(1.7rem,3.2vw,3.5rem); background:var(--sky); padding:var(--pad) }
+.week-sheet { --pad:clamp(1.7rem,3.2vw,3.5rem); background:var(--sky); padding:var(--pad) }
 .week-notes,.print-logo { display:none }
 .weeks { display:grid; gap:3rem }
 .weeks article[aria-hidden] { grid-area:1/1; min-width:0 }
@@ -45,12 +40,12 @@
 }
 .week-heading h3 { font-size:clamp(1.6rem,2.5vw,2.75rem); line-height:1.32; letter-spacing:-.035em }
 .week-heading output {
-  position:relative; flex:none; font-size:.96rem; font-weight:550; line-height:1.4;
-  font-variant-numeric:tabular-nums; padding-bottom:.65rem; border-bottom:3px solid #070d2347;
+  position:relative; isolation:isolate; flex:none; font-size:.96rem; font-weight:550; line-height:1.4;
+  font-variant-numeric:tabular-nums; padding:.6em .85em; background:#fcfbf747;
 }
 .week-heading output::after {
-  content:""; position:absolute; inset:auto 0 -3px; height:3px;
-  background:var(--navy); transform:scaleX(var(--done,0)); transform-origin:left;
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:var(--white); transform:scaleX(var(--done,0)); transform-origin:left;
   transition:transform .35s var(--ease);
 }
 .weeks ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; padding-block:1.9rem; padding-inline:0; list-style:none }
@@ -88,7 +83,8 @@
 .study-next { display:grid; grid-template-columns:minmax(0,40fr) minmax(0,52fr); gap:8%; align-items:center }
 .study-group { min-height:22rem }
 .workshop-list h2 { margin-bottom:1.6rem }
-.workshop-list .story { padding:1.4rem 0; border-top:1px solid var(--line); position:relative }
+.workshop-list .story { padding:1.4rem 0; position:relative }
+.workshop-list .story + .story { border-top:1px solid var(--line) }
 .workshop-list h3 { font-size:clamp(1.25rem,1.95vw,1.85rem); line-height:1.4; letter-spacing:-.03em }
 .workshop-list h3 > :is(a,button) {
   display:flex; width:100%; text-align:start; align-items:center; justify-content:space-between;
@@ -98,13 +94,35 @@
 .workshop-list .story .icon { width:1em; height:1em }
 .workshop-list p { margin-top:.6rem; max-width:37em; color:var(--text); line-height:1.65; text-wrap:pretty }
 .workshop-list .text-link { min-height:44px; margin-top:.65rem }
-.workshop-list .story:focus-within h3 { color:var(--deep-blue) }
-@media (hover:hover) {
-  .plan-controls .topic-list button:hover { color:var(--navy) }
+@media screen and (hover:hover) and (pointer:fine) {
+  .plan-controls .topic-list [aria-pressed="false"]:hover { color:var(--navy); background:var(--peach) }
+  .plan-controls .topic-select select:hover { background:var(--peach) }
+  html[data-motion="on"] .plan-controls .topic-select:hover .icon { translate:0 3px }
+  .weeks label:hover::before { opacity:1 }
   .weeks label:hover input:not(:checked) { background-color:var(--white) }
-  .workshop-list .story:hover h3 { color:var(--deep-blue); text-decoration:underline; text-underline-offset:.23em }
+  .workshop-list .story:hover h3 { color:var(--deep-blue) }
+  .workshop-list .story:hover .icon { background:var(--peach) }
+  html[data-motion="on"] .weeks label:hover .week-day b { translate:0 -3px }
+  html[data-motion="on"] .workshop-list .story:hover .icon { rotate:10deg; scale:1.12 }
 }
 @media screen {
+  html[data-motion="on"] .plan-controls .topic-select select { transition:background-color .23s var(--ease) }
+  html[data-motion="on"] .plan-controls .topic-select .icon { transition:translate .24s var(--ease) }
+  .weeks label { position:relative; isolation:isolate }
+  .weeks label::before {
+    content:""; position:absolute; inset:-.65rem -.7rem; z-index:-1; pointer-events:none;
+    background:color-mix(in srgb,var(--white) 48%,transparent); opacity:0; transition:opacity .25s var(--ease);
+  }
+  .weeks label:has(input:focus-visible)::before,.weeks label:active::before { opacity:1 }
+  html[data-motion="on"] .weeks .week-day b { transition:translate .26s var(--settle) }
+  html[data-motion="on"] .weeks label:has(input:focus-visible) .week-day b { translate:0 -3px }
+  .workshop-list .story h3 { transition:color .22s }
+  .workshop-list .story .icon {
+    width:1.6em; height:1.6em; padding:.3em; border-radius:50%; background:var(--sky);
+    transition:background-color .22s,rotate .26s var(--settle),scale .26s var(--settle);
+  }
+  .workshop-list h3 :is(a,button):is(:focus-visible,:active) .icon { background:var(--peach) }
+  html[data-motion="on"] .workshop-list h3 :is(a,button):is(:focus-visible,:active) .icon { rotate:10deg; scale:1.12 }
   html[data-motion="on"] .week-layout.in-view .weeks article[aria-hidden="false"] { animation:week-in .32s var(--ease) }
   html[data-motion="on"] .weeks input:checked::before { animation:week-check .24s ease-out }
   html[data-motion="on"] .weeks article[aria-hidden="false"]:not(:has(input:not(:checked))) output {
@@ -119,6 +137,7 @@
   @keyframes week-complete { 42% { transform:translateY(-4px) } }
 }
 @media (forced-colors:active) {
+  .plan-controls .topic-list [aria-pressed="true"] { outline:2px solid Highlight; outline-offset:-3px }
   .weeks input { appearance:auto }
   .weeks input:checked::before { display:none }
 }
@@ -127,7 +146,7 @@
   .plan-controls .topic-list button { font-size:.95rem }
   .study-next { gap:6% }
 }
-@media (max-width:980px) {
+@container topics (max-width:55.75rem) {
   .plan-controls .topic-list { display:none }
   .plan-controls .topic-select { display:block; position:relative; width:100% }
   .plan-controls .topic-select select {
@@ -136,8 +155,12 @@
     background:var(--white); border:1px solid var(--navy); border-radius:0;
   }
   .plan-controls .topic-select .icon { position:absolute; width:1.2rem; height:1.2rem; top:calc(50% - .6rem); right:1rem; pointer-events:none }
+}
+@media (max-width:980px) {
   .study-next { grid-template-columns:1fr; gap:1.6rem }
   .study-group { min-height:0; aspect-ratio:2/1 }
+}
+@container weekly-plan (max-width:55.75rem) {
   .week-sheet { margin-top:1.2rem; --pad:1.5rem }
   .weeks li { padding-inline:1rem }
   .weeks label { gap:1rem .4rem }
@@ -149,6 +172,9 @@
   .study-copy h1 { font-size:clamp(2.4rem,8.5vw,3.6rem); max-width:12em }
   .study-copy .intro { margin-block:1rem .6rem }
   .study-photo { min-height:0; aspect-ratio:16/9 }
+  .workshop-list p { font-size:.95rem }
+}
+@container weekly-plan (max-width:43.25rem) {
   .week-sheet { --pad:1.35rem }
   .week-heading { flex-direction:column; align-items:start; gap:1.1rem; padding-bottom:1.4rem }
   .week-heading output { font-size:.9rem }
@@ -164,9 +190,8 @@
   .week-tools { gap:.25rem 1.35rem; padding-top:.8rem }
   .week-tools button { font-size:.9rem; gap:.45rem }
   .plan-status { width:100%; font-size:.87rem }
-  .workshop-list p { font-size:.95rem }
 }
-@media (max-width:500px) {
+@container weekly-plan (max-width:28rem) {
   .week-sheet { --pad:1.15rem }
   .week-heading h3 { font-size:1.38rem }
   .weeks label { grid-template-columns:1fr auto; gap:.65rem; align-items:center }
@@ -193,7 +218,7 @@
   .weeks,.week-heading,.weeks ol { display:block }
   .week-heading { padding-bottom:5mm }
   .week-heading h3 { font-size:16pt }
-  .week-heading output { border:0; display:block; margin-top:2mm; padding:0; font-size:11pt }
+  .week-heading output { background:none; display:block; margin-top:2mm; padding:0; font-size:11pt }
   .weeks li { border:0; border-bottom:1pt solid #999; padding:6mm 0; break-inside:avoid }
   .weeks label { display:grid; grid-template-columns:19mm minmax(0,1fr) auto; gap:5mm; align-items:start }
   .week-task,.weeks input { grid-area:auto }

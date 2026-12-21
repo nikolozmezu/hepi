@@ -2,6 +2,7 @@
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { seoHead, writeSearchFiles } from './seo.mjs';
 import { blogPages, readingList } from './blog.mjs';
+import { programs, programTemplate, detailPages } from './programs.mjs';
 const root = new URL('../', import.meta.url);
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const photos = JSON.parse(read('photos.json'));
@@ -19,8 +20,6 @@ function responsivePhoto(tag, name) {
 }
 const rhythm = '<i class="rhythm" aria-hidden="true">' + '<i></i>'.repeat(4) + '</i>';
 const icons = {
-  pause: '<path d="M8 5v14m8-14v14" stroke-width="3" stroke-linecap="butt"/>',
-  play: '<path d="M6 4l14 8L6 20z" stroke="none" fill="currentColor"/>',
   book: '<path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/>',
   down: '<path d="m6 9 6 6 6-6"/>',
   arrow: '<path d="M3 12h17m-7-7 7 7-7 7"/>',
@@ -54,10 +53,13 @@ const icon = name => {
 
 // Each page shares one header, footer, and pair of language links.
 function render(key) {
-  return read(key + '.html').trimEnd().replace(/@@([\w-]+)/g, (_,name) => render(name));
+  const source = read(key + '.html').trimEnd().replace(/@@([\w-]+)/g, (_,name) => render(name));
+  if (key !== 'program-items') return source;
+  return programs.map(course => programTemplate(source, course, render)).join('\n');
 }
 
-// Use the same labels as the homepage enquiry form, program dialogs and consulting list.
+// Both enquiry forms use the same program and consulting labels.
+const programOptions = programs.map(({slug,title}) => `<option value="${slug}">${title}</option>`).join('\n          ');
 function contactPage() {
   const symbols = {general:'chat', training:'book', team:'people', consulting:'briefcase', diagnostics:'chart', community:'globe'};
   const buttons = render('contact-options').trim().replace(/<option value="([\w-]+)">([^<]+)<\/option>/g,
@@ -69,7 +71,6 @@ function contactPage() {
   }
   return render('contact-page')
     .replace('%%subjectButtons%%', buttons)
-    .replace('%%programOptions%%', options('programs', /<template id="([\w-]+)" data-program>[\s\S]*?<h2>([^<]+)<\/h2>/g))
     .replace('%%areaOptions%%', options('consulting', /aria-controls="case-([\w-]+)">([^<]+?)\[icon:arrow\]<\/button>/g));
 }
 
@@ -77,8 +78,8 @@ const pages = {
   home: {
     path: '',
     meta: render('home-meta'),
-    main: ['lead', 'catalogue', 'programs', 'stories', 'contact'].map(render).join('\n').replace('%%readingList%%', readingList()),
-    css: ['homepage.css', 'courses.css', 'about-letters.css', 'teaching-motion.css']
+    main: ['lead', 'catalogue', 'stories', 'contact'].map(render).join('\n').replace('%%readingList%%', readingList()),
+    css: ['homepage.css', 'courses.css', 'cover-motion.css', 'about-letters.css', 'teaching-motion.css']
   },
   business: {
     path: 'business/',
@@ -106,7 +107,7 @@ const pages = {
     meta: `  <title>{{სასწავლო პროგრამები|Training Programs}} — HEPI</title>
   <meta name="description" content="{{შეარჩიეთ HEPI-ის ტრენინგი, ვორქშოფი ან მასტერკლასი თემისა და აუდიტორიის მიხედვით. მოითხოვეთ ინფორმაცია შემდეგი ჯგუფის შესახებ ან დაგეგმეთ ტრენინგი გუნდისთვის.|Explore HEPI training, workshops and masterclasses by audience, subject and format. Ask about the next group or arrange training for your team.}}">`,
     main: render('programs-page'),
-    css: ['courses.css','programs.css']
+    css: ['courses.css','cover-motion.css','programs.css']
   },
   consulting: {
     path: 'consulting/',
@@ -143,14 +144,12 @@ const pages = {
     main: contactPage(),
     css: 'contact.css'
   },
+  ...detailPages(render),
   ...blogPages(render)
 };
 
-// Script-free users can open outlines, read the exercises and reach contact links.
-// Derive the content from the same templates used by the interactive version.
+// Keep the exercise answers and name explainer accessible without scripts.
 function withFallbacks(main) {
-  const outlines = new Map([...render('programs').matchAll(/<template id="([\w-]+)" data-program>([\s\S]*?)<\/template>/g)]
-    .map(([, id, contents]) => [id, contents.slice(contents.indexOf('</h2>') + 5)]));
   const articleFallback = (article, choices) => {
     const answer = choices.match(/<button[^>]*value="([\w-]+)"[^>]*data-correct/)?.[1];
     const text = choices.split('id="answer-' + answer + '" hidden>')[1]?.split('</p>')[0];
@@ -162,15 +161,7 @@ function withFallbacks(main) {
   };
   return main.replace(/<article class="exercise"([\s\S]*?)<\/article>/g, articleFallback)
     .replace(/<button([^>]*?data-open="([\w-]+)"[^>]*)>([\s\S]*?)<\/button>/g, (button, attributes, id, content) => {
-      if (attributes.includes('class="program"')) {
-        if (!outlines.has(id)) throw Error('Check course outline ' + id);
-        const title = content.match(/<span class="program-title">(.*?)<\/span>/)[1];
-        return button + `<noscript><details class="syllabus" id="outline-${id}">
-          <summary>${title} [icon:plus]</summary>${outlines.get(id)}
-          <a class="text-link" href="mailto:contact@hepi.ge">contact@hepi.ge [icon:diagonal]</a>
-        </details></noscript>`;
-      }
-      const destination = outlines.has(id) ? '%%programs%%#outline-' + id : '%%about%%#' + id;
+      const destination = '%%about%%#' + id;
       return button + `<noscript><a href="${destination}" class="static-link">${content}</a></noscript>`;
     });
 }
@@ -180,12 +171,13 @@ function build(lang, name, dir = lang + '/' + pages[name].path) {
   const prefix = '../'.repeat(dir.split('/').length - 1);
   const href = (key, locale = lang) => prefix + locale + '/' + pages[key].path + 'index.html';
   const home = name === 'home' ? '' : href('home');
-  const contactTopic = {programs:'training', consulting:'consulting', diagnostics:'diagnostics', community:'community'}[name];
+  const contactTopic = {programs:'training', consulting:'consulting', diagnostics:'diagnostics', community:'community'}[page.parent || name];
+  const contactProgram = page.program ? '&amp;program=' + page.program : '';
   function navigation(route) {
     if (route === 'home') return `href="${home || '#top'}"`;
     if (route === 'contact') {
       if (name === 'contact') return 'href="#contact" aria-current="page"';
-      return `href="${href(route)}${contactTopic ? '?topic=' + contactTopic : ''}" data-contact-link`;
+      return `href="${href(route)}${contactTopic ? '?topic=' + contactTopic : ''}${contactProgram}" data-contact-link`;
     }
     if (pages[route]) return `href="${href(route)}"` + (route === (page.parent || name) ? ' aria-current="page"' : '');
     return `href="${home}#${route}"`;
@@ -202,6 +194,7 @@ function build(lang, name, dir = lang + '/' + pages[name].path) {
     .replaceAll('%%contact%%', href('contact'))
     .replaceAll('%%teamContact%%', name === 'home' ? '#contact' : href('contact') + '?topic=team#contact')
     .replaceAll('%%programs%%', href('programs'))
+    .replaceAll('%%programOptions%%', programOptions)
     .replaceAll('%%professionals%%', href('professionals'))
     .replaceAll('%%consulting%%', href('consulting'))
     .replaceAll('%%community%%', href('community'))

@@ -99,6 +99,11 @@ export function seoHead({ html, lang, name, page, site }) {
       '@type': 'WebSite', '@id': site.href + '#website', name: 'HEPI', url: site.href,
       inLanguage: Object.keys(locales), publisher
     }] };
+  } else if (page.program) {
+    schema = {
+      '@type': 'Course', name: decode(title.replace(/ — HEPI$/, '')), description: decode(description),
+      url, inLanguage: lang, provider: organization
+    };
   } else if (article) {
     schema = {
       '@type': 'Article', headline: article.headline, description: decode(description),

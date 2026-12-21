@@ -21,16 +21,13 @@
   from { clip-path:inset(0 0 40%) }
   to { clip-path:inset(0) }
 }
-@keyframes approach-photo { from { transform:scale(1.025) } to { transform:scale(1.08) } }
+@keyframes approach-photo { from { transform:scale(1.04) } to { transform:scale(1.09) } }
 @keyframes print-cover {
   from { opacity:.35; transform:translateY(11%) }
 }
 @keyframes mark-step { from { transform:scaleY(.12) } }
 @media screen {
-  html[data-motion=on] .header::before{
-    content:"";position:absolute;inset:auto 0 0;height:2px;z-index:1;
-    background:var(--deep-blue);transform:scaleX(var(--read,0));transform-origin:left;pointer-events:none
-  }
+
   .skip.motion-toggle{max-width:calc(100% - 2rem);text-align:left}
   html[data-motion=on] .skip{transition:transform .14s var(--ease)}
   html[data-motion=on] main h1{animation:bring-type .58s var(--settle) backwards}
@@ -39,10 +36,11 @@
   }
   html[data-motion=on] .opening-copy .page-actions{animation:small-rise .44s .17s var(--settle) backwards}
   html[data-motion=on] .opening .scene{animation:open-cut .82s var(--settle) backwards}
-  html[data-motion=on] .scene img{translate:var(--pan,0 0);transition:translate .48s var(--ease);transform:scale(1.025)}
+  html[data-motion=on] .scene img{translate:var(--pan,0 0);transition:translate .42s var(--ease),scale .75s var(--settle);transform:scale(1.04)}
   html[data-motion=on] .slide:is(.is-active,.departing) .scene img{animation:approach-photo 9s ease-out both}
   html[data-motion=on] :is(.hero.held .slide,.slide.departing) .scene img{animation-play-state:paused}
-  html[data-motion=on] .slide.is-active figcaption{animation:small-rise .44s .08s var(--ease) backwards}
+  html[data-motion=on] .slide.is-active figcaption{animation:caption-arrive .44s .08s var(--ease) backwards}
+  @keyframes caption-arrive{from{opacity:.1}}
   html[data-motion=on] .audience.in-view .audience-link{animation:turn-line .42s var(--ease) backwards}
   html[data-motion=on] .audience.in-view .audience-link:nth-of-type(2){animation-delay:.07s}
   html[data-motion=on] .audience.in-view .audience-link:nth-of-type(3){animation-delay:.14s}
@@ -55,7 +53,7 @@
     .meaning.in-view .meaning-heading h2,.in-view .practice-head h2,.in-view .order-intro h2){
     animation:turn-line .47s var(--settle) backwards
   }
-  html[data-motion=on] :is(.story.in-view>img,.post-card.in-view figure,.read-next.in-view figure){
+  html[data-motion=on] :is(.story.in-view>.story-photo,.post-card.in-view figure,.read-next.in-view figure){
     animation:plate .52s var(--settle) backwards
   }
   html[data-motion=on] .service-visual{overflow:hidden}
@@ -76,42 +74,34 @@
   html[data-motion=on] .approach.in-view .rhythm i:nth-child(3){animation-delay:.14s}
   html[data-motion=on] .approach.in-view .rhythm i:nth-child(4){animation-delay:.21s}
 
-  .dropdown[open] .drop-list,.menu-open #nav{animation:open-index .24s var(--ease)}
+  .menu-open #nav{animation:open-index .24s var(--ease)}
   .burger[aria-expanded=true] .i-close{animation:small-rise .18s var(--ease)}
-  .pager button,.drop-list a,.service summary,.reading-list a,.foot-base button,.letters-row button{
-    transition:color .18s,background-color .18s
+  @container masthead (width > 70rem){
+    .dropdown[open] .drop-list{animation:menu-panel .24s var(--ease)}
+    .dropdown[open] .drop-list a{animation:small-rise .32s var(--settle) backwards}
+    .dropdown[open] .drop-list a:nth-child(2){animation-delay:.04s}
+    .dropdown[open] .drop-list a:nth-child(3){animation-delay:.08s}
+    .dropdown[open] .drop-list a:nth-child(4){animation-delay:.12s}
   }
-  .pager .icon,.foot-base .icon,.slide figcaption a .icon{transition:translate .23s var(--ease)}
-  .btn,.header-contact,.circle{transition:background-color .2s,color .2s,border-color .2s,scale .15s var(--ease)}
+  @keyframes menu-panel{from{opacity:.35;transform:translateY(-7px)}}
+  .pager button,.foot-base button,.slide figcaption a{transition:color .2s,background-color .2s}
+  .pager .icon,.foot-base .icon,.slide figcaption a .icon{transition:translate .26s var(--ease)}
+  .btn,.header-contact,.circle{transition:background-color .24s,color .24s,border-color .24s,scale .15s var(--ease)}
   html[data-motion=on] :is(.btn,.header-contact,.circle):not(:disabled):active{scale:.97}
   html[data-motion=on] :is(.feature-link,.read-next,.post-card) figure{overflow:hidden}
-  :is(.feature-link,.read-next,.post-card) figure img{transition:transform .65s var(--settle)}
-  .book-jacket{transform-origin:left;transition:transform .38s var(--settle)}
-  .cover-print>g{transform-origin:center;transition:rotate .6s var(--settle)}
-  .letters-row button,.drop-list a,.reading-list a,.service summary{position:relative}
-  :is(.letters-row button,.drop-list a,.reading-list a,.service summary)::after{
-    content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;pointer-events:none;
-    background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .32s var(--settle)
-  }
+  :is(.feature-link,.read-next,.post-card) figure img,.story-photo img{transition:transform .65s var(--settle)}
   .mail-form :is(input,textarea,select){transition:box-shadow .2s,border-color .2s,background-color .2s}
   .mail-form :is(input,textarea,select):focus{box-shadow:inset 0 -2px var(--deep-blue)}
-  .program:focus-visible .book-label .icon,.slide figcaption a:focus-visible .icon{translate:2px -2px}
-  :is(.letters-row button,.drop-list a,.reading-list a,.service summary):focus-visible::after{
-    transform:scaleX(1);transform-origin:left
-  }
+  html[data-motion=on] .program:focus-visible .book-label .icon,html[data-motion=on] .slide figcaption a:focus-visible .icon{translate:3px -3px}
 }
 @media screen and (hover:hover) and (pointer:fine){
-  html[data-motion=on] :is(.feature-link,.post-card a,.read-next a):hover figure img{transform:scale(1.047)}
-  .pager [data-step="1"]:hover .icon{translate:3px}
-  .pager [data-step="-1"]:hover .icon{translate:-3px}
-  .foot-base a:hover .icon{translate:0 -3px}
-  .slide figcaption a:hover .icon{translate:2px -2px}
-  html[data-motion=on] .program:hover .book-jacket{transform:perspective(46rem) rotateY(-4deg)}
-  html[data-motion=on] .program[data-open=ai-work]:hover .cover-print>g{rotate:15deg}
-  html[data-motion=on] :is(.letters-row button,.drop-list a,.reading-list a,.service summary):hover::after{
-    transform:scaleX(1);transform-origin:left
-  }
-  html[data-motion=on] :is(.reading-list a,.service summary):hover h3,html[data-motion=on] .drop-list a:hover{text-decoration:none}
+  html[data-motion=on] :is(.feature-link,.post-card a,.read-next a):hover figure img,
+  html[data-motion=on] .story-photo:hover img{transform:scale(1.06)}
+  html[data-motion=on] .hero .slide:has(a:hover) .scene img{scale:1.055}
+  html[data-motion=on] .pager [data-step="1"]:hover .icon{translate:4px}
+  html[data-motion=on] .pager [data-step="-1"]:hover .icon{translate:-4px}
+  html[data-motion=on] .foot-base a:hover .icon{translate:0 -4px}
+  html[data-motion=on] .slide figcaption a:hover .icon{translate:4px -4px}
 }
 
 /* Cross-document transitions are optional. The masthead stays at rest. */

@@ -24,14 +24,15 @@
   grid-template-areas: "question chart" "result chart";
   gap: 30px 8%;
 }
-.sales-question { grid-area: question }
+.sales-question { grid-area: question; container: sales-question / inline-size }
 .sales-question h2 { max-width: 14em }
 .sales-question p, .sales-result p { max-width: 35em; text-wrap: pretty; color: var(--text) }
 .sales-question p { margin-top: 18px; font-size: clamp(1.0625rem, 1.36vw, 1.375rem) }
+.channel-switch, .channel-series tr > :nth-child(3) { --selection-bg: var(--navy); --selection-ink: var(--white) }
 .channel-switch {
   margin-top: 24px;
   display: inline-flex;
-  border: 1px solid var(--navy);
+  background: var(--white);
   max-width: 100%;
 }
 .channel-switch button {
@@ -39,9 +40,9 @@
   padding: 8px clamp(10px, 1.3vw, 24px);
   font-weight: 600;
   color: var(--navy);
-  transition: background-color .18s, color .18s;
+  transition: background-color .24s var(--ease), color .2s;
 }
-.channel-switch button:is(:hover,:focus-visible) { background: var(--white) }
+.channel-switch [aria-pressed="false"]:is(:focus-visible,:active) { background: var(--peach) }
 .channel-switch button[aria-pressed="true"] { background: var(--navy); color: var(--white) }
 .channel-switch button:focus-visible { z-index: 1 }
 .sales-result { grid-area: result; align-self: start }
@@ -59,6 +60,12 @@
 .review-print-brand { display: none }
 
 /* Only single-channel screens turn their table into bars. The combined view and print retain a table. */
+@media screen and (hover:hover) and (pointer:fine) {
+  .channel-switch [aria-pressed="false"]:hover { background: var(--peach) }
+  /* Highlight the two figures as one pair without changing the length of either bar. */
+  .sales-chart.interactive tbody tr { transition: background-color .2s var(--ease) }
+  .sales-chart.interactive tbody tr:hover { background-color: color-mix(in srgb, var(--white) 47%, transparent) }
+}
 @media screen {
 .sales-chart.interactive .channel-series caption { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
 .sales-chart.interactive table { margin: 0 }
@@ -110,11 +117,13 @@
   }
   html[data-motion="on"] .sales-chart tbody tr:nth-child(2) { --row-delay: .06s }
   html[data-motion="on"] .sales-chart tbody tr:nth-child(3) { --row-delay: .12s }
-  html[data-motion="on"] .sales-review.in-view .sales-result [role="status"] > div:not([hidden]) {
+  html[data-motion="on"] .sales-review.in-view .sales-result [role="status"] > div:not([hidden]),
+  html[data-motion="on"] .sales-review.in-view #review-plans article:not([hidden]) {
     animation: explain-change .36s .12s var(--ease) backwards;
   }
+  html[data-motion="on"] .sales-review.in-view #compare-data:not([hidden]) { animation: explain-change .32s var(--ease) }
   @keyframes reveal-bar { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
-  @keyframes explain-change { from { opacity: .35; transform: translateY(6px) } }
+  @keyframes explain-change { from { transform: translateY(6px) } }
 }
 
 #compare-data { font-variant-numeric: tabular-nums; table-layout: fixed; font-size: clamp(1rem, 1.28vw, 1.35rem) }
@@ -202,6 +211,9 @@
 @media (max-width: 440px) {
   .sales-chart.interactive .channel-series thead th:first-child { width: 100% }
   #compare-data caption small { float: none; display: block; font-size: .875rem }
+}
+@container sales-question (max-width:17.5rem) {
+  .channel-switch { display: grid; grid-template-columns: minmax(0, 1fr) }
 }
 @media (forced-colors: active) {
   .channel-switch [aria-pressed="true"] { outline: 3px solid Highlight; outline-offset: -4px }

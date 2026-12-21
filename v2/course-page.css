@@ -1,0 +1,69 @@
+/* The same print that identifies the course on the shelf opens its first page. */
+.course-hero,.course-work,.request>.wrap{
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  column-gap:8%;align-items:center
+}
+.course-hero{padding-block:clamp(2rem,3.4vw,4.2rem) var(--section)}
+.course-back{font-size:.94rem;color:var(--deep-blue);margin-bottom:clamp(1.4rem,2.6vw,3.1rem)}
+.course-back .icon{rotate:180deg}
+html[data-motion=on] .course-page .course-back:hover .icon{transform:translateX(5px)}
+.course-hero h1{font-size:clamp(2.48rem,4.3vw,4.95rem);line-height:1.16;text-wrap:balance}
+.course-hero .intro{margin-block:1.25em 1.8em;max-width:36em}
+.course-hero .book-jacket{align-self:center;aspect-ratio:1.27;width:100%;justify-self:end}
+.course-hero .book-label{font-size:clamp(1.05rem,1.6vw,1.75rem);margin:6% 7% 3% 9%}
+.course-hero .rhythm{display:flex;gap:.18em;height:1.15em}
+.course-hero .rhythm i{background:currentColor;width:.22em}
+.program-share{position:relative}
+.program-share .text-link{padding-inline:.74em;border-radius:3px}
+.program-share .text-link:focus-visible{background:var(--sky)}
+.program-share .i-copy rect{transition:translate .28s var(--ease)}
+@media(hover:hover) and (pointer:fine){
+  .program-share .text-link:hover{background:var(--sky)}
+  html[data-motion=on] .program-share .text-link:is(:focus-visible,:hover) .i-copy rect{translate:2px 1px}
+}
+.program-share [role=status]:not(:empty){position:absolute;z-index:2;top:100%;left:0;background:var(--navy);color:var(--white);padding:.7rem 1rem;width:max-content;max-width:min(16rem,75vw);font-size:.92rem}
+.program-share textarea{display:block;width:100%;min-height:6em;background:var(--white);color:var(--navy)}
+.course-work{padding-bottom:var(--section);align-items:start}
+.course-page h2{font-size:clamp(1.97rem,3.3vw,3.6rem)}
+.course-audience{margin-top:.9rem;color:var(--deep-blue);font-size:clamp(1rem,1.2vw,1.25rem)}
+.course-work ol{list-style:decimal-leading-zero;padding-left:2em;margin-top:2rem;font-size:clamp(1.05rem,1.39vw,1.4rem)}
+.course-work li{padding-left:.65em}
+.course-work li+li{margin-top:1.2em}
+.course-work li::marker{color:var(--deep-blue);font-size:.82em;letter-spacing:.025em;font-weight:650}
+.course-example{background:var(--sky);padding:clamp(1.55rem,3.4vw,3.7rem)}
+.course-example h3{font-size:1.05rem}
+.course-example p{margin-block:1.1em;font-weight:550;font-size:clamp(1.3rem,1.89vw,2.1rem);letter-spacing:-.03em;line-height:1.45}
+.request{background:var(--peach);--selection-bg:var(--navy);--selection-ink:var(--white);padding-block:var(--section)}
+.request>.wrap{align-items:start}
+.request p{margin-top:1.25em;max-width:31em;font-size:clamp(1rem,1.24vw,1.3rem)}
+.request .btn{justify-self:start}
+.request .mail-form textarea{min-height:6em}
+.request .text-link{margin-top:1.3rem}
+@media(max-width:1050px){
+  .course-hero,.course-work,.request>.wrap{column-gap:5%;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .course-hero .book-jacket{aspect-ratio:1.05}
+  .course-hero .page-actions{gap:.7rem 1.2rem}
+  .program-share [role=status]:not(:empty){max-width:min(14rem,44vw)}
+}
+@media(max-width:740px){
+  .course-hero,.course-work,.request>.wrap{grid-template-columns:minmax(0,1fr);row-gap:2.1rem}
+  .course-hero{padding-top:1.1rem;padding-bottom:3.1rem}
+  .course-back{margin-bottom:1.2rem}
+  .course-hero h1{font-size:clamp(2rem,8.45vw,3.5rem)}
+  .course-hero .intro{margin-block:1.1em 1.35em}
+  .course-hero .book-jacket{grid-row:auto;aspect-ratio:1.52;min-height:auto}
+  .course-hero .book-label{margin:5% 6% 0 8%}
+  .course-hero .cover-print{margin-inline:auto;width:93%}
+  .course-hero .page-actions{position:relative;gap:.45em clamp(.52rem,2.6vw,1.1rem)}
+  .course-hero .page-actions :is(.btn,.text-link){font-size:.88rem;gap:.55em}
+  .course-hero .page-actions .btn{padding-inline:1em}
+  .program-share{position:static}
+  .program-share .text-link{padding-inline:.15em}
+  .program-share [role=status]:not(:empty){left:auto;right:0;max-width:100%}
+  .course-work ol{margin-top:1.8rem}
+  .request .text-link{margin-top:.8rem}
+}
+@media print{
+  .course-hero .page-actions,.course-back,.course-page .text-link,.request .mail-form{display:none}
+  .course-hero,.course-work{break-inside:avoid}
+}

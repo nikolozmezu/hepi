@@ -55,6 +55,14 @@ test('language links, previews and article data agree with the rendered content'
       const graph = JSON.parse(json)['@graph'];
       assert.ok(graph.some(item => item['@type'] === 'WebSite' && item.url === site));
       assert.ok(graph.some(item => item['@type'] === 'Organization' && item.name === 'HEPI'));
+    } else if (/^programs\/[^/]+\/$/.test(suffix)) {
+      const course = JSON.parse(json);
+      assert.equal(course['@type'], 'Course');
+      assert.equal(course.url, url);
+      assert.equal(course.inLanguage, lang);
+      assert.equal(course.provider.name, 'HEPI');
+      assert.equal(course.description, unescapeURL(values.description));
+      assert.equal(course.name, html.match(/<h1 id="course-title">([^<]+)<\/h1>/)[1]);
     } else if (/^blog\/[^/]+\/$/.test(suffix)) {
       const article = JSON.parse(json);
       assert.equal(article['@type'], 'Article');

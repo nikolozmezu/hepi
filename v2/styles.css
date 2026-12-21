@@ -55,7 +55,8 @@ summary::-webkit-details-marker{display:none}
 :where(button,a,summary){touch-action:manipulation}
 :where(button,a,summary,input,textarea,select){-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--deep-blue);outline-offset:4px}
-::selection{background:var(--peach);color:var(--navy)}
+::selection{background:var(--selection-bg,var(--peach));color:var(--selection-ink,var(--navy))}
+.btn-peach,.header-contact{--selection-bg:var(--navy);--selection-ink:var(--white)}
 h1,h2,h3,h4{text-wrap:balance}
 h1{font-size:clamp(2.5rem,5.5vw,6rem);font-weight:600;line-height:1.13;letter-spacing:-.055em}
 h2{font-size:clamp(2rem,3.8vw,4.1rem);font-weight:600;line-height:1.22;letter-spacing:-.044em}
@@ -78,7 +79,7 @@ p{ text-wrap:pretty }
 .btn-peach{background:var(--peach);color:var(--navy)}
 .btn .icon,.header-contact .icon,.text-link .icon,.circle .icon,.foot-email .icon{transition:transform .27s var(--ease)}
 .text-link{min-height:44px;text-align:left;justify-content:start;padding-block:.48em;font-weight:600}
-.text-link:not(:has(.icon)){text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.32em}
+.text-link:not(:has(.icon)){color:var(--deep-blue);font-weight:650}
 .text-link:disabled{color:var(--muted);opacity:.72}
 .circle{display:inline-grid;place-items:center;flex:none;border:1px solid currentColor;border-radius:50%;width:46px;height:46px}
 :where(button,a,summary):active:not(:disabled){opacity:.74}
@@ -87,7 +88,8 @@ p{ text-wrap:pretty }
 
 /* Keep the name lockup and the menu on a shared baseline. */
 .header{container:masthead / inline-size;position:sticky;inset-block-start:0;z-index:50;background:var(--white)}
-.header::after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--line);transition:background-color .25s}
+.header{transition:box-shadow .35s var(--ease)}
+.header.is-scrolled{box-shadow:0 6px 30px #070d230d}
 .header-inner,.brand,#nav,.header-end,.language,.dropdown summary{display:flex;align-items:center}
 .header-inner{min-height:var(--head);justify-content:space-between;gap:1.3vw}
 .header :is(a,button,summary){scroll-margin-block-start:calc(-1 * var(--head))}
@@ -99,16 +101,39 @@ p{ text-wrap:pretty }
 .brand-meaning b{font-weight:800}
 #nav{gap:clamp(1rem,2vw,2.45rem);font-size:clamp(.88rem,1.01vw,1.03rem);font-weight:550;letter-spacing:-.02em}
 #nav>a,.dropdown summary{min-height:44px;display:flex;align-items:center;line-height:1.35;white-space:nowrap}
-#nav>a[aria-current],.dropdown:has([aria-current]) summary{ text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.45em }
-.dropdown{position:relative}
+#nav>a[aria-current],.dropdown:has([aria-current]) summary{color:var(--deep-blue);text-shadow:0 0 .6px currentColor}
 .dropdown summary{gap:.5em}
-.dropdown .i-down{transition:transform .2s var(--ease)}
+.dropdown .i-down{transition:transform .25s var(--ease)}
 .dropdown[open] .i-down{transform:rotate(180deg)}
-.drop-list{position:absolute;top:calc(100% + .8rem);left:-1.35rem;width:max-content;max-width:27rem;padding:.6rem 1.4rem;border:1px solid var(--line);background:var(--white)}
-.drop-list a{display:flex;gap:1em;justify-content:space-between;align-items:center;padding:1.05em 0;line-height:1.4}
-.drop-list a+a{border-top:1px solid var(--line)}
-.drop-list a[aria-current]{text-decoration:underline;text-underline-offset:.25em}
-.drop-list small{font-size:.81rem;color:var(--deep-blue)}
+.nav-symbol{flex:none}
+.nav-symbol path:not([fill]){stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:2}
+.drop-list a{display:flex;align-items:center;gap:1em;line-height:1.5}
+.drop-list a[aria-current]{font-weight:750;color:var(--deep-blue)}
+.drop-list small{display:block;margin-top:.15rem;font-size:.8rem;color:var(--deep-blue);font-weight:480}
+/* The desktop index is one horizontal extension of the masthead. */
+@container masthead (width > 70rem){
+  #nav>a,.dropdown summary,.language>a{position:relative;isolation:isolate}
+  #nav>a::before,.dropdown summary::before,.language>a::before{
+    content:"";position:absolute;inset:.3em -.48em;z-index:-1;border-radius:3px;
+    background:var(--sky);opacity:0;transform:scale(.94,.76);transition:opacity .18s,transform .28s var(--ease)
+  }
+  .language>a::before{inset:.55em .03em}
+  #nav>a[aria-current]::before,.dropdown:has([aria-current]) summary::before{opacity:.4;transform:none}
+  .dropdown[open] summary::before{opacity:1;transform:none}
+  .drop-list{position:absolute;top:100%;inset-inline:0;background:var(--white);box-shadow:0 22px 32px -22px #070d232b}
+  .drop-list::before{content:"";position:absolute;inset:auto 0 100%;height:calc(var(--head) / 2 - 22px)}
+  .drop-list .wrap{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:clamp(.45rem,1.2vw,1.5rem);padding-block:.5rem 1.8rem}
+  .drop-list a{position:relative;isolation:isolate;padding:1em .7em;min-height:6em;font-size:clamp(.9rem,1.13vw,1.15rem);font-weight:600;letter-spacing:-.018em}
+  .drop-list a span{text-wrap:balance}
+  .nav-symbol{width:clamp(37px,3.4vw,54px);height:auto;transition:transform .38s var(--settle)}
+  .drop-list a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sky);border-radius:3px;opacity:0;transition:opacity .22s}
+  .drop-list a:focus-visible::before{opacity:.38}
+  @media (hover:hover) and (pointer:fine){
+    #nav>a:hover::before,.dropdown summary:hover::before,.language>a:hover::before{opacity:1;transform:none}
+    .drop-list a:hover::before{opacity:.38}
+    html[data-motion=on] .drop-list a:hover .nav-symbol{transform:translateY(-4px)}
+  }
+}
 .header-end{gap:clamp(.9rem,1.85vw,2.5rem)}
 .language{font-size:.84rem;gap:.1em;color:var(--muted);font-weight:550}
 .language>a{display:grid;place-items:center;width:2.15em;min-height:44px}
@@ -121,10 +146,11 @@ p{ text-wrap:pretty }
   .text-link:not(:disabled):hover,#nav a:hover,.dropdown summary:hover,.language>a:hover{color:var(--deep-blue)}
   .header-contact:hover,.btn:not(:disabled):hover,.circle:hover{background-color:var(--sky);color:var(--navy);border-color:var(--sky)}
   .header-contact:hover .icon{color:currentColor}
-  :is(.text-link,.btn,.header-contact,.foot-email):hover .i-diagonal{transform:translate(2px,-2px)}
-  :is(.text-link,.btn):hover .i-south{transform:translateY(3px)}
-  :is(.text-link,.btn):hover .i-arrow{transform:translateX(3px)}
-  .drop-list a:hover,#nav>a:hover,.dropdown summary:hover{text-decoration:underline;text-underline-offset:.42em}
+
+  .panel-links a:hover,.text-link:not(:disabled):hover{color:var(--deep-blue)}
+  html[data-motion=on] :is(.text-link,.btn,.header-contact,.foot-email):hover .i-diagonal{transform:translate(4px,-4px)}
+  html[data-motion=on] :is(.text-link,.btn):hover .i-south{transform:translateY(5px)}
+  html[data-motion=on] :is(.text-link,.btn):hover .i-arrow{transform:translateX(6px)}
 }
 @media (max-width:1240px){
   :root{--width:91%}
@@ -139,10 +165,11 @@ p{ text-wrap:pretty }
   #nav{display:none;position:absolute;inset:100% 0 auto;max-height:calc(100dvh - var(--head));overflow:auto;overscroll-behavior:contain;padding:1rem calc((100% - var(--width))/2) 2.4rem;background:var(--white);font-size:1.15rem;border-bottom:1px solid var(--line)}
   .menu-open #nav,#nav>.mobile-link{display:block}
   #nav>a,.dropdown summary,#nav>.mobile-link{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:.65rem 0;white-space:normal}
-  #nav>:not(:last-child){border-bottom:1px solid var(--line)}
-  .drop-list{position:static;width:auto;max-width:none;background:transparent;padding:0 .8em .6em;border:0;font-size:1rem;color:var(--deep-blue)}
-  .drop-list a{min-height:46px;padding:.7em 0;flex-wrap:wrap;gap:.35em .6em}
-  .drop-list a+a{border:0}
+  .drop-list .wrap{width:100%}
+  .nav-symbol{width:26px;height:26px}
+  .drop-list{position:static;width:auto;max-width:none;background:transparent;padding:0 .25em .6em;border:0;font-size:1rem;color:var(--deep-blue)}
+  .drop-list a{min-height:46px;padding:.7em 0;gap:.9em}
+  .drop-list small{font-size:.77rem}
 }
 @container masthead (max-width:46.25rem){
   .header-contact{display:none}
@@ -182,7 +209,6 @@ p{ text-wrap:pretty }
   .burger{width:32px}
 }
 
-
 /* Enquiry forms and their email previews */
 .mail-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem var(--gap);align-items:start}
 .mail-form>.wide,.mail-form.compact>:not(label){grid-column:1/-1}
@@ -213,7 +239,7 @@ p{ text-wrap:pretty }
   .form-end small{flex:auto}
 }
 
-/* A single reading panel for course syllabuses, the HEPI name and privacy. */
+/* The HEPI name and privacy notice. */
 html:has(#panel[open]){overflow:hidden}
 #panel{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;width:min(100%,42rem);max-height:none;max-width:none;
   background:var(--white);border:0;padding:0;overscroll-behavior:contain;scroll-padding-block-start:calc(50px + 2rem);color:var(--navy);--inset:clamp(1.3rem,4vw,3.6rem)}
@@ -233,15 +259,7 @@ html:has(#panel[open]){overflow:hidden}
 .panel-image{margin:-2.2rem calc(-1 * var(--inset)) 1.65rem}
 .panel-image img{width:100%;height:clamp(150px,25vh,260px)}
 .panel-links{margin-top:1.8rem}
-.panel-links a{font-weight:600;text-decoration:underline;text-underline-offset:.28em}
-.request{border-top:1px solid var(--navy);margin-top:2.1rem}
-.request>p{color:var(--text)}
-.request .mail-form{margin:1.25rem 0 .8rem;gap:1rem}
-.request .mail-form textarea{min-height:5.25em}
-.request .btn{justify-self:start}
-.request .draft h3{margin-top:0}
-.request .text-link{font-size:.96rem}
-
+.panel-links a{font-weight:650;color:var(--deep-blue)}
 /* Footer */
 .site-footer{background:var(--navy);color:var(--white);--line:#fcfbf740}
 .foot-grid{display:grid;grid-template-columns:1.33fr 1fr 1fr .68fr;gap:3vw;padding:clamp(3rem,5.4vw,6rem) 0}
@@ -258,7 +276,10 @@ html:has(#panel[open]){overflow:hidden}
 .foot-base .icon{transform:rotate(180deg)}
 .site-footer :focus-visible{outline-color:var(--peach)}
 @media(hover:hover){
-  .site-footer :is(a,button):hover{color:var(--peach);text-decoration:underline;text-underline-offset:.3em}
+  .site-footer :is(a,button):hover{color:var(--peach)}
+  .site-footer .foot-email:hover{color:var(--sky)}
+  .foot-grid>div:not(.foot-brand)>a{transition:color .22s,transform .28s var(--ease)}
+  html[data-motion=on] .foot-grid>div:not(.foot-brand)>a:hover{transform:translateX(5px)}
 }
 @media(max-width:1000px){
   .foot-grid{grid-template-columns:1fr 1fr .66fr;gap:2rem}

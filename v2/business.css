@@ -1,4 +1,5 @@
 /* Three questions, one changing recommendation. The photograph stays in place. */
+.need-options,.platform-note,.flow-switch,.recommendations .btn { --selection-bg:var(--navy); --selection-ink:var(--white) }
 .owner-opening {
   display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:6%;
   align-items:start; padding-block:clamp(3rem,5.6vw,6.5rem) clamp(2rem,3.8vw,4.5rem);
@@ -8,19 +9,20 @@
 .owner-opening .page-actions { margin-top:1rem }
 .owner-opening .text-link { min-height:44px }
 .business-needs { padding-block:1rem clamp(3rem,5.4vw,6rem) }
-.decision { scroll-margin-block:1rem }
+.decision { container:business-needs / inline-size; scroll-margin-block:1rem }
 #needs-title { font-size:clamp(1.35rem,1.95vw,2rem); margin-bottom:1.35rem }
-.need-options { display:flex; align-items:stretch; border-top:1px solid var(--navy) }
+.need-options { display:flex; align-items:stretch }
 .need-options button {
   display:flex; align-items:center; justify-content:space-between; gap:.75em;
   flex:1 1 0; padding:1em clamp(.85rem,2vw,2.25rem); font-size:clamp(1rem,1.35vw,1.4rem);
   font-weight:550; text-align:start; line-height:1.45; letter-spacing:-.025em;
-  transition:background-color .2s;
+  transition:background-color .25s var(--ease);
 }
 .need-options button + button { border-inline-start:1px solid var(--line) }
-.need-options .icon { opacity:0; transform:translateY(-4px); transition:opacity .2s, transform .2s }
+.need-options .icon { opacity:0 }
 .need-options button[aria-pressed="true"] { background:var(--sky) }
-.need-options button:is([aria-pressed="true"],:focus-visible) .icon { opacity:1; transform:none }
+.need-options button[aria-pressed="false"]:is(:focus-visible,:active) { background:var(--peach) }
+.need-options button:is([aria-pressed="true"],:focus-visible,:active) .icon { opacity:1 }
 .need-options button:focus-visible { z-index:1 }
 .owner-spread { display:grid; grid-template-columns:minmax(0,56fr) minmax(0,44fr); background:var(--sky) }
 .order-photo { position:relative; min-block-size:clamp(20rem,28vw,30rem); overflow:hidden }
@@ -40,12 +42,12 @@
 .recommendations .page-actions { gap:.55rem 1.65rem }
 .recommendations .text-link { min-height:44px }
 .platform-note {
-  display:flex; gap:.75rem 1.5rem; align-items:center; padding-block:1.25rem;
-  border-bottom:1px solid var(--line); font-weight:600; letter-spacing:-.02em;
+  display:flex; gap:.75rem 1.5rem; align-items:center; padding:1.25rem clamp(1rem,2vw,2.25rem);
+  font-weight:600; letter-spacing:-.02em; transition:background-color .25s var(--ease);
 }
 .platform-note small { color:var(--muted); font-size:.9rem; font-weight:500 }
 .platform-note .icon { margin-inline-start:auto }
-.platform-note:focus-visible span { text-decoration:underline; text-underline-offset:.25em }
+.platform-note:is(:focus-visible,:active) { background-color:var(--peach) }
 
 /* A continuous street elevation mirrors the selected order log. */
 .business-example { color:var(--white); background:var(--navy); padding-bottom:0 }
@@ -63,6 +65,9 @@
   font-weight:600; font-size:.95rem; transition:background-color .2s, color .2s;
 }
 .flow-switch [aria-pressed="true"] { background:var(--white); color:var(--navy) }
+.flow-switch [aria-controls="before"] { --preview:var(--peach) }
+.flow-switch [aria-controls="after"] { --preview:var(--sky) }
+.flow-switch [aria-pressed="false"]:is(:focus-visible,:active) { color:var(--navy); background:var(--preview) }
 .order-scene { grid-area:drawing; align-self:end; width:100%; max-width:36rem; margin-top:2.5rem }
 .order-scene #order-van { display:none }
 .order-log:has([aria-controls="after"][aria-pressed="true"]) #order-wait { display:none }
@@ -89,15 +94,22 @@
 .flow p { margin-top:.45rem; line-height:1.55; color:#e4e7ee; text-wrap:pretty }
 .business-example .text-link { grid-area:link; justify-self:start; color:var(--peach); margin-top:1.4rem; min-height:44px }
 .business-example :focus-visible { outline-color:var(--sky) }
-@media (hover:hover) {
+@media screen and (hover:hover) and (pointer:fine) {
   .recommendations .btn:not(:disabled):hover { background:var(--peach); color:var(--navy) }
   .business-example .text-link:not(:disabled):hover { color:var(--white) }
   .need-options button[aria-pressed="false"]:hover { background:var(--peach) }
-  .need-options button:hover .icon { opacity:1; transform:none }
-  .platform-note:hover span { text-decoration:underline; text-underline-offset:.25em }
-  .flow-switch button[aria-pressed="false"]:hover { color:var(--peach) }
+  .need-options button:hover .icon { opacity:1 }
+  .platform-note:hover { background-color:var(--peach) }
+  .flow-switch button[aria-pressed="false"]:hover { color:var(--navy); background:var(--preview) }
+  html[data-motion="on"] .need-options button:hover .icon { translate:0 3px }
+  html[data-motion="on"] .platform-note:hover .icon { translate:5px -5px }
 }
 @media screen {
+  html[data-motion="on"] .need-options .icon { transition:opacity .2s, translate .31s var(--settle) }
+  html[data-motion="on"] .need-options [aria-pressed="false"] .icon { translate:0 -8px }
+  html[data-motion="on"] .need-options button:is(:focus-visible,:active) .icon { translate:0 3px }
+  html[data-motion="on"] .platform-note .icon { transition:translate .3s var(--settle) }
+  html[data-motion="on"] .platform-note:is(:focus-visible,:active) .icon { translate:5px -5px }
   html[data-motion="on"] .business-needs.in-view .recommendations article[aria-hidden="false"],
   html[data-motion="on"] .business-example.in-view .flow[aria-hidden="false"] li:last-child {
     animation:order-in .32s var(--ease);
@@ -128,6 +140,7 @@
 }
 @media (max-width:1050px) {
   .owner-opening { grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:5% }
+  .need-options button { gap:.5rem; padding-inline:.85rem }
   .order-log { grid-template-columns:minmax(0,42fr) minmax(0,52fr); gap:0 6% }
   .flow-switch button { padding-inline:.85em }
   .flow li { grid-template-columns:5.2rem 1fr }
@@ -147,7 +160,7 @@
   .flow-switch { margin-top:1.1rem }
   .flow li { grid-template-columns:24% 1fr }
 }
-@media (max-width:650px) {
+@container business-needs (max-width:36.5rem) {
   .need-options { display:grid }
   .need-options button { font-size:1rem; padding:.85rem 1rem; min-height:48px }
   .need-options button + button { border-inline-start:none; border-top:1px solid var(--line) }
@@ -155,6 +168,8 @@
   .recommendations { padding:1.6rem 1.15rem .9rem; align-items:start }
   .recommendations p { margin-block:.9rem 1rem }
   .order-photo { min-block-size:0; aspect-ratio:2/1 }
+}
+@media (max-width:650px) {
   .platform-note { display:grid; grid-template-columns:1fr auto; gap:.2rem .75rem; font-size:.95rem }
   .platform-note .icon { grid-column:2; grid-row:1/3 }
   .flow-switch { display:flex; width:fit-content }

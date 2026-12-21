@@ -44,7 +44,7 @@
           <p id="answer-update" hidden><strong>{{დაზუსტება სჭირდება.|Make the request more specific.}}</strong> {{ნინომ შეიძლება გიპასუხოთ, რომ მუშაობს. სთხოვეთ თავად ესკიზები.|Nino could simply tell you that work is under way. Ask for the sketches themselves.}}</p>
         </div>
         <div class="review-actions">
-          <button class="text-link" type="button" data-open="leadership" aria-haspopup="dialog">{{ტრენინგი დელეგირებაზე|Delegation training}} [icon:diagonal]</button>
+          <a class="text-link" data-program="leadership" [nav:leadership]>{{ტრენინგი დელეგირებაზე|Delegation training}} [icon:diagonal]</a>
           <button class="retry" type="button" hidden>[icon:reset]{{თავიდან|Reset}}</button>
         </div>
       </div>
@@ -70,7 +70,7 @@
           <p id="answer-approval" hidden><strong>{{შეცდომა იპოვეთ.|You found it.}}</strong> {{კლიენტს მეორე ესკიზი მოეწონა. დაამტკიცებს თუ არა მას, ორშაბათს გავიგებთ.|The client liked the second sketch. You’ll know on Monday whether they approve it.}}</p>
         </div>
         <div class="review-actions">
-          <button class="text-link" type="button" data-open="ai-work" aria-haspopup="dialog">{{ვორქშოფი AI-ზე|AI workshop}} [icon:diagonal]</button>
+          <a class="text-link" data-program="ai-work" [nav:ai-work]>{{ვორქშოფი AI-ზე|AI workshop}} [icon:diagonal]</a>
           <button class="retry" type="button" hidden>[icon:reset]{{თავიდან|Reset}}</button>
         </div>
       </div>
@@ -119,7 +119,7 @@
           <p id="answer-licences" hidden><strong>{{აქ 300 ლარი დავზოგეთ.|We saved ₾300 here.}}</strong> {{რომელ შემთხვევაშია რეალური ხარჯი გეგმაზე მეტი?|Which expenses ended up costing more than planned?}}</p>
         </div>
         <div class="review-actions">
-          <button class="text-link" type="button" data-open="finance" aria-haspopup="dialog">{{ფინანსების მასტერკლასი|Finance masterclass}} [icon:diagonal]</button>
+          <a class="text-link" data-program="finance" [nav:finance]>{{ფინანსების მასტერკლასი|Finance masterclass}} [icon:diagonal]</a>
           <button class="retry" type="button" hidden>[icon:reset]{{თავიდან|Reset}}</button>
         </div>
       </div>
@@ -135,21 +135,19 @@
   <div class="courses">
     <article class="course">
       <span class="course-format">{{ტრენინგი|Training}}</span>
-      <h3><button type="button" data-open="leadership" aria-haspopup="dialog">{{გუნდის მართვა და დელეგირება|Team leadership and delegation}} [icon:diagonal]</button></h3>
+      <h3><a data-program="leadership" [nav:leadership]>{{გუნდის მართვა და დელეგირება|Team leadership and delegation}} [icon:diagonal]</a></h3>
       <a class="try-task text-link" href="?exercise=leadership#practice" data-exercise="leadership">{{დავალება ნინოსთვის|Brief Nino}} [icon:south]</a>
     </article>
     <article class="course">
       <span class="course-format">{{ვორქშოფი|Workshop}}</span>
-      <h3><button type="button" data-open="ai-work" aria-haspopup="dialog">{{AI ყოველდღიურ სამუშაოში|AI in everyday work}} [icon:diagonal]</button></h3>
+      <h3><a data-program="ai-work" [nav:ai-work]>{{AI ყოველდღიურ სამუშაოში|AI in everyday work}} [icon:diagonal]</a></h3>
       <a class="try-task text-link" href="?exercise=ai-work#practice" data-exercise="ai-work">{{ანგარიშის შემოწმება|Check the report}} [icon:south]</a>
     </article>
     <article class="course">
       <span class="course-format">{{მასტერკლასი|Masterclass}}</span>
-      <h3><button type="button" data-open="finance" aria-haspopup="dialog">{{ფინანსები მენეჯერებისთვის|Finance for managers}} [icon:diagonal]</button></h3>
+      <h3><a data-program="finance" [nav:finance]>{{ფინანსები მენეჯერებისთვის|Finance for managers}} [icon:diagonal]</a></h3>
       <a class="try-task text-link" href="?exercise=finance#practice" data-exercise="finance">{{ხარჯების შედარება|Compare costs}} [icon:south]</a>
     </article>
   </div>
   <a class="text-link studio-enquiry" href="%%contact%%?topic=team#contact">{{დავგეგმოთ ტრენინგი თქვენი გუნდისთვის|Plan training for your team}} [icon:arrow]</a>
 </section>
-
-@@programs

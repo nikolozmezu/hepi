@@ -33,7 +33,7 @@ function resolveLocal(value, base) {
 test('Both languages have the same pages, one main heading per page and unique IDs', () => {
   const routes = lang => names.filter(n => n.startsWith(lang + '/')).map(n => n.slice(3)).sort();
   assert.deepEqual(routes('ka'),routes('en'));
-  assert.ok(routes('ka').length >= 18);
+  assert.ok(routes('ka').length >= 21);
   for (const {html,ids,total,name} of pages.values()) {
     assert.equal(ids.size,total,'Duplicate ID in ' + name);
     assert.equal(html.match(/<h1\b/g)?.length,1,name);
@@ -47,6 +47,29 @@ test('Both languages have the same pages, one main heading per page and unique I
   }
 });
 
+test('All program entry points use real pages and no-JS visitors can request dates by email', () => {
+  const slugs = ['leadership', 'ai-work', 'finance'];
+  for (const {name,html} of pages.values()) {
+    assert.doesNotMatch(html, /(?:data-open|[?&]view)="?(leadership|ai-work|finance)\b|<template[^>]+data-program\b/, name);
+    assert.doesNotMatch(html, /class="playback"/, name);
+    const locale = name.startsWith('en/') ? 'en' : 'ka';
+    for (const [link,slug] of html.matchAll(/<a [^>]*data-program="([^"]+)"[^>]*>/g)) {
+      const path = link.match(/href="([^"]+)"/)?.[1];
+      assert.ok(path?.endsWith(locale + '/programs/' + slug + '/index.html'), name + ' ' + link);
+    }
+    if (/^(?:(?:ka|en)\/(?:programs\/)?)?index\.html$/.test(name)) {
+      const links = [...html.matchAll(/<a class="program" [^>]+data-program="([^"]+)"/g)];
+      assert.deepEqual(links.map(([,slug]) => slug), slugs, name);
+    }
+    const course = name.match(/\/programs\/([^/]+)\/index\.html$/)?.[1];
+    if (!course) continue;
+    assert.match(html, /<form class="mail-form compact" method="post" hidden>/, name);
+    assert.match(html, /<noscript><a class="text-link" href="mailto:contact@hepi.ge">/, name);
+    assert.ok(html.includes('topic=team&amp;program=' + course + '#contact'), name);
+    assert.ok(html.includes('exercise=' + course + '#practice'), name);
+  }
+});
+
 test('Every page has the early motion preference, keyboard shortcut and footer control', () => {
   for (const {name,html} of pages.values()) {
     const setup = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
@@ -54,6 +77,7 @@ test('Every page has the early motion preference, keyboard shortcut and footer c
     new Script(setup, {filename:name});
     assert.match(html, /class="skip motion-toggle"/,name);
     assert.match(html, /<footer[\s\S]*?class="motion-toggle"[\s\S]*?<\/footer>/,name);
+    assert.match(html, /<script src="[^"]*scroll\.js" defer><\/script>/,name);
     assert.match(html, /<script src="[^"]*motion\.js" defer><\/script>/,name);
   }
 });
@@ -124,7 +148,7 @@ test('Brand, enquiry channel and new programme notices stay visible', () => {
       assert.equal(html.match(/<details [^>]*class="service"/g).length,4);
       assert.ok(html.includes(name.startsWith('en/') ? 'In development' : 'მზადდება'),name);
     }
-    if (html.includes('id="training-request"')) {
+    if (html.includes('class="course-page"')) {
       assert.ok(html.includes(name.startsWith('en/') ? 'does not reserve a seat' : 'ადგილის დაჯავშნას არ ნიშნავს'),name);
     }
   }

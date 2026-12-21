@@ -4,6 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <script>
+    // Older catalogue links used a query or a no-script outline.
+    const legacyProgram = new URLSearchParams(location.search).get('view') || location.hash.match(/^#outline-([\w-]+)$/)?.[1];
+    if (['leadership', 'ai-work', 'finance'].includes(legacyProgram)) {
+      const folder = '%%root%%%%lang%%/programs/' + legacyProgram + '/';
+      location.replace(folder + (location.protocol === 'file:' ? 'index.html' : '') + (location.hash === '#register' ? '#register' : ''));
+    }
     // Local files load fonts through CSS. A crossorigin preload needs HTTP.
     if (location.protocol !== 'file:') {
       const fonts = ['Manrope'];
@@ -51,6 +57,7 @@
   <link rel="stylesheet" href="%%root%%styles.css">%%extraStyles%%
   <link rel="stylesheet" href="%%root%%motion.css">
   <noscript><link rel="stylesheet" href="%%root%%static.css"></noscript>
+  <script src="%%root%%scroll.js" defer></script>
   <script src="%%root%%script.js" defer></script>
   <script src="%%root%%motion.js" defer></script>
 </head>
@@ -73,18 +80,22 @@
       <details class="dropdown">
         <summary>{{ვისთვისაა HEPI|Who we serve}} [icon:down]</summary>
         <div class="drop-list">
-          <a [nav:business]>{{ბიზნესისთვის|Business owners}}</a>
-          <a [nav:professionals]>{{პროფესიონალებისთვის|Professionals &amp; managers}}</a>
-          <a [nav:personal-development]>{{პიროვნული განვითარებისთვის|Personal development}}</a>
+          <div class="wrap">
+            <a [nav:business]><svg class="nav-symbol" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" fill="none"><path fill="var(--sky)" d="M3 39V17H16V39M18 39V5H31V39"/><path fill="var(--peach)" d="M29 39V22H42V39"/><path d="M3 32 15 20l6 6L40 7m-12 0h12v12"/></svg><span>{{ბიზნესისთვის|Business owners}}</span></a>
+            <a [nav:professionals]><svg class="nav-symbol" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" fill="none"><g fill="var(--peach)"><circle cx="13" cy="12" r="8"/><path d="M0 39v-4a13 13 0 0 1 26 0v4Z"/></g><g fill="var(--sky)"><circle cx="31" cy="12" r="8"/><path d="M18 39v-4a13 13 0 0 1 26 0v4Z"/></g><path d="M18 39v-4a13 13 0 0 1 4-9 13 13 0 0 1 4 9v4Z" fill="currentColor"/></svg><span>{{პროფესიონალებისთვის|Professionals &amp; managers}}</span></a>
+            <a [nav:personal-development]><svg class="nav-symbol" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" fill="none"><circle cx="22" cy="14" r="12" fill="var(--peach)"/><path d="M2 22h4a16 16 0 0 1 16 16v3h-4A16 16 0 0 1 2 25Zm40 0h-4a16 16 0 0 0-16 16v3h4a16 16 0 0 0 16-16Z" fill="var(--sky)"/><path d="M22 41V15m-6-3 6-6 6 6M22 8v30M9 29l13 12 13-12"/></svg><span>{{პიროვნული განვითარებისთვის|Personal development}}</span></a>
+          </div>
         </div>
       </details>
       <details class="dropdown">
         <summary>{{სერვისები|Services}} [icon:down]</summary>
         <div class="drop-list">
-          <a [nav:programs]>{{სასწავლო პროგრამები|Training programs}}</a>
-          <a [nav:consulting]>{{კონსალტინგი და დანერგვა|Consulting &amp; implementation}}</a>
-          <a [nav:platform]>{{ბიზნესის მართვის პლატფორმა|Business management platform}} <small>{{მზადდება|In development}}</small></a>
-          <a [nav:diagnostics]>{{დიაგნოსტიკა და გაუმჯობესება|Diagnostics &amp; improvement}}</a>
+          <div class="wrap">
+            <a [nav:programs]><svg class="nav-symbol" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" fill="none"><path d="M3 8q10-3 19 4v27q-9-7-19-4Z" fill="var(--sky)"/><path d="M41 8q-10-3-19 4v27q9-7 19-4Z" fill="var(--peach)"/><path d="M22 38V12M8 15q5-1 9 2M8 21q5-1 9 2M35 9v14l-3.5-3-3.5 3V10"/></svg><span>{{სასწავლო პროგრამები|Training programs}}</span></a>
+            <a [nav:consulting]><svg class="nav-symbol" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" fill="none"><circle cx="15" cy="22" r="14" fill="var(--peach)"/><circle cx="29" cy="22" r="14" fill="var(--sky)"/><path fill="currentColor" d="M22 10a14 14 0 0 1 0 24 14 14 0 0 1 0-24Z"/><path d="m9 22 5 5L34 7"/></svg><span>{{კონსალტინგი და დანერგვა|Consulting &amp; implementation}}</span></a>
+            <a [nav:platform]><svg class="nav-symbol" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" fill="none"><path d="M2 29 22 18 42 29 22 41Z" fill="var(--peach)"/><path d="M2 21 22 10 42 21 22 33Z" fill="var(--sky)"/><path d="M2 14 22 3 42 14 22 25Z"/></svg><span>{{ბიზნესის მართვის პლატფორმა|Business management platform}} <small>{{მზადდება|In development}}</small></span></a>
+            <a [nav:diagnostics]><svg class="nav-symbol" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true" fill="none"><circle cx="18" cy="18" r="16" fill="var(--sky)"/><path d="M18 2a16 16 0 0 1 16 16H18Z" fill="var(--peach)"/><path d="M10 24v-6m7 6V11m7 13v-3m5 8 12 12"/></svg><span>{{დიაგნოსტიკა და გაუმჯობესება|Diagnostics &amp; improvement}}</span></a>
+          </div>
         </div>
       </details>
       <a [nav:community] data-community-link>HEPI Community</a>
