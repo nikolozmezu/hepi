@@ -1,11 +1,12 @@
 <article class="post">
   <header class="wrap post-lead">
     <div>
-      <a class="text-link return-link" href="%%blog%%#articles">[icon:arrow] {{ბლოგი|Blog}}</a>
+      <a class="text-link return-link" href="%%blog%%#articles">[icon:arrow] {{სტატიები|Articles}}</a>
       <p class="post-topic">%%postTopic%%</p>
       <h1>%%postTitle%%</h1>
       <p class="post-intro">%%postIntro%%</p>
-      <div class="post-byline"><span>HEPI</span>%%postDate%%</div>
+      <div class="post-byline"><span>HEPI</span>%%postDate%% %%postSave%%</div>
+      <div class="save-status" role="status"></div>
     </div>
     <figure>%%postImage%%</figure>
   </header>
@@ -29,8 +30,11 @@
 </article>
 
 <section id="next" class="section wrap read-next" aria-labelledby="read-next-title">
-  <div id="read-next-title" class="kicker">[rhythm]{{ასევე წაიკითხეთ|Read next}}</div>
-  <a %%nextLink%%>
+  <div class="section-head">
+    <div id="read-next-title" class="kicker">[rhythm]{{ასევე წაიკითხეთ|Read next}}</div>
+    <a class="text-link return-link" href="%%blog%%#articles">[icon:arrow] {{სტატიებზე დაბრუნება|Back to articles}}</a>
+  </div>
+  <a class="next-link" %%nextLink%%>
     <figure>%%nextPhoto%%</figure>
     <h2>%%nextTitle%%</h2>
     <span class="circle">[icon:arrow]</span>

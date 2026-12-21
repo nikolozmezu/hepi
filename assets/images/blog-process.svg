@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" width="360" height="280" fill="none">
+  <defs>
+    <linearGradient id="screen" x1="0" y1="0" x2=".8" y2=".9">
+      <stop stop-color="#24577c"/><stop offset="1" stop-color="#070d23"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".4" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#ccecfb"/>
+    </linearGradient>
+    <linearGradient id="peach" x2=".75" y2="1">
+      <stop stop-color="#ffedc8"/><stop offset="1" stop-color="#f5ae75"/>
+    </linearGradient>
+    <path id="gear" fill-rule="evenodd" d="M-11-77H11L15-61A63 63 0 0 1 33-53L47-62 62-47 53-33Q59-23 61-15L77-11V11L61 15Q59 23 53 33L62 47 47 62 33 53Q25 59 15 61L11 77H-11L-15 61Q-25 59-33 53L-47 62-62 47-53 33Q-59 23-61 15L-77 11V-11L-61-15Q-59-23-53-33L-62-47-47-62-33-53Q-25-59-15-61Z M32 0A32 32 0 1 0-32 0 32 32 0 1 0 32 0"/>
+  </defs>
+  <path d="m29 200 130-48 168 58-118 49z" fill="#134262" opacity=".12"/>
+  <g transform="matrix(1 -.2 0 1 51 74)">
+    <rect x="-7" y="-6" width="215" height="149" rx="9" fill="#78b7da"/>
+    <rect width="215" height="149" rx="8" fill="url(#screen)"/>
+    <path d="M0 25h215" stroke="#6999b7"/>
+    <circle cx="15" cy="12" r="3.5" fill="#fdd4a2"/>
+    <circle cx="27" cy="12" r="3.5" fill="#fcfbf7"/>
+    <circle cx="39" cy="12" r="3.5" fill="#abe2fc"/>
+    <path d="M38 57h71v50h58m-58-50h58" stroke="#abe2fc" stroke-width="3"/>
+    <path d="M22 42h44v30H22zm128 0h41v30h-41z" fill="url(#paper)"/>
+    <path d="m110 37 22 20-22 20-22-20Z" fill="url(#peach)"/>
+    <path d="M22 96h48m-48 10h36m-36 10h42" stroke="#8bc3e2" stroke-width="4"/>
+    <path d="m34 57 6 6 13-14" stroke="#134262" stroke-width="4"/>
+  </g>
+  <g transform="translate(241 171) scale(.85 1) skewY(11)">
+    <use href="#gear" fill="#c27748" transform="translate(-9 4)"/>
+    <use href="#gear" fill="url(#peach)"/>
+    <circle r="47" stroke="#fef6dc" stroke-width="2"/>
+  </g>
+  <g transform="translate(151 214) scale(.44 .49) skewY(11) rotate(-15)">
+    <use href="#gear" fill="#4d90b8" transform="translate(-11 5)"/>
+    <use href="#gear" fill="url(#screen)"/>
+    <circle r="46" stroke="#6aa6c9" stroke-width="3"/>
+  </g>
+</svg>

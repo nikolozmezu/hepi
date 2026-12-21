@@ -872,54 +872,153 @@ if (channelSwitch) {
   channelSwitch.hidden = false;
 }
 
-// The unfiltered grid follows the lead story. Searching includes that story too.
+// Article URLs stay shareable. A search term only lives in this browser tab.
 const blogFilters = $('.blog-filters');
-if (blogFilters) {
-  const category = $('select',blogFilters);
-  const search = $('input',blogFilters);
+const savePosts = $$('.save-post');
+let blogParams = initial;
+function writeBlogState(url) {
+  for (const key of ['category','saved','resume']) {
+    if (blogParams.has(key)) url.searchParams.set(key,blogParams.get(key));
+    else url.searchParams.delete(key);
+  }
+  return url.href;
+}
+
+if (savePosts.length) {
+  const storageKey = 'hepi.savedArticles';
+  const saved = new Set();
+  const known = blogFilters && new Set(savePosts.map(button => button.dataset.save));
+  const savedFilter = $('.saved-filter');
+  const category = $('.article-category select');
+  const search = $('.article-search input');
   const results = $('.blog-results');
-  const heading = byId('articles-title');
-  const original = heading.textContent;
-  const normalize = text => text.normalize().toLowerCase().replace(/\s+/g,' ').trim();
+  const reset = $('.blog-results button');
+  const normalize = text => text.normalize().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const cards = $$('.post-card').map(card => ({
-    card, text: normalize($$('h3, p, .post-meta span',card).map(el => el.textContent).join(' '))
+    card, slug:$('.save-post',card).dataset.save, text:normalize($('.post-index',card).textContent)
   }));
+  const savedOnly = () => savedFilter.getAttribute('aria-pressed') === 'true';
+
   function filterPosts() {
-    const query = normalize(search.value);
-    const filtered = category.value !== 'all' || !!query;
+    const terms = normalize(search.value).split(' ').filter(Boolean);
+    const filtered = category.value !== 'all' || terms.length > 0 || savedOnly();
     let count = 0;
-    for (const {card,text} of cards) {
-      const matches = category.value === 'all' || category.value === card.dataset.category;
-      card.hidden = filtered ? !(matches && text.includes(query)) : card.hasAttribute('data-featured');
+    for (const {card,slug,text} of cards) {
+      const matches = (category.value === 'all' || category.value === card.dataset.category)
+        && (!savedOnly() || saved.has(slug)) && terms.every(term => text.includes(term));
+      card.hidden = filtered ? !matches : card.hasAttribute('data-featured');
       if (!card.hidden) count++;
     }
-    heading.textContent = filtered ? local('შედეგები','Results') : original;
-    results.hidden = !filtered;
-    $('[role=status]', results).textContent = count
-      ? count + local(' სტატია',count === 1 ? ' article' : ' articles')
+    byId('post-list').classList.toggle('is-filtered',filtered);
+    reset.hidden = !filtered;
+    let message = count + local(' სტატია',count === 1 ? ' article' : ' articles');
+    if (!count) message = savedOnly() && !saved.size
+      ? local('შენახული სია ცარიელია. სტატიის დასამატებლად დააჭირეთ სანიშნის ხატულას.',
+              'Your list is empty. Use the bookmark next to an article to save it.')
       : local('სტატია ვერ მოიძებნა. სცადეთ სხვა სიტყვა ან თემა.', 'No articles found. Try another word or topic.');
+    $('[role=status]',results).textContent = filtered ? message : '';
   }
-  function updateCategory() {
-    filterPosts();
-    if (location.protocol === 'file:') return;
-    const url = new URL(location.href);
-    if (category.value === 'all') url.searchParams.delete('category');
-    else url.searchParams.set('category',category.value);
-    history.replaceState(null,'',url);
+
+  function refreshSaved() {
+    for (const button of savePosts) {
+      const selected = saved.has(button.dataset.save);
+      button.setAttribute('aria-pressed',String(selected));
+      button.title = selected ? local('სიიდან ამოღება','Remove from saved') : local('შენახვა','Save article');
+      button.hidden = false;
+    }
+    if (blogFilters) {
+      $('span',savedFilter).textContent = saved.size;
+      filterPosts();
+    }
   }
-  category.value = initial.get('category');
-  if (category.selectedIndex < 0) category.value = 'all';
-  category.addEventListener('change', updateCategory);
-  search.addEventListener('input',filterPosts);
-  $('button',results).addEventListener('click', () => {
-    category.value = 'all';
-    search.value = '';
-    updateCategory();
-    search.focus({preventScroll:true});
-  });
-  blogFilters.hidden = false;
-  filterPosts();
-  window.addEventListener('pageshow',filterPosts);
+  function readSaved() {
+    try {
+      const items = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      saved.clear();
+      if (Array.isArray(items)) {
+        for (const slug of items) if (typeof slug === 'string' && (!known || known.has(slug))) saved.add(slug);
+      }
+    } catch { /* Keep the in-page list if storage is blocked. */ }
+    refreshSaved();
+  }
+  for (const button of savePosts) {
+    button.addEventListener('click', () => {
+      const slug = button.dataset.save;
+      const wasSaved = saved.has(slug);
+      if (wasSaved) saved.delete(slug);
+      else saved.add(slug);
+      const note = $('.save-status',button.closest('section, .post-lead'));
+      try {
+        if (saved.size) localStorage.setItem(storageKey,JSON.stringify([...saved]));
+        else localStorage.removeItem(storageKey);
+        note.textContent = '';
+      } catch {
+        note.textContent = local('ბრაუზერმა შენახვა დაბლოკა. სია მხოლოდ ამ გვერდზე იმუშავებს.',
+                                 'Storage is blocked. Your changes only apply to this page.');
+      }
+      refreshSaved();
+      if (button.closest('[hidden]')) savedFilter.focus();
+    });
+  }
+  window.addEventListener('storage', e => { if (!e.key || e.key === storageKey) readSaved(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) readSaved(); });
+
+  if (blogFilters) {
+    const links = $$('.blog-lead .btn, .post-card a');
+    const termKey = 'hepi.blogSearch.';
+    const searchId = Date.now().toString(36);
+    function restoreFilters() {
+      blogParams = new URLSearchParams(location.search);
+      category.value = blogParams.get('category');
+      if (category.selectedIndex < 0) category.value = 'all';
+      savedFilter.setAttribute('aria-pressed',String(blogParams.get('saved') === '1'));
+      const id = blogParams.get('resume');
+      search.value = '';
+      if (id) {
+        try { search.value = sessionStorage.getItem(termKey + id) || ''; } catch { /* Storage is optional. */ }
+      }
+      for (const link of links) link.href = writeBlogState(new URL(link.href));
+      filterPosts();
+    }
+    function updateFilters() {
+      filterPosts();
+      const url = new URL(location.href);
+      const params = url.searchParams;
+      if (category.value === 'all') params.delete('category');
+      else params.set('category',category.value);
+      if (savedOnly()) params.set('saved','1');
+      else params.delete('saved');
+      params.delete('resume');
+      try {
+        if (search.value) {
+          sessionStorage.setItem(termKey + searchId,search.value);
+          params.set('resume',searchId);
+        } else sessionStorage.removeItem(termKey + searchId);
+      } catch { /* Search also works without session storage. */ }
+      blogParams = params;
+      if (location.protocol !== 'file:' && url.href !== location.href) history.replaceState(null,'',url);
+      for (const link of links) link.href = writeBlogState(new URL(link.href));
+    }
+    savedFilter.addEventListener('click', () => {
+      savedFilter.setAttribute('aria-pressed',String(!savedOnly()));
+      updateFilters();
+    });
+    category.addEventListener('change',updateFilters);
+    search.addEventListener('input',updateFilters);
+    reset.addEventListener('click', () => {
+      category.value = 'all';
+      search.value = '';
+      savedFilter.setAttribute('aria-pressed','false');
+      updateFilters();
+      search.focus({preventScroll:true});
+    });
+    blogFilters.hidden = false;
+    restoreFilters();
+    if (location.protocol !== 'file:') window.addEventListener('popstate',restoreFilters);
+  } else {
+    for (const link of $$('.return-link, .next-link')) link.href = writeBlogState(new URL(link.href));
+  }
+  readSaved();
 }
 const sharePost = $('.copy-post');
 if (sharePost) {
@@ -984,7 +1083,7 @@ function pageLink(link) {
   const url = new URL(link.getAttribute('href'), location.href);
   const letter = letters.find(tab => tab.getAttribute('aria-selected') === 'true');
   if (letter) url.searchParams.set('letter',letter.value);
-  if (blogFilters && $('select', blogFilters).value !== 'all') url.searchParams.set('category', $('select', blogFilters).value);
+  if (savePosts.length) writeBlogState(url);
   if (workflow && byId('after').getAttribute('aria-hidden') === 'false') url.searchParams.set('flow','after');
   if (needOptions) {
     const choice = $('[aria-pressed=true]',needOptions);

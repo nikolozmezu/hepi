@@ -5,16 +5,17 @@
     <h1 id="blog-title"><span class="line">%%featureTitle%%</span></h1>
     <p>%%featureIntro%%</p>
     <div class="page-actions">
-      <a class="btn btn-peach" %%featureLink%%>{{სტატიის წაკითხვა|Read article}} [icon:arrow]</a>
-      <a class="text-link" href="#articles">{{სხვა სტატიები|More articles}} [icon:south]</a>
+      <a class="btn btn-peach" %%featureLink%%>{{წაიკითხეთ|Read article}} [icon:arrow]</a>
+      <a class="text-link" href="#articles">{{სტატიები|All articles}} [icon:south]</a>
     </div>
-    <div class="feature-meta"><span>%%featureTopic%%</span>%%featureDate%%</div>
+    <div class="feature-meta"><span>%%featureTopic%%</span>%%featureDate%% %%featureSave%%</div>
+    <div class="save-status" role="status"></div>
   </div>
 </section>
 
 <section id="articles" class="wrap section" aria-labelledby="articles-title">
-  <div class="section-head">
-    <h2 id="articles-title">{{სხვა სტატიები|More articles}}</h2>
+  <div class="blog-tools">
+    <h2 id="articles-title">{{სტატიები|Articles}}</h2>
     <div class="blog-filters" role="search" aria-label="{{სტატიების ძიება|Find articles}}" hidden>
       <label class="article-search">
         [icon:search]
@@ -28,13 +29,17 @@
         </select>
         [icon:down]
       </label>
+      <button type="button" class="saved-filter" aria-pressed="false" aria-controls="post-list">
+        [icon:bookmark] {{შენახული|Saved}} <span>0</span>
+      </button>
     </div>
   </div>
-  <div class="blog-results" hidden>
-    <p role="status" aria-live="polite"></p>
-    <button class="text-link" type="button">[icon:reset] {{გასუფთავება|Clear filters}}</button>
+  <div class="blog-results">
+    <p role="status"></p>
+    <button class="text-link" type="button" hidden>[icon:reset] {{ყველა სტატია|Show all}}</button>
   </div>
-  <div class="post-list">
+  <div class="save-status" role="status"></div>
+  <div class="post-list" id="post-list">
     %%cards%%
   </div>
 </section>

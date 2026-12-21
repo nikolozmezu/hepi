@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" width="360" height="280" fill="none">
+  <defs>
+    <linearGradient id="ink" x1="0" y1=".1" x2=".9" y2=".6">
+      <stop stop-color="#276188"/><stop offset="1" stop-color="#070d23"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".45" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#c6eafa"/>
+    </linearGradient>
+    <linearGradient id="tab" x2="1" y2=".6">
+      <stop stop-color="#ffe3b7"/><stop offset="1" stop-color="#eda46e"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="182" cy="244" rx="129" ry="12" fill="#134262" opacity=".11"/>
+  <path d="M40 196 278 48M111 242 320 113" stroke="#91c1dd" stroke-dasharray="2 6"/>
+  <g transform="matrix(1 -.22 0 1 110 64)">
+    <rect x="-12" y="7" width="158" height="183" rx="7" fill="#5395be"/>
+    <rect x="-6" y="4" width="157" height="182" rx="6" fill="#89c9ed"/>
+    <rect width="156" height="182" rx="6" fill="url(#paper)" stroke="#76afcf" stroke-width="1.5"/>
+    <path d="M20 26h57" stroke="#134262" stroke-width="9"/>
+    <path d="M20 47h118M20 60h100M20 115h116M20 128h99M20 151h117" stroke="#74aece" stroke-width="4"/>
+    <path d="M17 85h123" stroke="#fdd4a2" stroke-width="20"/>
+    <path d="M24 85h83" stroke="#134262" stroke-width="4"/>
+    <path d="M114 0h24v37l-12-7-12 7Z" fill="url(#tab)"/>
+  </g>
+  <g transform="matrix(1 .19 0 1 44 102)">
+    <path d="M8 0h111q10 0 10 10v48q0 10-10 10h-12v20L83 68H8Q0 68 0 60V8Q0 0 8 0" fill="#478bb3" transform="translate(-5 4)"/>
+    <path d="M8 0h111q10 0 10 10v48q0 10-10 10h-12v20L83 68H8Q0 68 0 60V8Q0 0 8 0" fill="url(#ink)"/>
+    <path d="M15 31v5m9-10v15m9-20v25m9-14v5m9-17v29m9-36v42m9-26v10m9-16v22m9-26v31m9-26v21m9-18v14m9-10v6" stroke="#abe2fc" stroke-width="4" stroke-linecap="round"/>
+    <path d="M51 20v29m9-36v42m9-26v10m9-16v22" stroke="#fdd4a2" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(33 270 163)">
+    <path d="M261 108h18v107l-9 22-9-22z" fill="url(#tab)"/>
+    <path d="M272 108h7v107l-9 22z" fill="#d78855"/>
+    <path d="m266 228 4 9 4-9M261 105h18v14h-18z" fill="#134262"/>
+    <path d="M261 123h18" stroke="white" stroke-width="3"/>
+  </g>
+</svg>
