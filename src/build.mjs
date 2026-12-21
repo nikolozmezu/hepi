@@ -142,7 +142,8 @@ const pages = {
     meta: `  <title>HEPI Community — {{ვორქშოფები და შეხვედრები|Workshops &amp; events}}</title>
   <meta name="description" content="{{გაეცანით HEPI Community-ის უფასო ვორქშოფებს, პროფესიულ შეხვედრებსა და საუბრებს ექსპერტებთან. აირჩიეთ თემა და მოითხოვეთ მომდევნო შეხვედრის დეტალები.|Explore free HEPI Community workshops, networking events and conversations with experts. Choose a topic and ask about the next event.}}">`,
     main: render('community'),
-    css: 'community.css'
+    css: 'community.css?rev=roundtable',
+    scriptRev: 'roundtable'
   },
   about: {
     path: 'about/',

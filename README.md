@@ -32,7 +32,7 @@ The [Georgian](ka/diagnostics/index.html) and [English](en/diagnostics/index.htm
 
 ## HEPI Community
 
-The [Georgian](ka/community/index.html) and [English](en/community/index.html) pages cover free workshops, networking events and conversations with experts. Visitors can explore four sample exercises. Enquiry links open the Contact page with the selected event or workshop already filled in. No event date is confirmed and registration is closed.
+The [Georgian](ka/community/index.html) and [English](en/community/index.html) pages cover free workshops, networking events and expert conversations. Four sample exercises give feedback on each answer and let visitors try again. The hosted page keeps workshop and answer choices in its URL. Choices follow a language switch. Only the event or workshop topic goes to the Contact page. No event date is confirmed and registration is closed.
 
 ## Blog
 
@@ -56,7 +56,7 @@ Only the homepage and Contact page include an enquiry form above the footer. Ser
 - Edit the four examples and the team section in [src/about.html](src/about.html) and their layout in [about.css](about.css). The homepage and About page share the [letter illustrations](src/architecture.html).
 - Edit [src/contact-page.html](src/contact-page.html) and [contact.css](contact.css) for the Contact page. The homepage and Contact page share [enquiry topics](src/contact-options.html). The Contact page also offers [event options](src/event-options.html). Program names come from the program dialogs and consulting areas from the consulting page.
 - [src/programs.html](src/programs.html) and the [personal development page](src/personal-development.html) share the [AI workshop](src/ai-work.html) and [next group form](src/training-request.html).
-- Edit the event formats in [src/community-info.html](src/community-info.html), workshop exercises and enquiry links in [src/community.html](src/community.html), and layout in [community.css](community.css).
+- Edit the formats and date notice in [src/community-info.html](src/community-info.html), [format illustrations](src/community-art.html), exercises, feedback and enquiry links in [src/community.html](src/community.html), and the layout in [community.css](community.css).
 - Edit the catalogue in [src/programs-page.html](src/programs-page.html) and [programs.css](programs.css). The homepage and catalogue both use [src/program-items.html](src/program-items.html) for program names, summaries and filter values. The catalogue and the Professionals page use the same [program artwork](src/professional-art.html).
 - Edit the consulting examples and approval limits in [src/consulting.html](src/consulting.html), the paired illustrations in [src/consulting-art.html](src/consulting-art.html) and their layout in [consulting.css](consulting.css).
 - Edit the first two sales tables in [src/diagnostics.html](src/diagnostics.html) along with the explanations and action plans. The charts, rates and comparison draw from those tables. Edit the [diagnostic illustrations](src/diagnostics-art.html) and [styles](diagnostics.css) separately.
@@ -75,5 +75,5 @@ Use of the original code, design and copy requires prior written permission from
 The license preserves [GitHub's public repository viewing and forking rights](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository#choosing-the-right-license).
 
 - [Manrope](assets/fonts/Manrope-OFL.txt) and [Noto Sans Georgian](assets/fonts/NotoSansGeorgian-OFL.txt) are bundled under the SIL Open Font License 1.1.
-- The homepage slides, order packing scene on the Business Owners page, studio meeting on the Professionals page, study scene on the Personal Development page, group exercise on the Training Programs page, roastery scene on the Consulting page and showroom scene on the Diagnostics page use AI-generated images for the demo. They do not depict HEPI staff or clients.
+- The homepage slides, order packing scene on the Business Owners page, studio meeting on the Professionals page, study scene on the Personal Development page, group exercise on the Training Programs page, roastery scene on the Consulting page, showroom scene on the Diagnostics page and HEPI Community roundtable use AI-generated images for the demo. They do not depict HEPI staff or clients.
 - The [photos credited to Pexels](README-ka.md#ფოტოები) are covered by the [Pexels License](https://www.pexels.com/license/).

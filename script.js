@@ -447,10 +447,10 @@ function updateContactLinks(detail, value) {
   if (detail && value) url.searchParams.set(detail,value);
   else writeContactState(url);
   contactLinks.forEach(link => { link.href = url.href; });
-  const projectLink = $('[data-project-link]');
-  if (projectLink) {
+  const detailLink = $('[data-project-link], [data-event-link]');
+  if (detailLink) {
     url.hash = 'contact';
-    projectLink.href = url.href;
+    detailLink.href = url.href;
   }
 }
 topics?.addEventListener('change', () => showContactTopic(topics.value, programPicker?.value, projectPicker?.value, eventPicker?.value));
@@ -581,19 +581,44 @@ function selectExercise(id) {
     byId(button.getAttribute('aria-controls')).hidden = !active;
   }
 }
+// Workshop and training examples use the same selection, feedback and retry behavior.
+function setupExercise(exercise, changed) {
+  const group = $('.answers',exercise);
+  const answers = $$('button',group);
+  const retry = $('.retry',exercise);
+  const review = $('.review',exercise);
+  function mark(selected) {
+    for (const option of answers) {
+      option.setAttribute('aria-pressed',String(option === selected));
+      byId('answer-' + option.value).hidden = option !== selected;
+    }
+    retry.hidden = !selected;
+  }
+  for (const option of answers) {
+    option.addEventListener('click', () => {
+      mark(option);
+      changed?.(option.value);
+      const bounds = review.getBoundingClientRect();
+      if (bounds.bottom > innerHeight || bounds.top < header.offsetHeight) {
+        review.scrollIntoView({block:'nearest',behavior:'smooth'});
+      }
+    });
+  }
+  retry.addEventListener('click', () => {
+    mark(null);
+    changed?.('');
+    answers[0].focus({preventScroll:!changed});
+  });
+  function restoreAnswer(params) {
+    mark(answers.find(option => option.value === params.get(exercise.dataset.key)));
+  }
+  group.hidden = false;
+  return restoreAnswer;
+}
 if (exerciseSwitch) {
   for (const button of exerciseButtons) {
-    const exercise = byId(button.getAttribute('aria-controls'));
-    const answers = $$('.answers button',exercise);
-    const retry = $('.retry',exercise);
-    const review = $('.review',exercise);
-    function mark(selected) {
-      for (const option of answers) {
-        option.setAttribute('aria-pressed',String(option === selected));
-        byId('answer-' + option.value).hidden = option !== selected;
-      }
-      retry.hidden = !selected;
-    }
+    const restoreAnswer = setupExercise(byId(button.getAttribute('aria-controls')));
+    restoreAnswer(initial);
     button.addEventListener('click', () => {
       selectExercise(button.value);
       if (location.protocol !== 'file:') {
@@ -601,20 +626,6 @@ if (exerciseSwitch) {
         history.replaceState(null,'',link.href);
       }
     });
-    for (const option of answers) {
-      option.addEventListener('click', () => {
-        mark(option);
-        const bounds = review.getBoundingClientRect();
-        if (bounds.bottom > innerHeight || bounds.top < header.offsetHeight) {
-          review.scrollIntoView({block:'nearest',behavior:'smooth'});
-        }
-      });
-    }
-    retry.addEventListener('click', () => {
-      mark(null);
-      answers[0].focus({preventScroll:true});
-    });
-    mark(answers.find(option => option.value === initial.get(exercise.dataset.key)));
   }
   selectExercise(initial.get('exercise'));
   exerciseSwitch.hidden = false;
@@ -628,11 +639,12 @@ if (exerciseSwitch) {
 // Use the same choices for the desktop list, mobile picker and language switch.
 const topicPicker = $('.topic-select select');
 const topicKey = topicPicker?.dataset.key || 'goal';
-const topicSection = {goal:'plan',area:'areas'}[topicKey];
-let areaSelected = false;
+const topicSection = {goal:'plan',area:'areas',workshop:'workshops'}[topicKey];
+let explicitTopic = false;
 if (topicPicker) {
   const choices = $$('.topic-list button');
   const status = $('.plan-status');
+  const workshopAnswers = [];
   function chooseTopic(choice, explicit = true) {
     for (const button of choices) {
       const active = button === choice;
@@ -640,18 +652,20 @@ if (topicPicker) {
       byId(button.getAttribute('aria-controls')).setAttribute('aria-hidden', String(!active));
     }
     topicPicker.value = choice.value;
-    if (topicKey === 'area') {
-      areaSelected = explicit;
-      updateContactLinks('project',explicit ? choice.value : '');
-    }
-    if (explicit && topicKey === 'workshop') updateContactLinks('event',choice.value);
+    explicitTopic = explicit;
+    if (topicKey === 'area') updateContactLinks('project',explicit ? choice.value : '');
+    if (topicKey === 'workshop') updateContactLinks('event',explicit ? choice.value : '');
     status?.replaceChildren();
   }
-  function pickTopic(choice) {
+  function pickTopic(choice, answerKey, answer) {
     chooseTopic(choice);
     if (!topicSection || location.protocol === 'file:') return;
     const url = new URL(location.href);
     url.searchParams.set(topicKey,choice.value);
+    if (answerKey) {
+      if (answer) url.searchParams.set(answerKey,answer);
+      else url.searchParams.delete(answerKey);
+    }
     url.hash = topicSection;
     history.replaceState(null, '', url);
   }
@@ -659,12 +673,19 @@ if (topicPicker) {
     const label = button.textContent.trim();
     topicPicker.add(new Option(label, button.value));
     button.addEventListener('click', () => pickTopic(button));
+    if (topicKey === 'workshop') {
+      const exercise = byId(button.getAttribute('aria-controls'));
+      if (exercise.dataset.key) {
+        workshopAnswers.push(setupExercise(exercise,answer => pickTopic(button,exercise.dataset.key,answer)));
+      }
+    }
   }
   topicPicker.addEventListener('change', () => pickTopic(choices[topicPicker.selectedIndex]));
   function restoreTopic() {
-    const value = new URLSearchParams(location.search).get(topicKey);
-    const selected = choices.find(button => button.value === value);
+    const params = new URLSearchParams(location.search);
+    const selected = choices.find(button => button.value === params.get(topicKey));
     chooseTopic(selected || choices[0], Boolean(selected));
+    for (const restore of workshopAnswers) restore(params);
   }
   restoreTopic();
   if (topicSection && location.protocol !== 'file:') {
@@ -969,7 +990,7 @@ function pageLink(link) {
     const choice = $('[aria-pressed=true]',needOptions);
     if (choice !== needOptions.firstElementChild) url.searchParams.set('expanded',choice.getAttribute('aria-controls'));
   }
-  if (topicPicker && (topicPicker.selectedIndex > 0 || areaSelected)) {
+  if (topicPicker && (topicPicker.selectedIndex > 0 || explicitTopic)) {
     url.searchParams.set(topicKey, topicPicker.value);
   }
   if (discount && discount.value !== discount.defaultValue) url.searchParams.set('discount', discount.value);
@@ -977,10 +998,10 @@ function pageLink(link) {
   if (exerciseSwitch) {
     const selected = $('[aria-pressed=true]',exerciseSwitch);
     url.searchParams.set('exercise',selected.value);
-    for (const task of $$('.exercise[data-key]')) {
-      const answer = $('.answers [aria-pressed=true]',task);
-      if (answer) url.searchParams.set(task.dataset.key,answer.value);
-    }
+  }
+  for (const task of $$('.exercise[data-key]')) {
+    const answer = $('.answers [aria-pressed=true]',task);
+    if (answer) url.searchParams.set(task.dataset.key,answer.value);
   }
   if (current) url.searchParams.set('slide',current);
   if (audience !== 'all') url.searchParams.set('for',audience);
