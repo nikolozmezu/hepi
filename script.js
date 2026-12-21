@@ -399,6 +399,11 @@ for (const picker of [programPicker,projectPicker]) {
 function showContactTopic(value, program, project, eventId) {
   topics.value = [...topics.options].some(opt => opt.value === value) ? value : topics.options[0].value;
   if (needOptions) updateBusinessHint();
+  if (exerciseSwitch) {
+    $('textarea',topics.form).placeholder = topics.value === 'team'
+      ? local('რამდენი მონაწილე იქნება და რაზე გსურთ მუშაობა?', 'How many people will attend and what would you like to practise?')
+      : '';
+  }
   if (programPicker) showPicker(programPicker, ['training', 'team'].includes(topics.value), program);
   if (projectPicker) showPicker(projectPicker, topics.value === 'consulting', project);
   if (eventPicker) showPicker(eventPicker, topics.value === 'community', eventId);
@@ -445,10 +450,12 @@ if (contactDesk) {
 function navigateTo(target, link) {
   if (target.classList.contains('service')) openService(target);
   if (target.id === 'programs' && link.dataset.audience) filterPrograms(link.dataset.audience);
+  if (link.dataset.exercise) selectExercise(link.dataset.exercise);
   if (target.id === 'contact' && !contactDesk) showContactTopic(link.dataset.topic, panel.open ? content.dataset.id : '', link.dataset.project);
   if (panel.open) panel.close();
   toggleMenu(false);
-  if (location.hash !== link.hash) history.pushState(null,'',link.hash);
+  if (link.dataset.exercise && location.protocol !== 'file:') history.pushState(null,'',link.href);
+  else if (location.hash !== link.hash) history.pushState(null,'',link.hash);
   const focusTarget = target.matches('details') ? $('summary',target) : target;
   if (!focusTarget.matches('a,button,summary')) focusTarget.tabIndex = -1;
   focusTarget.focus({preventScroll:true});
@@ -517,25 +524,59 @@ if (workflow) {
   workflow.hidden = false;
 }
 
-// Keep each bar and the corresponding explanation in sync.
-const expenses = $$('.budget-chart .expense');
-function reviewExpense(selected) {
-  for (const expense of expenses) {
-    const active = expense === selected;
-    expense.setAttribute('aria-pressed', String(active));
-    byId('answer-' + expense.value).hidden = !active;
+// Keep each program's exercise and its answer independent.
+const exerciseSwitch = $('.exercise-switch');
+const exerciseButtons = $$('.exercise-switch button');
+function selectExercise(id) {
+  const selected = exerciseButtons.find(b => b.value === id) || exerciseButtons.find(b => b.value === 'finance');
+  for (const button of exerciseButtons) {
+    const active = button === selected;
+    button.setAttribute('aria-pressed',String(active));
+    byId(button.getAttribute('aria-controls')).hidden = !active;
   }
-  byId('budget-hint').hidden = true;
 }
-for (const expense of expenses) {
-  expense.addEventListener('click', () => {
-    reviewExpense(expense);
-    const feedback = $('.budget-review [role="status"]');
-    if (feedback.getBoundingClientRect().bottom > innerHeight) {
-      feedback.scrollIntoView({block:'nearest', behavior:'smooth'});
+if (exerciseSwitch) {
+  for (const button of exerciseButtons) {
+    const exercise = byId(button.getAttribute('aria-controls'));
+    const answers = $$('.answers button',exercise);
+    const retry = $('.retry',exercise);
+    const review = $('.review',exercise);
+    function mark(selected) {
+      for (const option of answers) {
+        option.setAttribute('aria-pressed',String(option === selected));
+        byId('answer-' + option.value).hidden = option !== selected;
+      }
+      retry.hidden = !selected;
     }
-  });
-  if (expense.value === initial.get('expense')) reviewExpense(expense);
+    button.addEventListener('click', () => {
+      selectExercise(button.value);
+      if (location.protocol !== 'file:') {
+        const link = $('.try-task[data-exercise="' + button.value + '"]');
+        history.replaceState(null,'',link.href);
+      }
+    });
+    for (const option of answers) {
+      option.addEventListener('click', () => {
+        mark(option);
+        const bounds = review.getBoundingClientRect();
+        if (bounds.bottom > innerHeight || bounds.top < header.offsetHeight) {
+          review.scrollIntoView({block:'nearest',behavior:'smooth'});
+        }
+      });
+    }
+    retry.addEventListener('click', () => {
+      mark(null);
+      answers[0].focus({preventScroll:true});
+    });
+    mark(answers.find(option => option.value === initial.get(exercise.dataset.key)));
+  }
+  selectExercise(initial.get('exercise'));
+  exerciseSwitch.hidden = false;
+  if (location.protocol !== 'file:') {
+    window.addEventListener('popstate', () => {
+      if (location.hash === '#practice') selectExercise(new URLSearchParams(location.search).get('exercise'));
+    });
+  }
 }
 
 // Use the same choices for the desktop list, mobile picker and language switch.
@@ -754,8 +795,14 @@ function pageLink(link) {
   if (topicPicker && topicPicker.selectedIndex > 0) url.searchParams.set(topicKey, topicPicker.value);
   if (discount && discount.value !== discount.defaultValue) url.searchParams.set('discount', discount.value);
   if (channelSwitch) url.searchParams.set('channel', $('[aria-pressed="true"]',channelSwitch).value);
-  const expense = expenses.find(item => item.getAttribute('aria-pressed') === 'true');
-  if (expense) url.searchParams.set('expense', expense.value);
+  if (exerciseSwitch) {
+    const selected = $('[aria-pressed=true]',exerciseSwitch);
+    url.searchParams.set('exercise',selected.value);
+    for (const task of $$('.exercise[data-key]')) {
+      const answer = $('.answers [aria-pressed=true]',task);
+      if (answer) url.searchParams.set(task.dataset.key,answer.value);
+    }
+  }
   if (current) url.searchParams.set('slide',current);
   if (audience !== 'all') url.searchParams.set('for',audience);
   writeCatalogueState(url);
@@ -795,7 +842,7 @@ document.addEventListener('click', event => {
     return;
   }
   if (control.closest('#nav') && control.matches('a')) toggleMenu(false);
-  if (control.hash && control.getAttribute('href').startsWith('#')) {
+  if (control.hash && (control.dataset.exercise || control.getAttribute('href').startsWith('#'))) {
     const target = byId(control.hash.slice(1));
     if (!target) return;
     event.preventDefault();

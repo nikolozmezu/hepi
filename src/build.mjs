@@ -77,7 +77,8 @@ const pages = {
     meta: `  <title>{{პროფესიონალებისთვის|For Professionals &amp; Managers}} — HEPI</title>
   <meta name="description" content="{{შეარჩიეთ პროგრამა გუნდის მართვაში, AI-ის გამოყენებასა თუ ფინანსების ანალიზში. სცადეთ სავარჯიშო და დაგეგმეთ ტრენინგი თქვენი გუნდისთვის.|Explore HEPI programs in team leadership, AI at work and financial analysis. Try a budgeting exercise or request training for your team.}}">`,
     main: render('professionals'),
-    css: 'professionals.css'
+    css: 'professionals.css?rev=exercises',
+    scriptRev: 'exercises'
   },
   'personal-development': {
     path: 'personal-development/',
