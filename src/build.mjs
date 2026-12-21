@@ -41,7 +41,7 @@ function render(key) {
   return read(key + '.html').trimEnd().replace(/@@([\w-]+)/g, (_,name) => render(name));
 }
 
-// Use the same labels as the quick enquiry forms, program dialogs and consulting list.
+// Use the same labels as the homepage enquiry form, program dialogs and consulting list.
 function contactPage() {
   const symbols = {general:'chat', training:'book', team:'people', consulting:'briefcase', diagnostics:'chart', community:'globe'};
   const buttons = render('contact-options').trim().replace(/<option value="([\w-]+)">([^<]+)<\/option>/g,
@@ -69,16 +69,14 @@ const pages = {
     meta: `  <title>{{ბიზნესისთვის|For business owners}} — HEPI</title>
   <meta name="description" content="{{გაიგეთ, რა აფერხებს ბიზნესის ზრდას და შეარჩიეთ დიაგნოსტიკა, კონსალტინგი ან გუნდის სწავლება.|Find out what’s holding your business back and choose between diagnostics, consulting and team training.}}">`,
     main: render('business'),
-    css: 'business.css?rev=orders',
-    scriptRev: 'orders'
+    css: 'business.css?rev=orders'
   },
   professionals: {
     path: 'professionals/',
     meta: `  <title>{{პროფესიონალებისთვის|For Professionals &amp; Managers}} — HEPI</title>
   <meta name="description" content="{{შეარჩიეთ პროგრამა გუნდის მართვაში, AI-ის გამოყენებასა თუ ფინანსების ანალიზში. სცადეთ სავარჯიშო და დაგეგმეთ ტრენინგი თქვენი გუნდისთვის.|Explore HEPI programs in team leadership, AI at work and financial analysis. Try a budgeting exercise or request training for your team.}}">`,
     main: render('professionals'),
-    css: 'professionals.css?rev=exercises',
-    scriptRev: 'exercises'
+    css: 'professionals.css?rev=exercises'
   },
   'personal-development': {
     path: 'personal-development/',
@@ -152,9 +150,10 @@ function build(lang, name, dir = lang + '/' + pages[name].path) {
     .replace('%%main%%', page.main)
     .replace('%%extraStyles%%', [page.css].flat().filter(Boolean)
       .map(css => `\n  <link rel="stylesheet" href="${prefix}${css}">`).join(''))
-    .replace('%%scriptRev%%', page.scriptRev || (name === 'home' ? 'homepage' : 'contact'))
     .replace(/\[nav:([\w-]+)\]/g, (_,route) => navigation(route))
     .replaceAll('%%home%%', href('home'))
+    .replaceAll('%%contact%%', href('contact'))
+    .replaceAll('%%teamContact%%', name === 'home' ? '#contact' : href('contact') + '?topic=team#contact')
     .replaceAll('%%programs%%', href('programs'))
     .replaceAll('%%consulting%%', href('consulting'))
     .replaceAll('%%community%%', href('community'))

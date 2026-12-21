@@ -95,7 +95,6 @@
 .retry { display:inline-flex; gap:8px; min-height:44px; align-items:center; color:#d6dce7; font-size:14px; font-weight:550 }
 .retry .icon { transition:transform .4s var(--ease) }
 .retry:hover .icon { transform:rotate(-60deg) }
-#contact-form textarea::placeholder { color:var(--deep-blue); opacity:.86; font-size:15px }
 
 /* One scale across all three pairs of costs. */
 .budget-chart { --bar-color:var(--sky); font-variant-numeric:tabular-nums }

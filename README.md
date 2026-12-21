@@ -30,7 +30,7 @@ The [Georgian](ka/diagnostics/index.html) and [English](en/diagnostics/index.htm
 
 ## HEPI Community
 
-The [Georgian](ka/community/index.html) and [English](en/community/index.html) pages cover free workshops, networking events and conversations with experts. Visitors can explore four sample exercises. The event form prepares an email enquiry for the selected format or topic. No event date is confirmed and registration is closed.
+The [Georgian](ka/community/index.html) and [English](en/community/index.html) pages cover free workshops, networking events and conversations with experts. Visitors can explore four sample exercises. Enquiry links open the Contact page with the selected event or workshop already filled in. No event date is confirmed and registration is closed.
 
 ## Blog
 
@@ -46,15 +46,15 @@ The [Georgian](ka/about/index.html) and [English](en/about/index.html) pages use
 
 The [Georgian](ka/contact/index.html) and [English](en/contact/index.html) pages offer a direct email link, a copy button and a short form. Visitors can review the draft, copy it or open it in an email app. Sending happens in the visitor’s email app.
 
-Header and footer links from service pages open the relevant topic. The quick forms on those pages still work in place. The selected program, consulting area or Community event can carry over to the Contact page or another language. The links only include menu choices, never a name, email address or message. For example, `/en/contact/?topic=team&program=leadership` selects team training and the leadership program.
+Only the homepage and Contact page include an enquiry form above the footer. Service links open the Contact page with the relevant topic. The selected program, consulting area or Community event carries over when switching languages. The links only include menu choices, never a name, email address or message. For example, `/en/contact/?topic=team&program=leadership` selects team training and the leadership program.
 
 ## Editing the site
 
 - Edit shared HTML in [src/](src/). Each bilingual entry uses `{{ქართული|English}}`.
 - Edit the four examples and the team section in [src/about.html](src/about.html) and their layout in [about.css](about.css). The homepage and About page share the [letter illustrations](src/architecture.html).
-- Edit [src/contact-page.html](src/contact-page.html) and [contact.css](contact.css) for the Contact page. The quick forms and full page share [enquiry topics](src/contact-options.html) and [event options](src/event-options.html). Program names come from the program dialogs and consulting areas from the consulting page.
+- Edit [src/contact-page.html](src/contact-page.html) and [contact.css](contact.css) for the Contact page. The homepage and Contact page share [enquiry topics](src/contact-options.html). The Contact page also offers [event options](src/event-options.html). Program names come from the program dialogs and consulting areas from the consulting page.
 - [src/programs.html](src/programs.html) and the [personal development page](src/personal-development.html) share the [AI workshop](src/ai-work.html) and [next group form](src/training-request.html).
-- Edit the event formats in [src/community-info.html](src/community-info.html), workshop exercises and event enquiries in [src/community.html](src/community.html), and layout in [community.css](community.css).
+- Edit the event formats in [src/community-info.html](src/community-info.html), workshop exercises and enquiry links in [src/community.html](src/community.html), and layout in [community.css](community.css).
 - Edit the catalogue in [src/programs-page.html](src/programs-page.html) and [programs.css](programs.css). The homepage and catalogue both use [src/program-items.html](src/program-items.html) for program names, photographs and filter values.
 - Edit the consulting examples and approval limits in [src/consulting.html](src/consulting.html), and their layout in [consulting.css](consulting.css).
 - Edit the sales figures and their explanations together in [src/diagnostics.html](src/diagnostics.html). The chart uses the values in the two tables. Its styles are in [diagnostics.css](diagnostics.css).

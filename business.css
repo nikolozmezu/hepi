@@ -103,7 +103,6 @@
 .flow strong { display:block; font-size:clamp(19px,1.6vw,26px); font-weight:600; letter-spacing:-.035em; line-height:1.4; margin:5px 0 9px }
 .flow p { color:#d6dce7; text-wrap:pretty; max-width:36ch }
 .business-example .text-link { color:var(--peach); min-height:44px; margin-top:32px }
-#contact-form textarea::placeholder { color:var(--deep-blue); opacity:.86; font-size:15px }
 
 @media (max-width:1120px) {
   .page-lead h1:lang(en) { font-size:5.2vw }
