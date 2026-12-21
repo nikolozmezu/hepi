@@ -75,7 +75,7 @@ if ('IntersectionObserver' in window) {
     }
   }, {rootMargin:'0px 0px 18px'});
   $$('.section-head, .audience-link, .section-intro, .service, ' +
-     '.steps li, .filters, .program-list, .story, .business-visual, .course, .budget-chart, .week-sheet, ' +
+     '.steps li, .filters, .program-list, .story, .decision, .course, .budget-chart, .week-sheet, ' +
      '.area-layout, .approval, .sales-chart, .review-process figure, .review-process li, ' +
      '.event-format, .exercise-book, .post-card, .post-lead, .read-next, .name-letters, ' +
      '.team-layout figure, .team-work li, #contact-form, .foot-grid')
@@ -398,6 +398,7 @@ for (const picker of [programPicker,projectPicker]) {
 }
 function showContactTopic(value, program, project, eventId) {
   topics.value = [...topics.options].some(opt => opt.value === value) ? value : topics.options[0].value;
+  if (needOptions) updateBusinessHint();
   if (programPicker) showPicker(programPicker, ['training', 'team'].includes(topics.value), program);
   if (projectPicker) showPicker(projectPicker, topics.value === 'consulting', project);
   if (eventPicker) showPicker(eventPicker, topics.value === 'community', eventId);
@@ -454,6 +455,52 @@ function navigateTo(target, link) {
   scrollTarget(target).scrollIntoView({behavior:'smooth', block:'start'});
 }
 
+// Business owners can compare three services without losing sight of the other choices.
+const needOptions = $('.need-options');
+function updateBusinessHint() {
+  const hints = {
+    diagnostics:local('სად და როდის შენიშნეთ გაყიდვების კლება?', 'Where and when did you notice sales falling?'),
+    consulting:local('რომელ ეტაპზე ფერხდება საქმე?', 'Where does the work slow down?'),
+    team:local('რისი უკეთ გაკეთება სჭირდება თქვენს გუნდს?', 'What would you like your team to do better?')
+  };
+  $('textarea',topics.form).placeholder = hints[topics.value] || '';
+}
+if (needOptions) {
+  const buttons = $$('button',needOptions);
+  function chooseNeed(active) {
+    for (const button of buttons) {
+      const selected = button === active;
+      button.setAttribute('aria-pressed',String(selected));
+      const panel = byId(button.getAttribute('aria-controls'));
+      panel.inert = !selected;
+      panel.setAttribute('aria-hidden',String(!selected));
+    }
+  }
+  function restoreNeed() {
+    const id = location.hash.slice(1);
+    const match = key => buttons.find(b => b.getAttribute('aria-controls') === key);
+    const target = match(id);
+    chooseNeed(target || match(initial.get('expanded')) || buttons[0]);
+    // Native fragment positioning would otherwise put the options above the viewport.
+    if (target) requestAnimationFrame(() => byId('needs').scrollIntoView());
+  }
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      chooseNeed(button);
+      history.replaceState(null,'','#' + button.getAttribute('aria-controls'));
+      const decision = needOptions.closest('.decision');
+      if (decision.getBoundingClientRect().bottom > innerHeight) {
+        decision.scrollIntoView({block:'nearest',behavior:'smooth'});
+      }
+    });
+  }
+  needOptions.hidden = false;
+  restoreNeed();
+  window.addEventListener('load',restoreNeed,{once:true});
+  window.addEventListener('hashchange',restoreNeed);
+  window.addEventListener('pageshow',updateBusinessHint);
+}
+
 // Both versions of the order example remain readable without scripting.
 const workflow = $('.flow-switch');
 if (workflow) {
@@ -462,7 +509,7 @@ if (workflow) {
     for (const button of choices) {
       const target = byId(button.getAttribute('aria-controls'));
       button.setAttribute('aria-pressed', String(target.id === id));
-      target.hidden = target.id !== id;
+      target.setAttribute('aria-hidden',String(target.id !== id));
     }
   }
   choices.forEach(button => button.addEventListener('click', () => compare(button.getAttribute('aria-controls'))));
@@ -699,7 +746,11 @@ function pageLink(link) {
   const letter = letters.find(tab => tab.getAttribute('aria-selected') === 'true');
   if (letter) url.searchParams.set('letter',letter.value);
   if (blogFilters && $('select', blogFilters).value !== 'all') url.searchParams.set('category', $('select', blogFilters).value);
-  if (workflow && !byId('after').hidden) url.searchParams.set('flow','after');
+  if (workflow && byId('after').getAttribute('aria-hidden') === 'false') url.searchParams.set('flow','after');
+  if (needOptions) {
+    const choice = $('[aria-pressed=true]',needOptions);
+    if (choice !== needOptions.firstElementChild) url.searchParams.set('expanded',choice.getAttribute('aria-controls'));
+  }
   if (topicPicker && topicPicker.selectedIndex > 0) url.searchParams.set(topicKey, topicPicker.value);
   if (discount && discount.value !== discount.defaultValue) url.searchParams.set('discount', discount.value);
   if (channelSwitch) url.searchParams.set('channel', $('[aria-pressed="true"]',channelSwitch).value);

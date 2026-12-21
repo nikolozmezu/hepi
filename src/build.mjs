@@ -69,7 +69,8 @@ const pages = {
     meta: `  <title>{{ბიზნესისთვის|For business owners}} — HEPI</title>
   <meta name="description" content="{{გაიგეთ, რა აფერხებს ბიზნესის ზრდას და შეარჩიეთ დიაგნოსტიკა, კონსალტინგი ან გუნდის სწავლება.|Find out what’s holding your business back and choose between diagnostics, consulting and team training.}}">`,
     main: render('business'),
-    css: 'business.css?rev=professionals'
+    css: 'business.css?rev=orders',
+    scriptRev: 'orders'
   },
   professionals: {
     path: 'professionals/',
@@ -150,7 +151,7 @@ function build(lang, name, dir = lang + '/' + pages[name].path) {
     .replace('%%main%%', page.main)
     .replace('%%extraStyles%%', [page.css].flat().filter(Boolean)
       .map(css => `\n  <link rel="stylesheet" href="${prefix}${css}">`).join(''))
-    .replace('%%scriptRev%%', name === 'home' ? 'homepage' : 'contact')
+    .replace('%%scriptRev%%', page.scriptRev || (name === 'home' ? 'homepage' : 'contact'))
     .replace(/\[nav:([\w-]+)\]/g, (_,route) => navigation(route))
     .replaceAll('%%home%%', href('home'))
     .replaceAll('%%programs%%', href('programs'))

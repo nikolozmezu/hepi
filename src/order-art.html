@@ -1,0 +1,95 @@
+<svg class="order-art" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="facade" x2="0" y2="1">
+      <stop stop-color="#fcfbf7"/><stop offset="1" stop-color="#abe2fc"/>
+    </linearGradient>
+    <linearGradient id="shade" x2="1" y2=".5">
+      <stop stop-color="#abe2fc"/><stop offset="1" stop-color="#134262"/>
+    </linearGradient>
+    <linearGradient id="sunlight" x2="0" y2="1">
+      <stop stop-color="#fdd4a2"/><stop offset="1" stop-color="#ffebd2"/>
+    </linearGradient>
+    <g id="order-ground">
+      <path fill="#134262" opacity=".65" d="m5 84 53-25 94 19-54 28Z"/>
+      <path fill="none" stroke="#abe2fc" stroke-width=".6" opacity=".55" d="m10 92 84 17 48-23"/>
+    </g>
+    <g id="parcel">
+      <path fill="#fdd4a2" d="m0 6 13-6 19 4-13 6Z"/>
+      <path fill="url(#sunlight)" d="m0 6 19 4v16L0 22Z"/>
+      <path fill="url(#shade)" d="m19 10 13-6v16l-13 6Z"/>
+      <path fill="#fcfbf7" d="m6.5 7.4 13-6 5 1-13 6v6l-5-1Z"/>
+      <path fill="none" stroke="#134262" stroke-width=".9" d="m3 17 6 1.3m-6 .9 4 .9"/>
+    </g>
+    <g id="order-shop">
+      <use href="#order-ground"/>
+      <path fill="url(#shade)" d="m95 39 38-18v60L95 99Z"/>
+      <path fill="url(#facade)" d="m22 24 73 15v60L22 84Z"/>
+      <path fill="url(#sunlight)" d="m22 24 38-18 73 15-38 18Z"/>
+      <path fill="#134262" d="m22 31 73 15v5l-73-15Z"/>
+      <path fill="#070d23" d="m30 53 40 8v25l-40-8Zm45 9 14 3v33l-14-3Z"/>
+      <path fill="#abe2fc" d="m32 55 17 3.4v21L32 76Zm19 4 17 3.5v21L51 80Zm26 6 10 2v19l-10-2Z"/>
+      <path fill="#fcfbf7" opacity=".7" d="m32 71 11-14 4 .8-15 18ZM53 80l14-18-4-.8-12 15.5Z"/>
+      <path fill="#134262" d="m104 49 21-10v31l-21 10Z"/>
+      <path fill="none" stroke="#abe2fc" stroke-width="1.4" d="M114 44v31m-10-11 21-10"/>
+      <path fill="#134262" d="M95 46v17l-10-2Z"/>
+      <g transform="matrix(1 .205 0 1 22 31)">
+        <path fill="#fcfbf7" d="M0 0h73L63 16h-73Z"/>
+        <path fill="#fdd4a2" d="M0 0h10L0 16h-10Zm21 0h10L21 16H11Zm21 0h10L42 16H32Zm21 0h10L63 16H53Z"/>
+        <path fill="#abe2fc" d="M-10 16h73v4q-5 8-10 0-5 8-11 0-5 8-10 0-5 8-11 0-5 8-10 0-5 8-11 0-5 8-10 0Z"/>
+        <path fill="#fdd4a2" d="M-10 16H0v4q-5 8-10 0Zm21 0h10v4q-5 8-10 0Zm21 0h10v4q-5 8-10 0Zm21 0h10v4q-5 8-10 0Z"/>
+      </g>
+    </g>
+    <g id="order-stock">
+      <use href="#order-ground"/>
+      <path fill="url(#shade)" d="m85 46 49-23v54l-49 23Z"/>
+      <path fill="url(#facade)" d="m15 32 35-15 35 29v54L15 86Z"/>
+      <path fill="url(#sunlight)" d="M48 16 87 48l52-24L100 1Z"/>
+      <path fill="#fdd4a2" d="m10 33 39-18 51-14-39 17Z"/>
+      <path fill="#abe2fc" d="M10 33 49 15l38 31v5L49 20 10 38Z"/>
+      <path fill="#134262" d="M87 46l52-24v5L87 51Z"/>
+      <path fill="#134262" d="m25 47 48 10v40L25 88Z"/>
+      <path fill="#070d23" d="m29 56 41 8v32l-41-8Z"/>
+      <path stroke="#abe2fc" fill="none" stroke-width="1.4" d="m28 50 42 9m-42-5 42 9"/>
+      <g stroke="#134262" stroke-width="3">
+        <path d="m41 32 15 3m-15 2 15 3m-15 2 15 3"/>
+      </g>
+      <path fill="#134262" d="m94 54 34-16v12L94 66Z"/>
+      <path stroke="#abe2fc" stroke-width="1.5" d="M105 48v13m12-19v13"/>
+      <use href="#parcel" transform="translate(34 68) scale(.88)"/>
+      <use href="#parcel" transform="translate(54 76)"/>
+      <use href="#parcel" transform="translate(54 54)"/>
+      <use href="#parcel" transform="translate(90 74) scale(.9)"/>
+    </g>
+    <g id="order-wait">
+      <use href="#order-ground"/>
+      <use href="#parcel" transform="translate(21 26) scale(2.9)"/>
+      <circle fill="#134262" cx="108" cy="59" r="33"/>
+      <circle fill="url(#facade)" cx="104" cy="58" r="33"/>
+      <circle fill="#070d23" cx="104" cy="58" r="27"/>
+      <circle fill="none" stroke="#abe2fc" stroke-width="3" stroke-dasharray="1 10.52" cx="104" cy="58" r="22"/>
+      <path stroke="#fdd4a2" fill="none" stroke-linecap="round" stroke-width="2.4" d="M104 40v18l-7-12"/>
+      <circle fill="#fdd4a2" cx="104" cy="58" r="2.6"/>
+    </g>
+    <g id="wheel">
+      <ellipse fill="#070d23" rx="9" ry="11"/>
+      <ellipse fill="#134262" rx="6" ry="8"/>
+      <ellipse fill="#abe2fc" rx="3" ry="4"/>
+    </g>
+    <g id="order-van">
+      <use href="#order-ground"/>
+      <path fill="#070d23" d="m23 75 86 18 30-15-3 10-26 13-87-18Z"/>
+      <path fill="url(#facade)" d="m14 26 67 14v52L14 78Z"/>
+      <path fill="url(#sunlight)" d="m14 26 36-17 67 14-36 17Z"/>
+      <path fill="url(#shade)" d="m81 40 36-17v53L81 92Z"/>
+      <path fill="#134262" d="m22 62 11 2v5l-11-2Zm0-10 30 6v5l-30-6Z"/>
+      <path fill="#abe2fc" d="m84 56 32-15 15 4 14 17v19l-32 16-29-6Z"/>
+      <path fill="url(#sunlight)" d="m84 56 32-15 15 4-32 15Z"/>
+      <path fill="url(#facade)" d="m84 56 15 4 14 18v19l-29-6Z"/>
+      <path fill="#134262" d="m99 60 32-15 14 17-32 16ZM87 61l11 2 10 14-21-4Z"/>
+      <path fill="#fcfbf7" opacity=".55" d="m108 58 6-3 10 14-6 3Z"/>
+      <path fill="#fdd4a2" d="m116 80 7-4v5l-7 4Zm21-11 6-3v5l-6 3Z"/>
+      <path stroke="#134262" stroke-width="2.2" d="m116 91 27-13"/>
+      <use href="#wheel" x="35" y="82"/><use href="#wheel" x="94" y="94"/>
+    </g>
+  </defs>
+</svg>
