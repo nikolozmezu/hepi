@@ -1036,6 +1036,9 @@ if (sharePost) {
 const letters = $$('.name-letters button');
 if (letters.length) {
   const strip = $('.name-letters');
+  const reader = $('.letter-reader');
+  const pager = $('.letter-pager');
+  const stories = $('.name-stories');
   strip.setAttribute('role','tablist');
   strip.setAttribute('aria-labelledby','meaning-title');
   const storyFor = tab => byId(tab.getAttribute('aria-controls'));
@@ -1046,6 +1049,7 @@ if (letters.length) {
       tab.tabIndex = active ? 0 : -1;
       storyFor(tab).setAttribute('aria-hidden',String(!active));
     }
+    strip.style.setProperty('--letter',letters.indexOf(selected));
     if (updateUrl && location.protocol !== 'file:') {
       const url = new URL(location.href);
       url.searchParams.set('letter',selected.value);
@@ -1070,11 +1074,48 @@ if (letters.length) {
       selectLetter(next,true);
     });
   });
+  function stepLetter(delta) {
+    const current = letters.findIndex(tab => tab.tabIndex === 0);
+    selectLetter(letters[(current + delta + letters.length) % letters.length],true);
+  }
+  for (const button of $$('button',pager)) {
+    button.addEventListener('click', () => stepLetter(Number(button.value)));
+  }
+
+  // Leave vertical scrolling and multi-touch gestures to the browser.
+  let start = null;
+  reader.addEventListener('touchstart', e => {
+    start = e.touches.length === 1 ? {point:e.touches[0], time:e.timeStamp} : null;
+  },{passive:true});
+  reader.addEventListener('touchcancel', () => { start = null; });
+  reader.addEventListener('touchend', e => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.point.clientX;
+    const dy = e.changedTouches[0].clientY - start.point.clientY;
+    const tap = Math.hypot(dx,dy) < 10 && e.timeStamp - start.time < 500;
+    start = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+      if (e.cancelable) e.preventDefault();
+      stepLetter(dx < 0 ? 1 : -1);
+    } else if (tap && e.cancelable) {
+      // Some touch browsers suppress the first click just after a swipe.
+      const tab = e.target.closest('[role=tab]');
+      if (!tab) return;
+      e.preventDefault();
+      tab.focus({preventScroll:true});
+      selectLetter(tab,true);
+    }
+  },{passive:false});
+
   function restoreLetter() {
     const value = new URLSearchParams(location.search).get('letter');
-    selectLetter(letters.find(tab => tab.value === value) || letters[0]);
+    const target = byId(location.hash.slice(1));
+    const byAnchor = letters.find(tab => tab === target || storyFor(tab) === target);
+    selectLetter(byAnchor || letters.find(tab => tab.value === value) || letters[0]);
   }
   restoreLetter();
+  pager.hidden = strip.hidden = false;
+  stories.setAttribute('aria-live','polite');
   if (location.protocol !== 'file:') window.addEventListener('popstate',restoreLetter);
 }
 
@@ -1119,6 +1160,8 @@ function pageLink(link) {
       focus.getBoundingClientRect().bottom > top && focus.getBoundingClientRect().top < innerHeight) {
     url.hash = focus.id;
   } else if (section) url.hash = section.id;
+  // An immediate language switch can happen before the jump to the example settles.
+  else if (letter && (focus?.id === 'meaning' || focus?.id === 'team')) url.hash = focus.id;
   return url.href;
 }
 

@@ -151,7 +151,8 @@ const pages = {
     meta: `  <title>{{ჩვენ შესახებ|About Us}} — HEPI</title>
   <meta name="description" content="{{გაიგეთ, რას ნიშნავს HEPI და როგორ ვაკავშირებთ სწავლებას, კონსალტინგსა და ტექნოლოგიას ყოველდღიურ სამუშაოსთან.|Learn what HEPI stands for and how our team brings training, consulting and technology into day-to-day work.}}">`,
     main: render('about'),
-    css: 'about.css'
+    css: 'about.css?rev=team',
+    scriptRev: 'team'
   },
   contact: {
     path: 'contact/',

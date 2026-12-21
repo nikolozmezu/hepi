@@ -42,7 +42,7 @@ Each article has its own address, contents, related resources and a link to anot
 
 ## About us
 
-The [Georgian](ka/about/index.html) and [English](en/about/index.html) pages use one order and its delivery to illustrate each letter of HEPI. Select an illustration or use the left and right arrow keys. Switching languages keeps the selected letter. On the published site, share a specific example with a link such as `/en/about/?letter=p#meaning`. The team section describes the work. Photos illustrate the setting.
+The [Georgian](ka/about/index.html) and [English](en/about/index.html) pages use one order and its delivery to illustrate each letter of HEPI. Select an illustration, use the previous or next button, or swipe sideways. The tab list supports the arrow keys, Home and End. Switching languages keeps the selected letter. On the published site, share a specific example with a link such as `/en/about/?letter=p#meaning`. Each of the three illustrations of the team at work links to its service.
 
 ## Contact
 
@@ -53,7 +53,7 @@ Only the homepage and Contact page include an enquiry form above the footer. Ser
 ## Editing the site
 
 - Edit shared HTML in [src/](src/). Each bilingual entry uses `{{ქართული|English}}`.
-- Edit the four examples and the team section in [src/about.html](src/about.html) and their layout in [about.css](about.css). The homepage and About page share the [letter illustrations](src/architecture.html).
+- Edit the four examples and the team section in [src/about.html](src/about.html) and their layout in [about.css](about.css). The homepage and About page share the [letter illustrations](src/architecture.html). The three [team illustrations](src/about-art.html) belong to the About page.
 - Edit [src/contact-page.html](src/contact-page.html) and [contact.css](contact.css) for the Contact page. The homepage and Contact page share [enquiry topics](src/contact-options.html). The Contact page also offers [event options](src/event-options.html). Program names come from the program dialogs and consulting areas from the consulting page.
 - [src/programs.html](src/programs.html) and the [personal development page](src/personal-development.html) share the [AI workshop](src/ai-work.html) and [next group form](src/training-request.html).
 - Edit the formats and date notice in [src/community-info.html](src/community-info.html), [format illustrations](src/community-art.html), exercises, feedback and enquiry links in [src/community.html](src/community.html), and the layout in [community.css](community.css).
@@ -75,5 +75,5 @@ Use of the original code, design and copy requires prior written permission from
 The license preserves [GitHub's public repository viewing and forking rights](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository#choosing-the-right-license).
 
 - [Manrope](assets/fonts/Manrope-OFL.txt) and [Noto Sans Georgian](assets/fonts/NotoSansGeorgian-OFL.txt) are bundled under the SIL Open Font License 1.1.
-- The homepage slides, order packing scene on the Business Owners page, studio meeting on the Professionals page, study scene on the Personal Development page, group exercise on the Training Programs page, roastery scene on the Consulting page, showroom scene on the Diagnostics page, HEPI Community roundtable and print studio handover on the Blog page use AI-generated images for the demo. They do not depict HEPI staff or clients.
+- The homepage slides, order packing scene on the Business Owners page, studio meeting on the Professionals page, study scene on the Personal Development page, group exercise on the Training Programs page, roastery scene on the Consulting page, showroom scene on the Diagnostics page, HEPI Community roundtable, print studio handover on the Blog page and working session on the About page use AI-generated images for the demo. They do not depict HEPI staff or clients.
 - The [photos credited to Pexels](README-ka.md#ფოტოები) are covered by the [Pexels License](https://www.pexels.com/license/).
