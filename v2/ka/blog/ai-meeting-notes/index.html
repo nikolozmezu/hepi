@@ -34,7 +34,12 @@
       });
       for (const name of ['pageswap', 'pagereveal']) {
         addEventListener(name, event => {
-          if (event.viewTransition) event.viewTransition.ready.catch(() => {});
+          const transition = event.viewTransition;
+          if (!transition) return;
+          transition.ready.catch(() => {});
+          // The fragment scroll and the section's own entrance replace the
+          // document snapshot so an anchored page can be used immediately.
+          if (name === 'pagereveal' && location.hash) transition.skipTransition();
         });
       }
     }

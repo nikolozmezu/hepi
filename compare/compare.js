@@ -45,7 +45,7 @@
     event: 'meetup talk management finance hr ai',
     workshop: 'management finance hr ai',
     discount: '1 2 3 4 5 6 7 8 9 10 11 12 13 14 15',
-    flow: 'after', channel: 'web phone', letter: 'h e p i',
+    flow: 'after', channel: 'web phone compare', letter: 'h e p i',
     category: 'all management leadership finance sales processes ai personal',
     exercise: 'leadership ai-work finance',
     brief: 'meeting deadline update', report: 'sketches monday approval', expense: 'ads delivery licences'

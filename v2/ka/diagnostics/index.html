@@ -34,7 +34,12 @@
       });
       for (const name of ['pageswap', 'pagereveal']) {
         addEventListener(name, event => {
-          if (event.viewTransition) event.viewTransition.ready.catch(() => {});
+          const transition = event.viewTransition;
+          if (!transition) return;
+          transition.ready.catch(() => {});
+          // The fragment scroll and the section's own entrance replace the
+          // document snapshot so an anchored page can be used immediately.
+          if (name === 'pagereveal' && location.hash) transition.skipTransition();
         });
       }
     }
@@ -134,17 +139,22 @@
 </section>
 
 <section id="example" class="sales-review" aria-labelledby="example-title">
+  <div class="review-print-brand">
+    <img src="../../assets/hepi-navy.png" width="346" height="104" alt="HEPI">
+    <span>contact@hepi.ge</span>
+  </div>
   <div class="wrap sales-study">
     <div class="sales-question">
       <h2 id="example-title">რატომ დავკარგეთ ათ-ათი შეკვეთა?</h2>
       <p>დავუშვათ, მაისში მაღაზიამ საიტიდან 40 შეკვეთა მიიღო, ტელეფონით კი კიდევ 40. ივნისში თითოეული არხიდან 30 შეკვეთა მიიღო.</p>
       <div class="channel-switch" role="group" aria-label="გაყიდვების არხი" hidden>
-        <button type="button" value="web" aria-controls="web-data web-note">ვებსაიტი</button>
-        <button type="button" value="phone" aria-controls="phone-data phone-note">ტელეფონი</button>
+        <button type="button" value="web" aria-controls="web-data web-note web-plan">ვებსაიტი</button>
+        <button type="button" value="phone" aria-controls="phone-data phone-note phone-plan">ტელეფონი</button>
+        <button type="button" value="compare" aria-controls="compare-data compare-note compare-plan">შედარება</button>
       </div>
     </div>
     <div class="sales-chart">
-      <table id="web-data">
+      <table id="web-data" class="channel-series">
         <caption>ვებსაიტი</caption>
         <thead>
           <tr><th scope="col">პირობითი მონაცემები</th><th scope="col">მაისი</th><th scope="col">ივნისი</th></tr>
@@ -155,7 +165,7 @@
           <tr><th scope="row">შეკვეთა</th><td>40</td><td>30</td></tr>
         </tbody>
       </table>
-      <table id="phone-data">
+      <table id="phone-data" class="channel-series">
         <caption>ტელეფონი</caption>
         <thead>
           <tr><th scope="col">პირობითი მონაცემები</th><th scope="col">მაისი</th><th scope="col">ივნისი</th></tr>
@@ -166,22 +176,73 @@
           <tr><th scope="row">შეკვეთა</th><td>40</td><td>30</td></tr>
         </tbody>
       </table>
+      <table id="compare-data" aria-describedby="rate-basis">
+        <caption>მაისი → ივნისი <small>პირობითი მონაცემები</small></caption>
+        <thead>
+          <tr><th scope="col">ეტაპი</th><th scope="col">ვებსაიტი</th><th scope="col">ტელეფონი</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">მიმართვა</th><td>100 → 100</td><td>100 → 75</td></tr>
+          <tr><th scope="row">პასუხი</th><td>80 → 80</td><td>80 → 60</td></tr>
+          <tr><th scope="row">შეკვეთა</th><td>40 → 30</td><td>40 → 30</td></tr>
+          <tr><th scope="row">შეკვეთების წილი</th><td>40% → 30%</td><td>40% → 40%</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><td id="rate-basis" colspan="3">შეკვეთების წილს ვითვლით ყველა წერილიდან ან ზარიდან, მათ შორის უპასუხოდ დარჩენილებიდანაც.</td></tr>
+        </tfoot>
+      </table>
     </div>
     <div class="sales-result">
       <div role="status" aria-atomic="true">
         <div id="web-note">
           <h3>გუნდმა ისევ 80 წერილს უპასუხა</h3>
-          <p>ორივე თვეში ერთნაირი რაოდენობის წერილი შემოვიდა. ახლა პასუხებს შევადარებდით. რამდენ ხანს ელოდნენ კლიენტები და რა პირობებს სთავაზობდა მათ გუნდი?</p>
+          <p>მაისში 80 პასუხს 40 შეკვეთა მოჰყვა, ივნისში კი იმავე რაოდენობის პასუხს მხოლოდ 30. რამდენ ხანს ელოდნენ კლიენტები პასუხს და რა პირობები შესთავაზა მათ გუნდმა?</p>
         </div>
         <div id="phone-note">
           <h3>25 ზარით ნაკლები შემოვიდა</h3>
-          <p>ყოველი ათი ზარიდან ისევ ოთხი დასრულდა შეკვეთით. ჯერ გავარკვევდით, რომელი რეკლამიდან დაუკავშირდა კომპანიას ნაკლები ადამიანი.</p>
+          <p>ყოველი ათი ზარიდან ისევ ოთხი დასრულდა შეკვეთით. რომელი წყაროდან შემოვიდა ნაკლები ზარი ივნისში?</p>
+        </div>
+        <div id="compare-note">
+          <h3>კლება სხვადასხვა ეტაპზე იწყება</h3>
+          <p>საიტზე ისევ 100 წერილი შემოვიდა, მაგრამ შეკვეთით ნაკლები დასრულდა. ტელეფონით შეკვეთების წილი უცვლელია. ზარების რაოდენობამ იკლო.</p>
         </div>
       </div>
       <div class="page-actions">
         <a class="text-link" href="../../ka/contact/index.html?topic=diagnostics#contact">განვიხილოთ თქვენი გაყიდვები <svg class="icon i-diagonal" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         <a class="text-link" href="#assessment">მიწოდების მაგალითი <svg class="icon i-south" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
       </div>
+    </div>
+  </div>
+  <div class="wrap review-sheet">
+    <div class="review-tools">
+      <h3>სამოქმედო გეგმის ნიმუში</h3>
+      <button type="button" class="text-link" id="print-review" aria-controls="review-plans" hidden><svg class="icon i-print" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V3h12v5m0 9h3V8H3v9h3m0-3h12v7H6zM17 11h1"/></svg> გეგმის ბეჭდვა</button>
+    </div>
+    <div id="review-plans">
+      <article id="web-plan">
+        <h4>ვებსაიტი</h4>
+        <dl>
+          <div><dt>ამ კვირაში</dt><dd>გაყიდვების მენეჯერი მაისისა და ივნისის მიმოწერას შეადარებს.</dd></div>
+          <div><dt>რა ვცადოთ</dt><dd>ფასი და მიწოდების ვადა პირველივე პასუხში მივუთითოთ.</dd></div>
+          <div><dt>ორ კვირაში</dt><dd>დავითვალოთ, ყოველი 100 წერილიდან რამდენი დასრულდა შეკვეთით. შედეგი წინა ორი კვირის მაჩვენებელს შევადაროთ.</dd></div>
+        </dl>
+      </article>
+      <article id="phone-plan">
+        <h4>ტელეფონი</h4>
+        <dl>
+          <div><dt>ამ კვირაში</dt><dd>მარკეტინგის მენეჯერი ზარებს რეკლამის წყაროს მიხედვით დააჯგუფებს.</dd></div>
+          <div><dt>რა ვცადოთ</dt><dd>თითოეულ რეკლამაში მითითებული ნომერი და ზარის ღილაკი შევამოწმოთ.</dd></div>
+          <div><dt>ორ კვირაში</dt><dd>თითოეული რეკლამიდან შემოსული ზარების რაოდენობა წინა ორი კვირის მაჩვენებელს შევადაროთ.</dd></div>
+        </dl>
+      </article>
+      <article id="compare-plan">
+        <h4>ორივე არხი</h4>
+        <dl>
+          <div><dt>ამ კვირაში</dt><dd>გაყიდვების მენეჯერი პასუხებს გადახედავს, მარკეტინგის მენეჯერი კი ზარების წყაროებს შეამოწმებს.</dd></div>
+          <div><dt>რა ვცადოთ</dt><dd>წერილში დავაზუსტოთ ფასი და მიწოდების ვადა. რეკლამებში ზარის ღილაკი გამოვცადოთ.</dd></div>
+          <div><dt>ორ კვირაში</dt><dd>ცალ-ცალკე შევამოწმოთ, გაიზარდა თუ არა საიტზე შეკვეთების წილი და შემოსული ზარების რაოდენობა.</dd></div>
+        </dl>
+      </article>
     </div>
   </div>
 </section>

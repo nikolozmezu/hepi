@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { Script } from 'node:vm';
 
 const root = new URL('../', import.meta.url);
 const read = url => readFileSync(url, 'utf8');
@@ -43,6 +44,39 @@ test('Both languages have the same pages, one main heading per page and unique I
         if (part !== 'panel-title') assert.ok(ids.has(part),'Missing ID ' + part + ' in ' + name);
       }
     }
+  }
+});
+
+test('Every page has the early motion preference, keyboard shortcut and footer control', () => {
+  for (const {name,html} of pages.values()) {
+    const setup = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+    assert.ok(setup && setup.includes('hepi:motion'),name);
+    new Script(setup, {filename:name});
+    assert.match(html, /class="skip motion-toggle"/,name);
+    assert.match(html, /<footer[\s\S]*?class="motion-toggle"[\s\S]*?<\/footer>/,name);
+    assert.match(html, /<script src="[^"]*motion\.js" defer><\/script>/,name);
+  }
+});
+
+test('The diagnostic comparison matches both series and uses all contacts as the denominator', () => {
+  for (const {name,html} of pages.values()) {
+    if (!name.endsWith('/diagnostics/index.html')) continue;
+    function values(id) {
+      const table = html.split('id="' + id + '-data"')[1]?.split('</table>')[0];
+      assert.ok(table?.includes('<tbody>'),name + ': ' + id);
+      return [...table.split('<tbody>')[1].split('</tbody>')[0].matchAll(/<td>([^<]+)<\/td>/g)]
+        .map(([,cell]) => cell.trim());
+    }
+    const series = ['web','phone'].map(id => values(id).map(Number));
+    const expected = [];
+    for (const offset of [0,2,4]) {
+      for (const data of series) expected.push(data.slice(offset,offset + 2).join(' → '));
+    }
+    for (const data of series) {
+      assert.equal(data.length,6);
+      expected.push([0,1].map(i => (100 * data[4+i] / data[i]) + '%').join(' → '));
+    }
+    assert.deepEqual(values('compare'),expected,name);
   }
 });
 

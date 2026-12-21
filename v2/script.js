@@ -867,11 +867,11 @@ if (discount) {
   $('.example-instruction').hidden = false;
 }
 
-// Use one scale for both channels. Without JavaScript both tables remain readable.
+// The comparison also contains percentages. Only the raw counts share a scale.
 const channelSwitch = $('.channel-switch');
 if (channelSwitch) {
   const channels = $$('button', channelSwitch);
-  const cells = $$('.sales-chart td');
+  const cells = $$('.sales-chart table:not(#compare-data) tbody td');
   const peak = Math.max(...cells.map(cell => Number(cell.textContent)));
   for (const cell of cells) {
     cell.style.setProperty('--height', Number(cell.textContent) / peak * 100 + '%');
@@ -886,7 +886,14 @@ if (channelSwitch) {
   for (const button of channels) {
     button.addEventListener('click', () => {
       selectChannel(button);
-      rememberChoice('channel',button.value);
+      if (location.protocol === 'file:') {
+        rememberChoice('channel',button.value);
+        return;
+      }
+      const url = new URL(location.href);
+      url.searchParams.set('channel',button.value);
+      url.hash = 'example';
+      history.replaceState({...history.state, channel:button.value},'',url);
     });
   }
   function restoreChannel() {
@@ -897,6 +904,11 @@ if (channelSwitch) {
   window.addEventListener('popstate',restoreChannel);
   $('.sales-chart').classList.add('interactive');
   channelSwitch.hidden = false;
+  const printReview = byId('print-review');
+  if (printReview && typeof window.print === 'function') {
+    printReview.hidden = false;
+    printReview.addEventListener('click', () => window.print());
+  }
 }
 
 // The unfiltered grid follows the lead story. Searching includes that story too.
