@@ -70,6 +70,18 @@ test('All program entry points use real pages and no-JS visitors can request dat
   }
 });
 
+test('The contact letter sits between the back and pocket, outside the draft form', () => {
+  for (const {name,html} of pages.values()) {
+    if (!name.endsWith('/contact/index.html')) continue;
+    const illustration = html.match(/<svg class="envelope" [\s\S]*?<\/svg>/)?.[0];
+    assert.ok(illustration?.includes('aria-hidden="true"'), name);
+    assert.deepEqual([...illustration.matchAll(/class="envelope-(\w+)"/g)].map(([,part]) => part),
+      ['open','back','paper','pocket','shut'], name);
+    assert.match(html, /class="address-rail"[\s\S]*?class="envelope"[\s\S]*?class="letter-sheet"[\s\S]*?id="contact-form"/, name);
+    assert.doesNotMatch(illustration, /<(?:button|a|input)\b/);
+  }
+});
+
 test('Every page has the early motion preference, keyboard shortcut and footer control', () => {
   for (const {name,html} of pages.values()) {
     const setup = html.match(/<script>([\s\S]*?)<\/script>/)?.[1];

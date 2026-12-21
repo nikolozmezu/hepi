@@ -143,26 +143,41 @@
 <section id="contact" class="contact-desk" aria-labelledby="contact-title">
   <div class="wrap correspondence">
     <div class="contact-address">
-      <div class="address-book">
-        <h1 id="contact-title">მოგვწერეთ</h1>
-        <p class="intro">გამოგვიგზავნეთ შეკითხვა პირდაპირ ელფოსტით ან აქვე მოამზადეთ წერილი.</p>
-        <div class="direct-mail">
-          <a href="mailto:contact@hepi.ge">contact@hepi.ge</a>
-          <button type="button" class="copy-address" hidden aria-label="ელფოსტის მისამართის კოპირება" title="ელფოსტის მისამართის კოპირება"><svg class="icon i-copy" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><svg class="icon i-check" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+      <div class="address-stack">
+        <div class="address-rail">
+          <div class="address-book">
+            <h1 id="contact-title">მოგვწერეთ</h1>
+            <p class="intro">გამოგვიგზავნეთ შეკითხვა პირდაპირ ელფოსტით ან აქვე მოამზადეთ წერილი.</p>
+            <div class="direct-mail">
+              <a href="mailto:contact@hepi.ge">contact@hepi.ge</a>
+              <button type="button" class="copy-address" hidden aria-label="ელფოსტის მისამართის კოპირება" title="ელფოსტის მისამართის კოპირება"><svg class="icon i-copy" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></svg><svg class="icon i-check" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></button>
+            </div>
+            <div class="address-status" role="status"></div>
+          </div>
         </div>
-        <div class="address-status" role="status"></div>
+        <svg class="envelope" viewBox="0 0 540 310" aria-hidden="true" fill="none">
+  <g class="envelope-open" fill="var(--navy)">
+    <path d="M0 136 258 9.5Q270 3.5 282 9.5L540 136Z"/>
+  </g>
+  <g class="envelope-back" fill="var(--navy)">
+    <path d="M0 136H540V310H0Z"/>
+  </g>
+  <g class="envelope-paper" transform="rotate(-7.3 270 121)">
+    <path d="M68 38H472V204H68Z" fill="var(--white)"/>
+    <path d="M103 85h8v36h-8zm20 0h8v36h-8zm20 0h8v36h-8zm20 0h8v36h-8Z" fill="var(--navy)"/>
+    <path d="M225 99H437M225 115H403M225 131H339" stroke="var(--navy)" stroke-width="3"/>
+  </g>
+  <g class="envelope-pocket" fill="var(--peach)" stroke="var(--navy)" stroke-width="2.5">
+    <path d="M0 136 270 204 540 136V310H0Z" stroke="none"/>
+    <path d="M0 136 270 204 540 136" fill="none"/>
+    <path d="M0 310 256 194Q270 187.5 284 194L540 310"/>
+  </g>
+  <g class="envelope-shut" transform="translate(0 136) scale(1 0) translate(0 -136)">
+    <path d="M0 136 258 262.5Q270 268.5 282 262.5L540 136" fill="var(--peach)" stroke="var(--navy)" stroke-width="2.5"/>
+    <path d="M247 194h7v28h-7zm13 0h7v28h-7zm13 0h7v28h-7zm13 0h7v28h-7Z" fill="var(--navy)"/>
+  </g>
+</svg>
       </div>
-      <svg class="envelope" viewBox="0 0 540 270" fill="none" aria-hidden="true">
-        <path d="M0 120 218 14q23-11 45 1l277 155v100H0Z" fill="var(--navy)"/>
-        <path d="m62 65 390-50 29 223-390 51Z" fill="var(--white)"/>
-        <g transform="rotate(-7.3 105 100)" fill="var(--navy)">
-          <path d="M105 91h8v36h-8zm20 0h8v36h-8zm20 0h8v36h-8zm20 0h8v36h-8Z"/>
-          <path d="M232 99h170m-170 18h110" stroke="currentColor" stroke-width="3"/>
-        </g>
-        <path d="M0 120 540 270H0Z" fill="var(--peach)"/>
-        <path d="M540 110 22 270h518Z" fill="var(--peach)"/>
-        <path d="m22 270 518-160M0 120l271 75" stroke="var(--navy)" stroke-width="2"/>
-      </svg>
     </div>
     <div class="letter-sheet">
       <h2 id="write-title">წერილის მონახაზი</h2>

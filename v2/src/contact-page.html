@@ -1,26 +1,20 @@
 <section id="contact" class="contact-desk" aria-labelledby="contact-title">
   <div class="wrap correspondence">
     <div class="contact-address">
-      <div class="address-book">
-        <h1 id="contact-title">{{მოგვწერეთ|Write to us}}</h1>
-        <p class="intro">{{გამოგვიგზავნეთ შეკითხვა პირდაპირ ელფოსტით ან აქვე მოამზადეთ წერილი.|Email us directly or draft your message here.}}</p>
-        <div class="direct-mail">
-          <a href="mailto:contact@hepi.ge">contact@hepi.ge</a>
-          <button type="button" class="copy-address" hidden aria-label="{{ელფოსტის მისამართის კოპირება|Copy email address}}" title="{{ელფოსტის მისამართის კოპირება|Copy email address}}">[icon:copy][icon:check]</button>
+      <div class="address-stack">
+        <div class="address-rail">
+          <div class="address-book">
+            <h1 id="contact-title">{{მოგვწერეთ|Write to us}}</h1>
+            <p class="intro">{{გამოგვიგზავნეთ შეკითხვა პირდაპირ ელფოსტით ან აქვე მოამზადეთ წერილი.|Email us directly or draft your message here.}}</p>
+            <div class="direct-mail">
+              <a href="mailto:contact@hepi.ge">contact@hepi.ge</a>
+              <button type="button" class="copy-address" hidden aria-label="{{ელფოსტის მისამართის კოპირება|Copy email address}}" title="{{ელფოსტის მისამართის კოპირება|Copy email address}}">[icon:copy][icon:check]</button>
+            </div>
+            <div class="address-status" role="status"></div>
+          </div>
         </div>
-        <div class="address-status" role="status"></div>
+        @@envelope
       </div>
-      <svg class="envelope" viewBox="0 0 540 270" fill="none" aria-hidden="true">
-        <path d="M0 120 218 14q23-11 45 1l277 155v100H0Z" fill="var(--navy)"/>
-        <path d="m62 65 390-50 29 223-390 51Z" fill="var(--white)"/>
-        <g transform="rotate(-7.3 105 100)" fill="var(--navy)">
-          <path d="M105 91h8v36h-8zm20 0h8v36h-8zm20 0h8v36h-8zm20 0h8v36h-8Z"/>
-          <path d="M232 99h170m-170 18h110" stroke="currentColor" stroke-width="3"/>
-        </g>
-        <path d="M0 120 540 270H0Z" fill="var(--peach)"/>
-        <path d="M540 110 22 270h518Z" fill="var(--peach)"/>
-        <path d="m22 270 518-160M0 120l271 75" stroke="var(--navy)" stroke-width="2"/>
-      </svg>
     </div>
     <div class="letter-sheet">
       <h2 id="write-title">{{წერილის მონახაზი|Email draft}}</h2>
