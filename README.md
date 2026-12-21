@@ -16,7 +16,9 @@ Each homepage slide has its own progress bar. It fills in three seconds, or six 
 
 ## Training programs
 
-The [Georgian](ka/programs/index.html) and [English](en/programs/index.html) catalogues support combined audience, subject and format filters. Links from audience pages start with the relevant audience selected. The Services menu opens the complete list. On the published site, the URL preserves the filters and the open program, for example `/ka/programs/?for=managers&subject=ai&format=workshop#programs`.
+The [Georgian](ka/programs/index.html) and [English](en/programs/index.html) catalogues support combined audience, subject and format filters. Links from audience pages start with the relevant audience selected. The Services menu opens the complete list. On the published site, the URL preserves the filters and the open program, for example `/ka/programs/?for=managers&subject=ai&format=workshop#programs`. When nothing matches, the catalogue shows how many programs match each selection individually. Keep one with a single click. Mobile visitors can also remove an active filter while the controls are collapsed.
+
+Each listing links to the corresponding exercise on the Professionals page. On the hosted site, “Copy link” in a program dialog copies a direct link to that program without filters or enquiry details.
 
 The team training link inside a program selects that program in the contact form. Visitors can change it before preparing the email. No group dates have been published yet.
 
@@ -55,7 +57,7 @@ Only the homepage and Contact page include an enquiry form above the footer. Ser
 - Edit [src/contact-page.html](src/contact-page.html) and [contact.css](contact.css) for the Contact page. The homepage and Contact page share [enquiry topics](src/contact-options.html). The Contact page also offers [event options](src/event-options.html). Program names come from the program dialogs and consulting areas from the consulting page.
 - [src/programs.html](src/programs.html) and the [personal development page](src/personal-development.html) share the [AI workshop](src/ai-work.html) and [next group form](src/training-request.html).
 - Edit the event formats in [src/community-info.html](src/community-info.html), workshop exercises and enquiry links in [src/community.html](src/community.html), and layout in [community.css](community.css).
-- Edit the catalogue in [src/programs-page.html](src/programs-page.html) and [programs.css](programs.css). The homepage and catalogue both use [src/program-items.html](src/program-items.html) for program names, photographs and filter values.
+- Edit the catalogue in [src/programs-page.html](src/programs-page.html) and [programs.css](programs.css). The homepage and catalogue both use [src/program-items.html](src/program-items.html) for program names, summaries and filter values. The catalogue and the Professionals page use the same [program artwork](src/professional-art.html).
 - Edit the consulting examples and approval limits in [src/consulting.html](src/consulting.html), and their layout in [consulting.css](consulting.css).
 - Edit the sales figures and their explanations together in [src/diagnostics.html](src/diagnostics.html). The chart uses the values in the two tables. Its styles are in [diagnostics.css](diagnostics.css).
 - Add a bilingual article in [src/articles/](src/articles/) and its metadata in [src/blog.mjs](src/blog.mjs). The first entry is featured. Use one line per `<h2>` heading to generate the contents. Edit the [index](src/blog.html), [article](src/article.html) and [styles](blog.css) together as needed.
@@ -73,5 +75,5 @@ Use of the original code, design and copy requires prior written permission from
 The license preserves [GitHub's public repository viewing and forking rights](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository#choosing-the-right-license).
 
 - [Manrope](assets/fonts/Manrope-OFL.txt) and [Noto Sans Georgian](assets/fonts/NotoSansGeorgian-OFL.txt) are bundled under the SIL Open Font License 1.1.
-- The homepage slides, order packing scene on the Business Owners page, studio meeting on the Professionals page and study scene on the Personal Development page use AI-generated images for the demo. They do not depict HEPI staff or clients.
+- The homepage slides, order packing scene on the Business Owners page, studio meeting on the Professionals page study scene on the Personal Development page and group exercise on the Training Programs page use AI-generated images for the demo. They do not depict HEPI staff or clients.
 - The [photos credited to Pexels](README-ka.md#ფოტოები) are covered by the [Pexels License](https://www.pexels.com/license/).

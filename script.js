@@ -209,19 +209,21 @@ if (audiencePicker) {
   audiencePicker.parentElement.hidden = false;
 }
 const rows = $$('.program');
+// Each catalogue exercise travels with its program. Homepage buttons stand alone.
+const listings = rows.map(row => row.closest('.catalogue-entry') || row);
 const catalogue = byId('catalogue-filters');
 const fields = catalogue ? $$('select', catalogue) : [];
 let audience = 'all';
 function showPrograms(matches, animate) {
   // Measure before and after filtering, so retained programs move to their new slots.
-  const previous = animate ? rows.map(row => row.hidden ? null : row.getBoundingClientRect()) : [];
-  rows.forEach(row => {
-    row.getAnimations?.().forEach(animation => animation.cancel());
-    row.hidden = !matches(row);
+  const previous = animate ? listings.map(item => item.hidden ? null : item.getBoundingClientRect()) : [];
+  listings.forEach((item,i) => {
+    item.getAnimations?.().forEach(animation => animation.cancel());
+    item.hidden = !matches(rows[i]);
   });
   if (!animate) return;
-  const positions = rows.map(row => row.getBoundingClientRect());
-  rows.forEach((row, i) => {
+  const positions = listings.map(item => item.getBoundingClientRect());
+  listings.forEach((row, i) => {
     if (row.hidden) return;
     const entering = previous[i] === null;
     const x = entering ? 0 : previous[i].left - positions[i].left;
@@ -286,19 +288,56 @@ if (catalogue) {
   const toggle = byId('toggle-filters');
   const reset = $('[data-clear-filters]', catalogue);
   const empty = $('.no-programs');
+  const summary = $('.active-filters');
+  const alternatives = $('.filter-options');
+  const resultCount = byId('result-count');
+  const countLabel = n => n + local(' პროგრამა', n === 1 ? ' program' : ' programs');
+  const matches = (row,field) => field.name === 'for'
+    ? forAudience(row,field.value)
+    : row.dataset[field.name] === field.value;
   function displayFilters(expanded) {
     toggle.hidden = !mobileFilters.matches;
     toggle.setAttribute('aria-expanded', String(expanded));
     catalogue.hidden = !expanded;
+    summary.hidden = expanded || !summary.childElementCount;
+  }
+  // Keep the choice the visitor wants when the full combination has no results.
+  function renderChoices(active, noMatches) {
+    summary.replaceChildren();
+    alternatives.replaceChildren();
+    for (const field of active) {
+      const label = field.selectedOptions[0].textContent;
+      const remove = byId('applied-filter').content.firstElementChild.cloneNode(true);
+      $('span',remove).textContent = label;
+      remove.setAttribute('aria-label',local('ფილტრის მოხსნა — ','Remove filter — ') + label);
+      remove.addEventListener('click', () => {
+        field.value = 'all';
+        applyFilters(true);
+        toggle.focus({preventScroll:true});
+      });
+      summary.append(remove);
+      if (!noMatches) continue;
+      const count = rows.filter(row => matches(row,field)).length;
+      if (!count) continue;
+      const keep = byId('filter-option').content.firstElementChild.cloneNode(true);
+      $('span',keep).textContent = label;
+      $('strong',keep).textContent = countLabel(count);
+      keep.addEventListener('click', () => {
+        fields.forEach(other => { if (other !== field) other.value = 'all'; });
+        applyFilters(true);
+        resultCount.focus();
+      });
+      alternatives.append(keep);
+    }
+    summary.hidden = !catalogue.hidden || !active.length;
   }
   function applyFilters(animate) {
     const active = fields.filter(field => field.value !== 'all');
-    showPrograms(row => active.every(field => field.name === 'for'
-      ? forAudience(row, field.value)
-      : row.dataset[field.name] === field.value), animate);
-    const count = rows.filter(row => !row.hidden).length;
-    byId('result-count').textContent = count + local(' პროგრამა', count === 1 ? ' program' : ' programs');
+    showPrograms(row => active.every(field => matches(row,field)), animate);
+    const count = listings.filter(item => !item.hidden).length;
+    resultCount.textContent = countLabel(count);
     empty.hidden = count > 0;
+    renderChoices(active,!count);
     reset.disabled = !active.length;
     $('span', toggle).textContent = active.length ? '(' + active.length + ')' : '';
     if (animate) syncCatalogueLink();
@@ -312,16 +351,29 @@ if (catalogue) {
   $$('[data-clear-filters]').forEach(button => button.addEventListener('click', () => {
     fields.forEach(field => { field.value = 'all'; });
     applyFilters(true);
-    (catalogue.hidden ? toggle : fields[0]).focus({preventScroll:true});
+    (catalogue.hidden ? toggle : fields[0]).focus();
   }));
   function sizeFilters() {
-    displayFilters(!mobileFilters.matches || fields.some(field => field.value !== 'all'));
+    displayFilters(!mobileFilters.matches);
   }
   mobileFilters.addEventListener('change', sizeFilters);
   sizeFilters();
   applyFilters(false);
 }
 
+// Share only the program. Local previews have no public address.
+function addProgramShare(id) {
+  if (!catalogue || location.protocol === 'file:') return;
+  const share = byId('share-program').content.firstElementChild.cloneNode(true);
+  const status = $('[role="status"]',share);
+  $('button',share).addEventListener('click', () => {
+    const url = new URL(location.pathname,location.origin);
+    url.searchParams.set('view',id);
+    url.hash = 'programs';
+    copyText(url.href,status,local('ბმული დაკოპირდა.', 'Link copied.'),local('პროგრამის ბმული','Program link'));
+  });
+  $('.panel-top').prepend(share);
+}
 function showView(id) {
   if (!views.has(id)) return;
   const template = byId(id);
@@ -329,7 +381,9 @@ function showView(id) {
   content.dataset.id = id;
   const title = $('h2',content);
   title.id = 'panel-title';
+  $('.program-share',panel)?.remove();
   if (template.hasAttribute('data-program')) {
+    addProgramShare(id);
     content.append(byId('training-request').content.cloneNode(true));
     if (!topics) {
       const url = new URL(contactTarget);

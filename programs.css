@@ -1,16 +1,15 @@
-/* Keep the catalogue title clear of the people at the table. */
-.page-lead .scenery { object-position:63% 42% }
-.page-lead h1 { letter-spacing:-.044em }
-.page-lead .hero-copy p { max-width:min(45%,500px) }
+/* A single workshop portrait across desktop and mobile crops. */
+.page-lead .scenery { object-position:62% 46% }
+.page-lead .hero-copy p { max-width:min(43%,470px) }
 .page-lead .scene::before {
-  background:linear-gradient(90deg,var(--navy),#070d23cf 17%,#070d232b 55%,transparent 78%),
-    linear-gradient(0deg,#070d234a,transparent 30%)
+  inset:-1px;
+  background:linear-gradient(90deg,var(--navy) 1%,#070d23d9 16%,#070d2333 48%,transparent 76%),
+    linear-gradient(0deg,#070d232b,transparent 40%)
 }
 
-/* The compact homepage list and this catalogue use the same program entries. */
 .directory {
-  display:grid; grid-template-columns:minmax(290px,26%) minmax(0,1fr);
-  gap:7%; align-items:start
+  display:grid; grid-template-columns:minmax(295px,26%) minmax(0,1fr);
+  gap:6%; align-items:start
 }
 .catalogue-sidebar .section-head { margin-bottom:28px }
 #catalogue-filters { min-width:0 }
@@ -23,7 +22,7 @@
 #catalogue-filters select:focus-visible { outline:2px solid #508ec3; outline-offset:4px }
 #catalogue-filters .i-down { position:absolute; right:2px; bottom:19px; color:var(--navy); pointer-events:none }
 #catalogue-filters select:hover { border-color:var(--navy) }
-#catalogue-filters button { font-size:14px; gap:9px; color:var(--deep-blue); margin-top:16px }
+#catalogue-filters button { font-size:14px; gap:9px; color:var(--deep-blue); margin-top:16px; min-height:44px }
 #catalogue-filters button:disabled { cursor:default; color:var(--muted); font-weight:500 }
 #catalogue-filters button:disabled::after { display:none }
 #catalogue-filters button:not(:disabled):hover .icon { transform:rotate(-45deg) }
@@ -36,50 +35,96 @@
   margin:9px 0 22px; font-size:14px; color:var(--muted)
 }
 .catalogue-status strong { font-size:18px; font-weight:600; color:var(--navy); font-variant-numeric:tabular-nums }
-.directory .program {
-  grid-template-columns:27% minmax(0,1fr) 44px;
-  grid-template-rows:1fr auto auto auto 1fr; column-gap:3.7%; padding-block:26px
+.catalogue-results .desk-objects { position:absolute }
+.catalogue-entry {
+  position:relative; isolation:isolate; border-bottom:1px solid var(--line);
+  display:grid; grid-template-columns:22% minmax(0,1fr) 44px; column-gap:4.5%;
+  padding:26px 0 18px
 }
-.directory .program img { grid-area:1/1/6/2; height:100%; aspect-ratio:1.5; min-height:138px }
-.directory [data-open="ai-work"] img { object-position:center 46% }
-.directory .program-format { grid-area:2/2; font-size:14px; font-weight:600; color:var(--deep-blue) }
-.directory .program-title { grid-area:3/2; margin-block:7px; line-height:1.38; font-size:clamp(21px,1.72vw,28px); text-wrap:balance }
+.directory .program {
+  grid-column:1/-1; grid-template-columns:subgrid; grid-template-rows:auto auto auto;
+  padding:0; border:none; position:static; isolation:auto
+}
+.program-art {
+  width:22%; max-width:200px; position:absolute; left:0; inset-block:0; margin:auto;
+  transition:transform .4s var(--settle)
+}
+.directory .program-format { grid-area:1/2; font-size:14px; font-weight:600; color:var(--deep-blue) }
+.directory .program-title { grid-area:2/2; margin-block:6px; line-height:1.38; font-size:clamp(21px,1.72vw,28px); text-wrap:balance }
 .directory .program-summary {
-  grid-area:4/2; line-height:1.65; font-size:clamp(15px,1.08vw,17px);
+  grid-area:3/2; line-height:1.65; font-size:clamp(15px,1.08vw,17px);
   color:var(--muted); text-wrap:pretty
 }
-.directory .circle { grid-area:1/3/6/4 }
-.no-programs { padding:42px 0; border-bottom:1px solid var(--line); animation:raise .35s var(--settle) }
+.directory .circle { position:absolute; right:0; inset-block:0; margin:auto }
+.sample { grid-column:2/-1; justify-self:start; min-height:44px; gap:10px; margin-top:4px; font-size:14px; color:var(--deep-blue) }
+.sample .icon { width:17px }
+@media (hover:hover) {
+  .program:hover .program-art { transform:translateY(-4px) }
+  .filter-options button:hover { color:var(--deep-blue); background:#e6f4fb }
+  .active-filters button:hover { color:var(--navy) }
+}
+.no-programs { padding:32px 0; animation:raise .35s var(--settle) }
 .no-programs h3 { font-size:clamp(20px,1.7vw,26px) }
-.no-programs p { color:var(--muted); margin:12px 0 17px }
-.training-questions { background:white }
+.no-programs p { color:var(--muted); margin:10px 0 24px }
+.filter-options { border-top:1px solid var(--line); margin-bottom:16px }
+.filter-options button {
+  display:grid; width:100%; grid-template-columns:minmax(0,1fr) auto auto; align-items:center;
+  gap:14px; text-align:left; padding:16px 6px; border-bottom:1px solid var(--line);
+  font-weight:600; transition:background-color .2s
+}
+.filter-options strong { font-size:14px; color:var(--muted); font-weight:500; white-space:nowrap }
+.active-filters { display:flex; flex-wrap:wrap; gap:0 16px; margin-block:-10px 6px }
+.active-filters button {
+  display:flex; align-items:center; min-height:44px; gap:8px;
+  font-size:14px; text-align:left; color:var(--deep-blue); font-weight:600
+}
+.active-filters .icon { width:16px; height:16px }
+
+.training-questions { background:#e6f4fb; --line:#b6cfdd }
 .training-questions .kicker { color:var(--deep-blue) }
-.training-questions h2 { margin-top:20px }
-.training-questions .service { --indent:clamp(34px,3.3vw,56px) }
+.training-questions h2 { margin-top:18px }
+.training-questions .service { --indent:0px }
+.training-questions .service summary { grid-template-columns:minmax(0,1fr) auto }
 .training-questions .service h3 { text-wrap:pretty }
+.training-questions .service p { color:var(--text); text-wrap:pretty }
+.training-questions .service > div { max-width:61ch }
+.training-questions .service[open]::after { background:var(--deep-blue) }
+
+/* Link sharing stays in the toolbar while reading a program. */
+.program-share { margin-right:auto; min-width:0 }
+.program-share button { gap:9px; padding-inline:6px; min-height:44px; font-size:14px }
+.program-share [role=status] { padding-left:6px; font-size:13px; color:var(--deep-blue) }
+.program-share textarea { padding:4px; min-height:54px; max-height:78px; line-height:1.4; font-size:16px }
+.program-share [role=status]:empty { display:none }
+.panel-body .request {
+  background:#e6f4fb; border-top:0; border-radius:6px; padding:22px clamp(22px,3vw,32px);
+  margin-inline:-12px
+}
+.panel-body .request > h3 { margin-top:0 }
+.panel-body .request p, .panel-body .request small { color:var(--text) }
+
 @media (max-width:1120px) {
-  .page-lead .scenery { object-position:28% 42% }
-  .page-lead h1:lang(ka) { font-size:4.15vw }
   .directory { grid-template-columns:minmax(0,1fr); gap:30px }
   #catalogue-filters { display:grid; grid-template-columns:1.4fr 1.1fr 1fr; gap:0 28px }
   #catalogue-filters label { min-width:0 }
   #catalogue-filters label + label { margin:0 }
   #catalogue-filters button { grid-column:1/-1; justify-self:start; margin-top:8px }
   .catalogue-status { margin:0 0 15px }
-  .directory .program img { min-height:125px }
 }
 @media (min-width:741px) and (max-width:900px) {
-  .page-lead .scene::before { background:linear-gradient(90deg,var(--navy),#070d23ca 32%,#070d2326 82%) }
-  .page-lead .hero-copy p { max-width:55% }
+  .page-lead .scene::before { background:linear-gradient(90deg,var(--navy) 1%,#070d23ca 32%,#070d2326 82%) }
+  .page-lead .hero-copy p { max-width:49% }
   .page-actions .text-link { font-size:14px; gap:8px }
-  #catalogue-filters select { font-size:14px }
   #catalogue-filters { column-gap:18px }
   .training-questions .split { row-gap:24px }
 }
+@media (min-width:741px) and (max-width:859px) {
+  #catalogue-filters { grid-template-columns:1fr 1fr; gap:16px 28px }
+  #catalogue-filters button { grid-column:2; align-self:end }
+}
 @media (max-width:740px) {
-  .page-lead h1:lang(ka) { font-size:clamp(24px,8.12vw,46px) }
-  .page-lead .scenery { object-position:58% 32% }
-  .page-lead .scene::before { background:linear-gradient(180deg,var(--navy),#070d23cc 16%,#070d2314 52%,transparent 76%) }
+  .page-lead .scenery { object-position:58% 42% }
+  .page-lead .scene::before { background:linear-gradient(180deg,var(--navy) 1%,#070d23cc 14%,#070d2314 49%,transparent 72%) }
   .page-lead .hero-copy p { max-width:420px }
   .directory { gap:20px }
   .catalogue-sidebar .section-head { margin:0; flex-wrap:wrap; gap:12px }
@@ -95,23 +140,38 @@
   #catalogue-filters .i-down { bottom:17px }
   .catalogue-status { font-size:13px; gap:2px 12px; margin-bottom:13px }
   .catalogue-status strong { font-size:16px }
+  .catalogue-entry { display:block; padding:22px 0 10px }
   .directory .program {
-    grid-template-columns:24% minmax(0,1fr) 26px; grid-template-rows:auto auto auto;
-    gap:4px 13px; padding-block:22px
+    position:relative; grid-template-columns:25% minmax(0,1fr) 26px; grid-template-rows:auto auto auto;
+    gap:4px 13px
   }
-  .directory .program img { grid-area:1/1/3/2; aspect-ratio:1.05; min-height:72px }
+  .directory .program::after { content:none }
+  .directory .program-art { position:static; grid-area:1/1/3/2; width:100% }
   .directory .program-format { grid-area:1/2; font-size:13px; align-self:end }
   .directory .program-title { grid-area:2/2; font-size:18px; align-self:start; margin:0 }
   .directory .program-summary { grid-area:3/1/4/4; margin-top:9px; font-size:15px }
-  .directory .circle { grid-area:1/3/3/4; width:26px }
+  .directory .circle { position:static; grid-area:1/3/3/4; width:26px }
+  .sample { margin-top:2px }
+  .filter-options button { padding-inline:0; gap:8px; font-size:15px }
+  .filter-options strong { font-size:13px }
   .training-questions h2 { margin-top:14px }
   .training-questions .split { row-gap:23px }
+  .training-questions .service > div { margin-right:0 }
+  .panel-top { gap:6px }
+  .program-share button { font-size:13px; padding-inline:0; gap:6px }
+  .panel-body .request { padding:18px; margin-inline:-8px }
+}
+@media (max-width:420px) {
+  .filter-options button { grid-template-columns:minmax(0,1fr) auto; row-gap:3px; padding-block:12px }
+  .filter-options strong { grid-column:1 }
+  .filter-options .icon { grid-area:1/2/3/3 }
 }
 @media (max-width:370px) {
   #toggle-filters { padding-inline:9px; gap:5px; font-size:13px }
   #toggle-filters .icon { display:none }
-  .directory .program { gap:3px 10px; grid-template-columns:22% minmax(0,1fr) 20px }
+  .directory .program { gap:3px 10px; grid-template-columns:23% minmax(0,1fr) 20px }
   .directory .program-title { font-size:16px }
   .directory .circle { width:20px }
   .directory .program-summary { font-size:14px }
+  .page-actions { column-gap:13px }
 }

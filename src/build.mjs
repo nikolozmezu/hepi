@@ -41,6 +41,30 @@ function render(key) {
   return read(key + '.html').trimEnd().replace(/@@([\w-]+)/g, (_,name) => render(name));
 }
 
+// Keep the homepage and directory on the same titles, formats and filter values.
+// An exercise is a sibling link, separate from the button that opens the course.
+function cataloguePage() {
+  const exercises = {
+    leadership: ['work-planner', '{{სცადეთ დელეგირება|Try delegating a task}}'],
+    'ai-work': ['work-notes', '{{იპოვეთ AI-ის შეცდომა|Spot the AI error}}'],
+    finance: ['work-budget', '{{შეადარეთ ხარჯები|Compare the costs}}']
+  };
+  const items = render('program-items').replace(/<button [^>]*data-open="([\w-]+)"[^>]*>[\s\S]*?<\/button>/g,
+    (button, id) => {
+      const [art, label] = exercises[id];
+      const illustrated = button.replace(/<img [^>]+>/,
+        `<svg class="program-art" viewBox="0 0 200 144" aria-hidden="true"><use href="#${art}"/></svg>`);
+      return `<article class="catalogue-entry">
+      ${illustrated}
+      <a class="text-link sample" href="%%professionals%%?exercise=${id}#practice">${label} [icon:diagonal]</a>
+    </article>`;
+    });
+  if (items.includes('<img ') || items.match(/class="catalogue-entry"/g)?.length !== Object.keys(exercises).length) {
+    throw Error('Check the program entries and exercise links');
+  }
+  return render('programs-page').replace('%%catalogueItems%%',items);
+}
+
 // Use the same labels as the homepage enquiry form, program dialogs and consulting list.
 function contactPage() {
   const symbols = {general:'chat', training:'book', team:'people', consulting:'briefcase', diagnostics:'chart', community:'globe'};
@@ -90,8 +114,9 @@ const pages = {
     path: 'programs/',
     meta: `  <title>{{სასწავლო პროგრამები|Training Programs}} — HEPI</title>
   <meta name="description" content="{{შეარჩიეთ HEPI-ის ტრენინგი, ვორქშოფი ან მასტერკლასი თემისა და აუდიტორიის მიხედვით. მოითხოვეთ ინფორმაცია შემდეგი ჯგუფის შესახებ ან დაგეგმეთ ტრენინგი გუნდისთვის.|Explore HEPI training, workshops and masterclasses by audience, subject and format. Ask about the next group or arrange training for your team.}}">`,
-    main: render('programs-page'),
-    css: 'programs.css'
+    main: cataloguePage(),
+    css: 'programs.css?rev=practice',
+    scriptRev: 'practice'
   },
   consulting: {
     path: 'consulting/',
@@ -157,6 +182,7 @@ function build(lang, name, dir = lang + '/' + pages[name].path) {
     .replaceAll('%%contact%%', href('contact'))
     .replaceAll('%%teamContact%%', name === 'home' ? '#contact' : href('contact') + '?topic=team#contact')
     .replaceAll('%%programs%%', href('programs'))
+    .replaceAll('%%professionals%%', href('professionals'))
     .replaceAll('%%consulting%%', href('consulting'))
     .replaceAll('%%community%%', href('community'))
     .replaceAll('%%blog%%', href('blog'))
