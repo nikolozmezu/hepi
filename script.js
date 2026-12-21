@@ -76,7 +76,7 @@ if ('IntersectionObserver' in window) {
   }, {rootMargin:'0px 0px 18px'});
   $$('.section-head, .audience-link, .section-intro, .service, ' +
      '.steps li, .filters, .program-list, .story, .decision, .course, .budget-chart, .week-sheet, ' +
-     '.area-layout, .approval, .sales-chart, .review-process figure, .review-process li, ' +
+     '.area-layout, .approval, .sales-chart, .review-sheet, .review-process li, ' +
      '.event-format, .exercise-book, .post-card, .post-lead, .read-next, .name-letters, ' +
      '.team-layout figure, .team-work li, #contact-form, .foot-grid')
     .forEach(element => entrances.observe(element));
@@ -780,25 +780,74 @@ if (discount) {
   $('.example-instruction').hidden = false;
 }
 
-// Use one scale for both channels. Without JavaScript both tables remain readable.
+// The two source tables also work on their own, without the chart or switcher.
 const channelSwitch = $('.channel-switch');
 if (channelSwitch) {
   const channels = $$('button', channelSwitch);
-  const cells = $$('.sales-chart td');
-  const peak = Math.max(...cells.map(cell => Number(cell.textContent)));
+  const chart = $('.sales-chart');
+  const sources = [byId('web-data'),byId('phone-data')];
+  const cells = sources.flatMap(table => $$('tbody td',table));
+  const peak = Math.max(1,...cells.map(cell => Number(cell.textContent)));
   for (const cell of cells) {
     cell.style.setProperty('--height', Number(cell.textContent) / peak * 100 + '%');
   }
-  function selectChannel(selected) {
+  const comparison = byId('compare-data');
+  const planChannel = byId('plan-channel');
+  if (comparison) {
+    const percent = new Intl.NumberFormat(english ? 'en' : 'ka', {style:'percent',maximumFractionDigits:1});
+    for (const table of sources) {
+      table.classList.add('series');
+      const rows = table.tBodies[0].rows;
+      // Use all enquiries (or incoming calls), including those that got no reply.
+      for (const cell of $$('tfoot td',table)) {
+        const total = Number(rows[0].cells[cell.cellIndex].textContent);
+        const orders = Number(rows[2].cells[cell.cellIndex].textContent);
+        cell.textContent = total > 0 ? percent.format(orders / total) : '—';
+      }
+      table.tFoot.hidden = false;
+      const stages = [...rows,table.tFoot.rows[0]];
+      stages.forEach((stage,index) => {
+        const change = comparison.tBodies[0].rows[index].insertCell();
+        const [,before,after] = stage.cells;
+        const previous = document.createElement('span');
+        const current = document.createElement('span');
+        previous.textContent = before.textContent;
+        current.textContent = after.textContent;
+        change.append(previous,' → ',current);
+      });
+    }
+    const print = byId('print-review');
+    print.hidden = false;
+    print.addEventListener('click', () => window.print());
+    for (const button of channels) {
+      const label = $('.plan-channel',byId(button.value + '-plan'));
+      planChannel.add(new Option(label.textContent.trim(),button.value));
+    }
+    planChannel.addEventListener('change', () => selectChannel(channels[planChannel.selectedIndex],'assessment'));
+    planChannel.parentElement.hidden = false;
+  }
+  function selectChannel(selected, section) {
     for (const button of channels) {
       const active = button === selected;
       button.setAttribute('aria-pressed', String(active));
       for (const id of button.getAttribute('aria-controls').split(' ')) byId(id).hidden = !active;
     }
+    if (planChannel) planChannel.value = selected.value;
+    if (section && location.protocol !== 'file:') {
+      const url = new URL(location.href);
+      url.searchParams.set('channel',selected.value);
+      url.hash = section;
+      history.replaceState(null,'',url);
+    }
   }
-  for (const button of channels) button.addEventListener('click', () => selectChannel(button));
-  selectChannel(channels.find(button => button.value === initial.get('channel')) || channels[0]);
-  $('.sales-chart').classList.add('interactive');
+  function restoreChannel() {
+    const value = new URLSearchParams(location.search).get('channel');
+    selectChannel(channels.find(button => button.value === value) || channels[0]);
+  }
+  for (const button of channels) button.addEventListener('click', () => selectChannel(button,'example'));
+  restoreChannel();
+  if (location.protocol !== 'file:') window.addEventListener('popstate',restoreChannel);
+  chart.classList.add('interactive');
   channelSwitch.hidden = false;
 }
 

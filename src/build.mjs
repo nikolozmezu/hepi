@@ -134,7 +134,8 @@ const pages = {
     meta: `  <title>{{დიაგნოსტიკა და გაუმჯობესება|Diagnostics &amp; Continuous Improvement}} — HEPI</title>
   <meta name="description" content="{{ნახეთ, როგორ ადგენს HEPI, სად ფერხდება სამუშაო პროცესი. შეადარეთ გაყიდვების ორი არხი და მოითხოვეთ თქვენი ბიზნესის შეფასება.|See how HEPI reviews your processes and data to decide what to improve first. Compare two sales channels and request a business assessment.}}">`,
     main: render('diagnostics'),
-    css: 'diagnostics.css'
+    css: 'diagnostics.css?rev=review',
+    scriptRev: 'review'
   },
   community: {
     path: 'community/',
